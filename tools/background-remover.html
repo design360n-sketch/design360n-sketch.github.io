@@ -270,6 +270,50 @@ footer a{transition:color .25s ease}
   .btn:hover,.card:hover,.other a:hover,header nav a:hover,.nav a:hover,.faq-item:hover{transform:none}
   *{transition-duration:.01ms!important}
 }
+
+/* ===== COLOUR HARMONY LAYER 2026-12-08 — same soft teal/mint family
+   as the homepage: deep teal-charcoal base (not black), mint-cream
+   hero (not white), teal-green panels. Accents stay CMS mint/teal. */
+:root{--h-base:#0D211B;--h-panel:#173A30;--h-text:#E9F4ED;--h-muted:#ACC7B9;
+  --h-ink:#143026;--h-ink-soft:#40594C;--h-line-dark:rgba(176,232,205,.16);
+  --muted:var(--h-muted);--panel:#173A30;--panel2:#1B4034;--line:var(--h-line-dark)}
+body{color:var(--h-text);background:
+  radial-gradient(980px 500px at 88% -4%,color-mix(in srgb,var(--teal) 20%,transparent),transparent 62%),
+  radial-gradient(780px 440px at 2% 4%,color-mix(in srgb,var(--mint) 12%,transparent),transparent 60%),
+  linear-gradient(180deg,#112A22,var(--h-base) 40%,#0A1B15)}
+::selection{background:color-mix(in srgb,var(--teal) 55%,transparent);color:#F2FBF5}
+header .head{background:color-mix(in srgb,#143129 84%,transparent);
+  border:1px solid var(--h-line-dark);box-shadow:0 18px 44px rgba(4,34,25,.45)}
+header nav a,.nav a{color:var(--h-muted);white-space:nowrap}
+header nav a:hover,.nav a:hover{color:#F2FBF5}
+.hero{color:var(--h-ink);border:1px solid rgba(20,64,48,.13);
+  background:
+    radial-gradient(520px 340px at 98% -12%,color-mix(in srgb,var(--mint) 42%,transparent),transparent 62%),
+    radial-gradient(420px 300px at -6% 112%,color-mix(in srgb,var(--teal) 26%,transparent),transparent 60%),
+    linear-gradient(128deg,#EFF7EA 0%,#DFF0DF 55%,#CDE9D6 100%);
+  box-shadow:0 32px 72px rgba(4,34,25,.42),inset 0 1px 0 rgba(255,255,255,.65)}
+.hero h1{color:var(--h-ink)}
+.hero .lead{color:var(--h-ink-soft)}
+.hero .crumbs{color:#46604F}
+.hero .eyebrow{background:rgba(255,255,255,.42);border-color:rgba(20,64,48,.13)}
+.hero .btn.ghost{color:var(--h-ink);border-color:rgba(20,64,48,.32);background:rgba(255,255,255,.32)}
+.hero .btn.ghost:hover{background:#1B4034;color:#F2FBF5}
+.lead{color:#DCEBE2}
+.card{background:linear-gradient(160deg,#1F4438,#18382E);
+  border:1px solid var(--h-line-dark);color:var(--h-text);
+  box-shadow:inset 0 1px 0 rgba(220,255,238,.07),0 18px 42px rgba(4,34,25,.34)}
+.card:hover{box-shadow:0 24px 48px rgba(4,34,25,.42),0 12px 34px color-mix(in srgb,var(--teal) 18%,transparent)}
+.step p,.faq-item p{color:var(--h-muted)}
+ul.tick li{color:#DCEBE2}
+.faq-item{border-bottom-color:var(--h-line-dark)}
+.other a{background:linear-gradient(160deg,#1F4438,#18382E);border:1px solid var(--h-line-dark);color:var(--h-text)}
+.controls select,.controls input[type=number],.controls input[type=text],.controls input[type=password]{
+  background:#1B4034;border:1px solid rgba(176,232,205,.22);color:var(--h-text)}
+.btn.ghost{color:var(--h-text);border-color:rgba(176,232,205,.3);background:rgba(111,232,192,.05)}
+footer{color:var(--h-ink);
+  background:linear-gradient(125deg,color-mix(in srgb,var(--mint) 86%,#EFF7EA),color-mix(in srgb,var(--teal) 90%,#0E3A2C))}
+footer a{color:var(--h-ink)}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="apple-touch-icon" href="../favicon.svg">
