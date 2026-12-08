@@ -2926,7 +2926,7 @@ window.cmsText = function(key, fallback){
   return (c[key] !== undefined && c[key] !== null) ? c[key] : fallback;
 };
 (function(){
-  var EXEC_URL = "https://script.google.com/macros/s/AKfycbx5HH2LS6FDoHpnKoIM9tDYfNqQ1CxXCe2iFO1MColMUSpacgwnzdO95mwoyLHFovtvvw/exec";
+  var EXEC_URL = "https://design360n-api.design360n.workers.dev";
   var THEME_VARS = { "theme.accent": "--teal", "theme.mint": "--mint", "theme.background": "--bg", "theme.text": "--text" };
   function applyText(el, value){
     if (el.hasAttribute("data-count")) {
@@ -3314,7 +3314,7 @@ if(orderSubmitBtn){
 }
 // Reviews — shared: Google Sheet (Reviews tab) via Apps Script; localStorage is only a fallback cache
 (function(){
-  var EXEC_URL = "https://script.google.com/macros/s/AKfycbx5HH2LS6FDoHpnKoIM9tDYfNqQ1CxXCe2iFO1MColMUSpacgwnzdO95mwoyLHFovtvvw/exec";
+  var EXEC_URL = "https://design360n-api.design360n.workers.dev";
   var KEY = 'design360n_reviews_v1';
   var serverLoaded = false;
   var listEl = document.getElementById('revList');
@@ -3495,7 +3495,7 @@ if(orderSubmitBtn){
    Apps Script: GET ?action=products. If the fetch fails or comes back empty,
    nothing is done — the hardcoded cards stay as they are. */
 (function(){
-  var EXEC_URL = "https://script.google.com/macros/s/AKfycbx5HH2LS6FDoHpnKoIM9tDYfNqQ1CxXCe2iFO1MColMUSpacgwnzdO95mwoyLHFovtvvw/exec";
+  var EXEC_URL = "https://design360n-api.design360n.workers.dev";
   var grid = document.querySelector("#extensions .grid.grid-3");
   var buyProduct = document.getElementById("bProduct");
   var buyBox = document.getElementById("buyBox");
@@ -3660,7 +3660,7 @@ if(orderSubmitBtn){
 /* Order a design: package cards open the order form; submit saves the
    order via Apps Script (serviceOrder) and offers a WhatsApp shortcut. */
 (function(){
-  var EXEC_URL = "https://script.google.com/macros/s/AKfycbx5HH2LS6FDoHpnKoIM9tDYfNqQ1CxXCe2iFO1MColMUSpacgwnzdO95mwoyLHFovtvvw/exec";
+  var EXEC_URL = "https://design360n-api.design360n.workers.dev";
   var overlay = document.getElementById("orderOverlay");
   if (!overlay) return;
   var formWrap = document.getElementById("orderFormWrap");
@@ -4173,7 +4173,7 @@ if(orderSubmitBtn){
       return;
     }
   } catch(e) {}
-  var EXEC_URL = "https://script.google.com/macros/s/AKfycbx5HH2LS6FDoHpnKoIM9tDYfNqQ1CxXCe2iFO1MColMUSpacgwnzdO95mwoyLHFovtvvw/exec";
+  var EXEC_URL = "https://design360n-api.design360n.workers.dev";
   var WA = "https://wa.me/8801799137986";
   var btn = document.getElementById('d360ChatBtn');
   var panel = document.getElementById('d360Chat');

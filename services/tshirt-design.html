@@ -764,7 +764,7 @@ body .r-foot-bottom{margin-top:48px;padding-top:24px;align-items:center}
    (Content tab) via ?action=content, same as the homepage. If the fetch
    fails, the built-in text stays. Theme colours apply here too. */
 (function(){
-  var EXEC_URL = "https://script.google.com/macros/s/AKfycbx5HH2LS6FDoHpnKoIM9tDYfNqQ1CxXCe2iFO1MColMUSpacgwnzdO95mwoyLHFovtvvw/exec";
+  var EXEC_URL = "https://design360n-api.design360n.workers.dev";
   var THEME_VARS = { "theme.accent": "--teal", "theme.mint": "--mint", "theme.background": "--bg", "theme.text": "--text" };
   fetch(EXEC_URL + "?action=content", {cache: "no-store"})
     .then(function(r){ return r.json(); })
