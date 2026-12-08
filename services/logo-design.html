@@ -674,13 +674,52 @@ body .r-foot-bottom{margin-top:48px;padding-top:24px;align-items:center}
  body .r-foot-grid{gap:34px!important}
 }
 
+
+/* ===== subpage alignment polish 2026-12-08 ===== */
+body header{box-shadow:none!important}
+body .wrap.head{padding:8px 64px!important}
+body .logo{display:inline-flex;align-items:center;gap:10px}
+body .logo .logo-mark{color:var(--ink)!important;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--mint),var(--teal));color:var(--ink);font-size:17px;flex:none}
+body footer .logo .logo-mark{background:var(--ink);color:var(--mint)}
+body main .hero{position:relative;box-shadow:none!important}
+body main .hero .tool-ico{position:absolute;top:56px;right:64px;margin:0;width:64px;height:64px;border-radius:18px;background:rgba(6,35,27,.06);border:1px solid rgba(6,35,27,.14);color:#0B6B4F}
+body main .card .btn.ghost{color:#fff!important;border:1px solid rgba(255,255,255,.28)!important;background:transparent}
+body main .card .btn.ghost:hover{border-color:var(--mint)!important;color:var(--mint)!important}
+body main .card[style*="text-align:center"] h2{position:relative;padding-bottom:16px}
+body main .card[style*="text-align:center"] h2::after{left:50%!important;transform:translateX(-50%)}
+body footer .r-foot-col a{margin-left:0!important}
+body footer .r-foot-col a:hover{text-decoration:underline;text-underline-offset:3px}
+body main .drop{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+body main .drop .drop-icon{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:rgba(111,232,192,.1);border:1px solid rgba(111,232,192,.35)}
+body main .drop small{display:block;font-weight:600;color:var(--muted)}
+body main .preview:has(img:not([src])),body main .preview:has(img[src=""]){display:none!important}
+body main .btn[disabled]{opacity:.45;cursor:not-allowed}
+body main .controls label{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+body main .controls input[type=range]{flex:1;min-width:180px}
+body main .steps .card,body main .other a{transition:transform .25s ease,border-color .25s ease}
+body main .steps .card:hover,body main .other a:hover{transform:translateY(-3px);border-color:rgba(111,232,192,.45)}
+body main .btn{transition:transform .2s ease,filter .2s ease,border-color .2s ease,color .2s ease}
+body main .btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+@media(max-width:760px){
+ body .wrap.head{padding:8px 14px!important;flex-wrap:nowrap!important;gap:8px}
+ body .wrap.head .logo{font-size:15px;gap:6px;white-space:nowrap}
+ body .logo .logo-mark{width:24px;height:24px;border-radius:8px;font-size:12px}
+ body .wrap.head nav{flex-wrap:nowrap!important;gap:2px}
+ body .wrap.head nav a{margin-left:0!important;padding:6px 5px!important;font-size:12px;min-height:40px}
+ body main .hero .tool-ico{top:28px;right:22px;width:48px;height:48px;border-radius:14px}
+ body main .hero .eyebrow{font-size:10.5px;letter-spacing:.08em;line-height:1.6;border-radius:16px;max-width:calc(100% - 58px)}
+ body main .cta-row .btn{flex:1 1 100%;width:100%}
+ body footer .r-foot-grid{grid-template-columns:1fr 1fr!important}
+ body footer .r-foot-brand{grid-column:1/-1}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="apple-touch-icon" href="../favicon.svg">
 </head>
 <body>
 <header><div class="wrap head">
-<a class="logo" href="https://design360n-sketch.github.io/">Design<span>360n</span></a>
+<a class="logo" href="https://design360n-sketch.github.io/"><span class="logo-mark">D</span>Design<span>360n</span></a>
 <nav><a href="https://design360n-sketch.github.io/">Home</a><a href="https://design360n-sketch.github.io/#services">Services</a><a href="https://design360n-sketch.github.io/#projects">Work</a><a href="https://design360n-sketch.github.io/#contact">Contact</a></nav>
 </div></header>
 <main class="wrap">
