@@ -1192,5 +1192,79 @@ if(orderSubmitBtn){
 })();
 
 </script>
+<!-- CMS: products from Sheet -->
+<script>
+/* CMS — Extensions section + buy dropdown, Google Sheet (Products tab) theke.
+   Apps Script: GET ?action=products. Fetch fail korle ba khali asle niche
+   kichu kora hoy na — hardcoded card guloi jemon ache temon i thake. */
+(function(){
+  var EXEC_URL = "https://script.google.com/macros/s/AKfycbx5HH2LS6FDoHpnKoIM9tDYfNqQ1CxXCe2iFO1MColMUSpacgwnzdO95mwoyLHFovtvvw/exec";
+  var grid = document.querySelector("#extensions .grid.grid-3");
+  var buyProduct = document.getElementById("bProduct");
+  var buyBox = document.getElementById("buyBox");
+  if(!grid || !buyProduct) return;
+  function esc(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  /* priceLabel jemon "৳100/month" ba "$1/month" — card-e bold amount + "/ month". */
+  function priceParts(label){
+    var m = String(label || "").match(/^([^\/]+)\/(.*)$/);
+    if(m) return {amount: m[1].trim(), per: "/" + m[2].trim()};
+    return {amount: String(label || "").trim(), per: ""};
+  }
+  function optionText(p){
+    return p.name + (p.version ? " " + p.version : "") + " — " + (p.priceLabel || p.price) + " (Monthly Subscription)";
+  }
+  function render(products){
+    grid.innerHTML = "";
+    buyProduct.innerHTML = "";
+    products.forEach(function(p){
+      var pr = priceParts(p.priceLabel || p.price);
+      var card = document.createElement("div");
+      card.className = "card ext";
+      card.innerHTML =
+        "<p class=\"ext-cat\">" + esc(p.category || "Extension") + (p.version ? " &middot; " + esc(p.version) : "") + " &middot; Monthly Subscription</p>"
+        + "<h3 style=\"margin-top:8px\">" + esc(p.name) + "</h3>"
+        + "<p>" + esc(p.description || "") + "</p>"
+        + "<div class=\"price\"><b>" + esc(pr.amount) + "</b><span>" + esc(pr.per) + "</span></div>"
+        + "<p class=\"price-note\">Monthly subscription &mdash; license key valid for 30 days. Meyad sesh hole abar payment kore renew korte hobe.</p>"
+        + "<button type=\"button\" class=\"btn buy-btn\" data-product=\"" + esc(optionText(p)) + "\">Buy now &rarr;</button>"
+        + "<p class=\"ext-alt\">Age payment korun, Transaction ID submit korun, approve hole key + file apnar email e chole jabe.</p>";
+      if(p.imageUrl){
+        var img = document.createElement("img");
+        img.src = p.imageUrl; img.alt = p.name; img.loading = "lazy";
+        img.style.cssText = "border-radius:12px;margin-bottom:12px;max-height:180px;object-fit:cover;width:100%";
+        card.insertBefore(img, card.firstChild);
+      }
+      grid.appendChild(card);
+      var opt = document.createElement("option");
+      opt.textContent = optionText(p);
+      buyProduct.appendChild(opt);
+    });
+    /* Notun Buy button gulote ager moto click behaviour lagano. */
+    grid.querySelectorAll(".buy-btn").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        buyBox.classList.add("open");
+        buyProduct.value = btn.getAttribute("data-product");
+        if(window.updateAmount) updateAmount();
+        var payStep = document.getElementById("payStep");
+        if(payStep) payStep.classList.remove("open");
+        buyBox.scrollIntoView({behavior:"smooth", block:"start"});
+      });
+    });
+    /* Amount ekhon priceLabel theke: "$1" ba "৳100" — purono AI Tools check-er bodle. */
+    window.productAmount = function(prod){
+      var m = String(prod || "").match(/([$\u09F3]\s?[\d,]+)/);
+      return m ? m[1].replace(/\s/g, "") : "\u09F3100";
+    };
+    if(window.updateAmount) updateAmount();
+  }
+  fetch(EXEC_URL + "?action=products", {cache: "no-store"})
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(d && d.ok && d.products && d.products.length) render(d.products);
+    })
+    .catch(function(){ /* CMS fail: hardcoded card guloi thakbe */ });
+})();
+</script>
 </body>
 </html>

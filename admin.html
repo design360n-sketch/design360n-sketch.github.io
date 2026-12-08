@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — Design360n</title>
+<style>
+:root{--bg:#0B0B0B;--panel:#121212;--panel2:#161616;--line:rgba(255,255,255,.09);
+--text:#FFFFFF;--muted:#A7A7A0;--mint:#6FE8C0;--teal:#2ED3A3;--ink:#06231B;--radius:20px;--danger:#FF9D8A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{padding:32px 0 8px}
+h1{font-size:34px;line-height:1.15}
+h1 span{color:var(--mint)}
+.lede{color:var(--muted);margin-top:8px;max-width:720px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:24px 0}
+label{display:block;font-size:14px;color:var(--muted);margin:14px 0 6px}
+input,textarea,select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:11px 14px;font:inherit;font-size:15px}
+textarea{min-height:64px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+.btn{display:inline-block;background:var(--mint);color:var(--ink);border:0;border-radius:999px;padding:12px 26px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--mint);border:1px solid var(--mint)}
+.btn.danger{background:transparent;color:var(--danger);border:1px solid var(--danger);padding:8px 16px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:wait}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.status{margin-top:14px;font-weight:700}
+.status.ok{color:var(--mint)} .status.err{color:var(--danger)} .status.info{color:var(--muted)}
+.note{background:rgba(111,232,192,.08);border:1px solid rgba(111,232,192,.3);border-radius:14px;padding:16px 18px;color:var(--muted);font-size:15px}
+.note b{color:var(--text)}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top;text-align:left}
+th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+td input,td textarea{padding:8px 10px;font-size:14px}
+td .vis{width:auto}
+.hidden{display:none}
+footer{color:var(--muted);font-size:14px;padding:8px 0 40px}
+a{color:var(--mint)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Design360n <span>Admin</span></h1>
+  <p class="lede">এই ড্যাশবোর্ড থেকে ওয়েবসাইটের প্রোডাক্ট (Extensions) add / edit / delete করা যায়। Save করলেই live সাইটে আপডেট হয়ে যাবে।</p>
+</header>
+
+<!-- Login: Admin Key sudhu ei browser-er localStorage-e thake, kothao pathano hoy na chhara save request-e -->
+<section class="card" id="loginBox">
+  <h2>Admin Key দিন</h2>
+  <p class="lede">Key ta Apps Script project-er Script Properties-e <b>ADMIN_KEY</b> hishebe set kora ache. Key ta ekhane likhle sudhu ei browser-e save thakbe।</p>
+  <label for="adminKey">Admin Key *</label>
+  <input id="adminKey" type="password" autocomplete="off" placeholder="Admin Key">
+  <div class="row">
+    <button class="btn" id="loginBtn" type="button">Dashboard khulun &rarr;</button>
+  </div>
+  <p class="status" id="loginStatus" role="status"></p>
+</section>
+
+<section class="card hidden" id="dashBox">
+  <div class="row" style="margin-top:0;justify-content:space-between">
+    <h2>Products</h2>
+    <div class="row" style="margin-top:0">
+      <a class="btn ghost" id="sheetLink" href="https://docs.google.com/spreadsheets/d/1t0fu3amLtxpq_Rb3CnAfebd-rkOkI6_RWf4j0EdlAsk/edit" target="_blank" rel="noopener">Google Sheet khulun</a>
+      <button class="btn ghost" id="logoutBtn" type="button">Logout (Key muchun)</button>
+    </div>
+  </div>
+  <div class="note" style="margin-top:16px">
+    <b>Sheet diyeo edit kora jay:</b> Google Sheet-er <b>Products</b> tab-e row add / edit / delete korlei site theke pora hoy — Dashboard ar Sheet, duitai ek i backend। Visible <b>NO</b> korle product ta site-e dekhabe na, kintu Sheet-e thakbe।
+  </div>
+  <div style="overflow-x:auto">
+  <table id="prodTable">
+    <thead><tr>
+      <th>Name *</th><th>Category</th><th>Version</th><th>Price</th><th>PriceLabel</th>
+      <th>Description</th><th>Image URL</th><th>Visible</th><th>Order</th><th></th>
+    </tr></thead>
+    <tbody id="prodBody"></tbody>
+  </table>
+  </div>
+  <div class="row">
+    <button class="btn" id="addBtn" type="button">+ Add Product</button>
+    <button class="btn" id="saveBtn" type="button">Save sob product</button>
+    <button class="btn ghost" id="reloadBtn" type="button">Reload</button>
+  </div>
+  <p class="status" id="dashStatus" role="status"></p>
+</section>
+
+<footer><a href="/">← Website-e firun</a> · Admin page ta search engine-e ashe na (noindex)।</footer>
+</div>
+
+<script>
+/* CMS config — ekhanei ekmatro URL; bodlate hole sudhu ei line ta bodlan. */
+var EXEC_URL = "https://script.google.com/macros/s/AKfycbx5HH2LS6FDoHpnKoIM9tDYfNqQ1CxXCe2iFO1MColMUSpacgwnzdO95mwoyLHFovtvvw/exec";
+var KEY_STORE = "design360n_admin_key_v1";
+var SHEET_URL = "https://docs.google.com/spreadsheets/d/1t0fu3amLtxpq_Rb3CnAfebd-rkOkI6_RWf4j0EdlAsk/edit";
+
+var loginBox = document.getElementById("loginBox");
+var dashBox = document.getElementById("dashBox");
+var loginStatus = document.getElementById("loginStatus");
+var dashStatus = document.getElementById("dashStatus");
+var prodBody = document.getElementById("prodBody");
+
+function getKey(){ try { return localStorage.getItem(KEY_STORE) || ""; } catch(e){ return ""; } }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function setStatus(el, msg, kind){ el.textContent = msg || ""; el.className = "status" + (kind ? " " + kind : ""); }
+
+function rowHtml(p){
+  p = p || {};
+  return "<td><input data-f=\"name\" value=\"" + esc(p.name) + "\" placeholder=\"Product name\"></td>"
+    + "<td><input data-f=\"category\" value=\"" + esc(p.category) + "\" placeholder=\"Photoshop Panel\"></td>"
+    + "<td><input data-f=\"version\" value=\"" + esc(p.version) + "\" placeholder=\"v1.0\"></td>"
+    + "<td><input data-f=\"price\" value=\"" + esc(p.price) + "\" placeholder=\"100\"></td>"
+    + "<td><input data-f=\"priceLabel\" value=\"" + esc(p.priceLabel) + "\" placeholder=\"৳100/month\"></td>"
+    + "<td><textarea data-f=\"description\" placeholder=\"Short description\">" + esc(p.description) + "</textarea></td>"
+    + "<td><input data-f=\"imageUrl\" value=\"" + esc(p.imageUrl) + "\" placeholder=\"https://…\"></td>"
+    + "<td><input class=\"vis\" type=\"checkbox\" data-f=\"visible\"" + (p.visible === false ? "" : " checked") + "></td>"
+    + "<td><input data-f=\"sortOrder\" type=\"number\" value=\"" + esc(p.sortOrder == null ? "" : p.sortOrder) + "\" style=\"width:70px\"></td>"
+    + "<td><button class=\"btn danger\" type=\"button\" data-act=\"del\">Delete</button></td>";
+}
+function addRow(p){
+  var tr = document.createElement("tr");
+  tr.dataset.id = (p && p.id) || "";
+  tr.innerHTML = rowHtml(p);
+  prodBody.appendChild(tr);
+}
+function readRows(){
+  var out = [];
+  Array.prototype.forEach.call(prodBody.querySelectorAll("tr"), function(tr, i){
+    var p = { id: tr.dataset.id || "" };
+    tr.querySelectorAll("[data-f]").forEach(function(el){
+      p[el.getAttribute("data-f")] = el.type === "checkbox" ? el.checked : el.value.trim();
+    });
+    if (p.sortOrder === "" || p.sortOrder == null) p.sortOrder = i + 1;
+    p.sortOrder = parseInt(p.sortOrder, 10) || (i + 1);
+    out.push(p);
+  });
+  return out;
+}
+function render(products){
+  prodBody.innerHTML = "";
+  (products || []).forEach(addRow);
+  if (!products || !products.length) addRow({});
+}
+
+function loadProducts(){
+  setStatus(dashStatus, "Products load hocche…", "info");
+  return fetch(EXEC_URL + "?action=products", { cache: "no-store" })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (!d || !d.ok) throw new Error((d && d.error) || "Load hoy ni");
+      render(d.products || []);
+      setStatus(dashStatus, (d.products || []).length + " ta product load hoyeche.", "ok");
+    })
+    .catch(function(err){
+      setStatus(dashStatus, "Load korte problem: " + err.message + " — Sheet thekeo check korte paren.", "err");
+      render([]);
+    });
+}
+function showDash(){
+  loginBox.classList.add("hidden");
+  dashBox.classList.remove("hidden");
+  loadProducts();
+}
+
+document.getElementById("loginBtn").addEventListener("click", function(){
+  var key = document.getElementById("adminKey").value.trim();
+  if (!key) { setStatus(loginStatus, "Age Admin Key ta boshan.", "err"); return; }
+  try { localStorage.setItem(KEY_STORE, key); } catch(e){}
+  setStatus(loginStatus, "", "");
+  showDash();
+});
+document.getElementById("logoutBtn").addEventListener("click", function(){
+  try { localStorage.removeItem(KEY_STORE); } catch(e){}
+  location.reload();
+});
+document.getElementById("addBtn").addEventListener("click", function(){ addRow({ visible: true }); });
+document.getElementById("reloadBtn").addEventListener("click", loadProducts);
+prodBody.addEventListener("click", function(e){
+  if (e.target && e.target.getAttribute("data-act") === "del") {
+    var tr = e.target.closest("tr");
+    if (tr && confirm("Ei product ta muche felben? Save na korle change thakbe na.")) tr.remove();
+  }
+});
+document.getElementById("saveBtn").addEventListener("click", function(){
+  var btn = document.getElementById("saveBtn");
+  var products = readRows();
+  for (var i = 0; i < products.length; i++) {
+    if (!products[i].name) { setStatus(dashStatus, "Prottek product-er Name dite hobe (row " + (i + 1) + ").", "err"); return; }
+  }
+  btn.disabled = true;
+  setStatus(dashStatus, "Save hocche…", "info");
+  /* text/plain use kora hoyeche jate browser CORS preflight na pathay. */
+  fetch(EXEC_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify({ action: "saveProducts", key: getKey(), products: products })
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(d){
+    if (d && d.ok) {
+      setStatus(dashStatus, "Save hoyeche! " + d.count + " ta product ekhon live site-e dekhabe.", "ok");
+      loadProducts();
+    } else {
+      throw new Error((d && d.error) || "Save hoy ni");
+    }
+  })
+  .catch(function(err){
+    setStatus(dashStatus, "Save korte problem: " + err.message + (err.message === "bad key" ? " — Admin Key ta thik ache kina check korun." : ""), "err");
+  })
+  .finally(function(){ btn.disabled = false; });
+});
+
+/* Key age theke save thakle login box skip kore direct dashboard. */
+if (getKey()) showDash();
+</script>
+</body>
+</html>
