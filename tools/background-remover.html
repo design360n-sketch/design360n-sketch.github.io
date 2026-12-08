@@ -162,32 +162,58 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:30px 0;color:var
 .swatch{border:1px solid var(--line);border-radius:14px;height:92px;cursor:pointer;position:relative;padding:0;overflow:hidden;transition:transform .18s}.swatch:hover{transform:translateY(-2px)}
 .swatch span{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:800;padding:5px 4px}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
-/* ===== FINAL CLEAN LAYER 2026-12-08 — one coherent system =====
-   Same discipline as homepage: one gap, one radius, one accent. */
-:root{--muted:#B6B6AF;--line:rgba(255,255,255,.09)}
-body{background:var(--bg)}
+/* ===== FINAL CLEAN LAYER 2026-12-08 — premium minimal system =====
+   Same Pinterest-portfolio language as homepage: near-black canvas,
+   diffuse mint wash, glass header, frosted gradient cards, one accent. */
+:root{--muted:#B8B8B1;--line:rgba(255,255,255,.09);
+--grad:linear-gradient(100deg,var(--mint),var(--teal));
+--card-bg:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.015) 46%,color-mix(in srgb,var(--teal) 4.5%,var(--panel)));
+--card-line:color-mix(in srgb,var(--mint) 14%,transparent)}
+::selection{background:color-mix(in srgb,var(--teal) 55%,transparent);color:#fff}
+body{background:
+  radial-gradient(980px 500px at 86% -6%,color-mix(in srgb,var(--teal) 13%,transparent),transparent 62%),
+  radial-gradient(760px 430px at 4% -4%,color-mix(in srgb,var(--mint) 8%,transparent),transparent 58%),
+  linear-gradient(180deg,#0C0F0E,var(--bg) 680px)}
 .wrap{max-width:1100px}
-header{background:color-mix(in srgb,var(--bg) 90%,transparent);border-bottom:1px solid var(--line)}
-h1{font-size:clamp(38px,5.4vw,58px);line-height:1.06;letter-spacing:-.025em}
-h2{font-size:clamp(27px,3.8vw,38px);letter-spacing:-.02em}
+header{background:color-mix(in srgb,var(--bg) 74%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+h1{font-size:clamp(40px,5.6vw,62px);line-height:1.05;letter-spacing:-.028em}
+h1::after{content:"";display:block;width:76px;height:4px;border-radius:4px;margin-top:24px;background:var(--grad);box-shadow:0 6px 18px color-mix(in srgb,var(--teal) 35%,transparent)}
+h2{font-size:clamp(28px,3.8vw,40px);letter-spacing:-.022em}
 .lead{color:#EDEDE8}
-.eyebrow{color:var(--mint);letter-spacing:.14em;text-transform:uppercase;font-size:12px}
-.btn{background:linear-gradient(100deg,var(--mint),var(--teal));color:var(--ink);box-shadow:none;border-radius:999px}
-.btn:hover{opacity:.92;transform:none;box-shadow:none}
-.btn.ghost{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.2)}
-.btn.ghost:hover{border-color:var(--mint);color:var(--mint)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:none}
+.eyebrow{display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;color:var(--mint);letter-spacing:.14em;text-transform:uppercase;font-size:12px;
+  border:1px solid color-mix(in srgb,var(--mint) 30%,transparent);
+  background:linear-gradient(100deg,color-mix(in srgb,var(--mint) 12%,transparent),color-mix(in srgb,var(--teal) 7%,transparent))}
+.btn{background:var(--grad);color:var(--ink);border-radius:999px;
+  box-shadow:0 10px 26px color-mix(in srgb,var(--teal) 26%,transparent),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .2s,box-shadow .2s,filter .2s}
+.btn:hover{opacity:1;filter:brightness(1.05);transform:translateY(-2px);box-shadow:0 16px 34px color-mix(in srgb,var(--teal) 34%,transparent)}
+.btn.ghost{background:rgba(255,255,255,.03);color:var(--text);border:1px solid rgba(255,255,255,.18);box-shadow:none}
+.btn.ghost:hover{color:var(--mint);border-color:transparent;
+  background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--grad) border-box}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.card{background:var(--card-bg);border:1px solid var(--card-line);border-radius:16px;padding:28px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 18px 42px rgba(0,0,0,.3)}
 .steps{gap:20px;align-items:stretch}
 .step{display:flex;flex-direction:column;height:100%}
-.step p{color:var(--muted);line-height:1.6}
-.drop{border:1.5px dashed color-mix(in srgb,var(--mint) 42%,transparent);border-radius:16px}
-.drop:hover{border-color:var(--mint);background:color-mix(in srgb,var(--teal) 5%,transparent)}
-.tool-ico{background:color-mix(in srgb,var(--teal) 12%,transparent);border:1px solid color-mix(in srgb,var(--mint) 26%,transparent);color:var(--mint);border-radius:14px}
-.preview{border-radius:16px}
-.other a{background:var(--panel);border:1px solid var(--line)}
-.other a:hover{border-color:var(--mint);color:var(--mint)}
-footer{border-top:1px solid var(--line)}
-@media(max-width:640px){.card{padding:24px}.wrap{padding:0 20px}}
+.step b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step p{color:var(--muted);line-height:1.62}
+ul.tick li::before{background:var(--grad);box-shadow:0 0 8px color-mix(in srgb,var(--mint) 50%,transparent)}
+.drop{border:1.5px dashed color-mix(in srgb,var(--mint) 45%,transparent);border-radius:16px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--mint) 6%,transparent),transparent 60%)}
+.drop:hover{border-color:var(--mint);background:linear-gradient(160deg,color-mix(in srgb,var(--mint) 10%,transparent),color-mix(in srgb,var(--teal) 5%,transparent))}
+.tool-ico{color:var(--mint);border-radius:14px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--mint) 20%,transparent),color-mix(in srgb,var(--teal) 10%,transparent));
+  border:1px solid color-mix(in srgb,var(--mint) 32%,transparent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 22px color-mix(in srgb,var(--teal) 14%,transparent)}
+.preview{border-radius:16px;border:1px solid var(--card-line)}
+.other a{background:var(--card-bg);border:1px solid var(--card-line);transition:border-color .2s,color .2s,transform .2s}
+.other a:hover{border-color:color-mix(in srgb,var(--mint) 45%,transparent);color:var(--mint);transform:translateY(-2px)}
+footer{position:relative;border-top:0;
+  background:radial-gradient(760px 280px at 50% 118%,color-mix(in srgb,var(--teal) 10%,transparent),transparent 66%)}
+footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--mint) 55%,transparent),color-mix(in srgb,var(--teal) 55%,transparent),transparent)}
+@media(max-width:640px){.card{padding:24px}.wrap{padding:0 20px}.head{flex-wrap:wrap;gap:4px 10px}nav{display:flex;flex-wrap:wrap}nav a{margin-left:0;padding:7px 9px;font-size:13.5px}.eyebrow{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.btn:hover,.other a:hover{transform:none}}
 </style>
 </head>
 <body>
