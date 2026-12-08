@@ -1140,13 +1140,54 @@ if(orderSubmitBtn){
       listEl.appendChild(card);
     });
   }
+  var PENDING_KEY = 'design360n_reviews_pending';
+  function loadPending(){
+    try { return JSON.parse(localStorage.getItem(PENDING_KEY) || '[]'); } catch(e){ return []; }
+  }
+  function savePending(list){
+    try { localStorage.setItem(PENDING_KEY, JSON.stringify(list)); } catch(e){}
+  }
+  function sameReview(a, b){
+    return a.name === b.name && a.text === b.text && a.rating === b.rating;
+  }
+  function mergeLists(server, pending){
+    var out = server.slice();
+    pending.forEach(function(pr){
+      if(!out.some(function(sr){ return sameReview(sr, pr); })) out.push(pr);
+    });
+    return out;
+  }
+  function syncPending(){
+    var pending = loadPending();
+    if(!pending.length) return;
+    var one = pending[0];
+    fetch(EXEC_URL, {
+      method: 'POST',
+      headers: {'Content-Type': 'text/plain'},
+      body: JSON.stringify({action: 'submitReview', name: one.name, product: one.product, rating: one.rating, text: one.text})
+    })
+      .then(function(res){ return res.json(); })
+      .then(function(data){
+        if(data && data.ok){
+          savePending(pending.slice(1));
+          syncPending();
+          refresh();
+        }
+      })
+      .catch(function(){ /* pore abar try hobe */ });
+  }
   function refresh(){
     fetch(EXEC_URL + '?action=reviews')
       .then(function(res){ return res.json(); })
       .then(function(data){
-        if(data && data.ok && data.reviews){ render(data.reviews); saveCache(data.reviews); }
+        if(data && data.ok && data.reviews){
+          var merged = mergeLists(data.reviews, loadPending());
+          render(merged);
+          saveCache(merged);
+          syncPending();
+        }
       })
-      .catch(function(){ /* server na thakle cache-i dekhabe */ });
+      .catch(function(){ render(mergeLists(loadCache(), loadPending())); });
   }
   var picked = 0;
   var starBtns = Array.prototype.slice.call(document.querySelectorAll('#revStars button'));
@@ -1199,18 +1240,18 @@ if(orderSubmitBtn){
         } else { throw new Error((data && data.error) || 'failed'); }
       })
       .catch(function(){
-        var list = loadCache();
-        list.push(review);
-        saveCache(list);
-        render(list);
+        var pending = loadPending();
+        pending.push(review);
+        savePending(pending);
+        render(mergeLists(loadCache(), pending));
         form.reset();
         picked = 0;
         paintStars();
-        result.textContent = 'Server-e joma hoy ni — apatoto apnar device-e save holo. Pore abar try korun.';
+        result.textContent = 'Server-e joma hoy ni — apatoto apnar device-e save holo, server chalu hole nije thekei sobar kache chole jabe.';
         result.style.color = '';
       });
   });
-  render(loadCache());
+  render(mergeLists(loadCache(), loadPending()));
   refresh();
 })();
 
