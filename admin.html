@@ -85,6 +85,24 @@ a{color:var(--teal)}
 .ve-popup h3{font-size:18px;margin-bottom:6px}
 .ve-popup p{color:var(--muted);font-size:14.5px}
 .ve-popup .row{margin-top:14px}
+.mgr-row{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:12px;background:#fff}
+.mgr-row.mgr-hidden{opacity:.6}
+.mgr-main{flex:1;min-width:0}
+.mgr-meta{color:var(--muted);font-size:14px;margin-top:2px;word-break:break-word}
+.mgr-text{margin-top:8px;white-space:pre-wrap;word-break:break-word}
+.mgr-stars{color:#E8A13A;letter-spacing:2px}
+.mgr-badge{display:inline-block;background:var(--accent-soft);color:var(--teal);border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:700}
+.mgr-badge.off{background:#F1F1F1;color:var(--muted)}
+.mgr-badge.wait{background:#FFF4E0;color:#9A6A12}
+.mgr-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.preset-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.preset-btn{display:inline-flex;gap:9px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 9px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;color:var(--text)}
+.preset-btn:hover{border-color:#B9DCD1;background:var(--accent-soft)}
+.preset-sw{width:26px;height:26px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.08)}
+.colour-wrap{display:flex;gap:10px;align-items:center}
+.colour-wrap input[type="color"]{width:52px;height:44px;padding:3px;flex:none;cursor:pointer}
+.ve-page-select{width:auto;min-width:210px;padding:10px 14px;font-weight:700}
+@media(max-width:640px){.mgr-row{flex-direction:column}.mgr-actions{justify-content:flex-start}.ve-page-select{min-width:0;width:100%}}
 .ve-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--text);color:#fff;border-radius:10px;padding:13px 20px;font-weight:600;font-size:15px;z-index:110;box-shadow:0 16px 40px rgba(0,0,0,.3);max-width:92vw;text-align:center}
 </style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -113,6 +131,9 @@ a{color:var(--teal)}
   <button class="tab active" type="button" data-tab="visual">Visual Editor</button>
   <button class="tab" type="button" data-tab="products">Products</button>
   <button class="tab" type="button" data-tab="content">Site Content</button>
+  <button class="tab" type="button" data-tab="reviews">Reviews</button>
+  <button class="tab" type="button" data-tab="orders">Orders</button>
+  <button class="tab" type="button" data-tab="messages">Messages</button>
   <span class="spacer"></span>
   <a class="btn ghost" id="sheetLink" href="https://docs.google.com/spreadsheets/d/1t0fu3amLtxpq_Rb3CnAfebd-rkOkI6_RWf4j0EdlAsk/edit" target="_blank" rel="noopener">Open Google Sheet</a>
   <button class="btn ghost" id="logoutBtn" type="button">Logout</button>
@@ -125,12 +146,30 @@ a{color:var(--teal)}
       <button type="button" id="veDesktop" class="active">Desktop</button>
       <button type="button" id="veMobile">Mobile</button>
     </span>
+    <select class="ve-page-select" id="vePage" aria-label="Page to edit">
+      <option value="./">Homepage</option>
+      <option value="services/logo-design.html">Service: Logo Design</option>
+      <option value="services/brand-identity-design.html">Service: Brand Identity</option>
+      <option value="services/social-media-design.html">Service: Social Media</option>
+      <option value="services/youtube-thumbnail-design.html">Service: YouTube Thumbnail</option>
+      <option value="services/motion-graphics.html">Service: Motion Graphics</option>
+      <option value="services/packaging-design.html">Service: Packaging</option>
+      <option value="services/poster-design.html">Service: Poster &amp; Banner</option>
+      <option value="services/tshirt-design.html">Service: T-Shirt &amp; Hoodie</option>
+      <option value="tools/image-upscaler.html">Tool: Image Upscaler</option>
+      <option value="tools/ai-image-expander.html">Tool: AI Image Expander</option>
+      <option value="tools/background-remover.html">Tool: Background Remover</option>
+      <option value="tools/image-compressor.html">Tool: Image Compressor</option>
+      <option value="tools/image-converter.html">Tool: Image Converter</option>
+      <option value="tools/image-resizer.html">Tool: Image Resizer</option>
+      <option value="tools/color-palette-extractor.html">Tool: Colour Palette</option>
+    </select>
     <button class="btn ghost" type="button" id="veRefresh">Refresh preview</button>
     <a class="btn ghost" href="./" target="_blank" rel="noopener">Open live site</a>
     <span class="spacer"></span>
     <span class="ve-status" id="veStatus" role="status">All changes saved</span>
   </div>
-  <p class="ve-hint">This is your real website. <b>Click any text to change it</b>, click a photo to replace it. Press <b>Enter</b> or click outside to save — it goes live right away. Clear a text completely to remove it from the website.</p>
+  <p class="ve-hint">This is your real website. <b>Click any text to change it</b>, click a photo to replace it. Press <b>Enter</b> or click outside to save — it goes live right away. Use the <b>+ Add</b> buttons inside the page to add services, tools, work, menu links and whole new sections; hover a card to remove it or change its link. Pick another page above to edit it the same way.</p>
   <div class="ve-sections" id="veSections"><b>Show on website:</b></div>
   <div class="ve-frame-wrap">
     <iframe class="ve-frame" id="veFrame" title="Website preview — click to edit"></iframe>
@@ -162,8 +201,9 @@ a{color:var(--teal)}
 <section class="card hidden" id="contentBox">
   <h2>Site Content</h2>
   <div class="note" style="margin-top:16px">
-    <b>Every text on the homepage is here — no coding needed.</b> Change any text and press its <b>Save</b> button. Delete removes that text (the site falls back to its built-in wording). Design colours are at the bottom under <b>Design colours</b> — type a colour code like #2ED3A3. Edit a value and press <b>Save all content</b> — the live site picks it up on the next load. Theme colours are under <b>theme</b>. The two values with HTML tags (buy.pay_method_intro and buy.pay_instruction_template) keep the bold parts; {method} and {number} are filled in automatically.
+    <b>Every text on the homepage is here — no coding needed.</b> Change any text and press its <b>Save</b> button. Delete removes that text (the site falls back to its built-in wording). Design colours are at the bottom under <b>Design colours</b> — pick from the colour box, or use a ready-made colour set below. Edit a value and press <b>Save all content</b> — the live site picks it up on the next load. Theme colours are under <b>theme</b>. The two values with HTML tags (buy.pay_method_intro and buy.pay_instruction_template) keep the bold parts; {method} and {number} are filled in automatically.
   </div>
+  <div class="preset-row" id="themePresets"><b>Website colours:</b></div>
   <div id="contentGroups"></div>
   <div class="row">
     <button class="btn" id="saveContentBtn" type="button">Save all content</button>
@@ -177,6 +217,35 @@ a{color:var(--teal)}
     <input id="newValue" placeholder="Value" style="flex:1;min-width:200px">
     <button class="btn ghost" id="addContentBtn" type="button">+ Add row</button>
   </div>
+</section>
+
+<section class="card hidden" id="reviewsBox">
+  <h2>Reviews</h2>
+  <p class="lede">Every review visitors left on the website. <b>Hide</b> takes it off the website but keeps it here; <b>Delete</b> removes it forever. Changes are instant.</p>
+  <div class="row"><button class="btn ghost" id="reloadReviewsBtn" type="button">Reload</button></div>
+  <p class="status" id="reviewsStatus" role="status"></p>
+  <div id="reviewsList"></div>
+</section>
+
+<section class="card hidden" id="ordersBox">
+  <h2>Orders</h2>
+  <p class="lede">Buyers who paid by bKash/Nagad and submitted their Transaction ID. Check the payment, then press <b>Approve &amp; email key</b> — the license key and file link are emailed to the buyer right away.</p>
+  <div class="row"><button class="btn ghost" id="reloadOrdersBtn" type="button">Reload</button></div>
+  <p class="status" id="ordersStatus" role="status"></p>
+  <div id="ordersList"></div>
+  <h2 style="margin-top:34px">Design orders</h2>
+  <p class="lede">Clients who ordered a design package on the website. Change the status as you work: <b>New → In progress → Done</b>. It saves right away.</p>
+  <div class="row"><button class="btn ghost" id="reloadServiceOrdersBtn" type="button">Reload</button></div>
+  <p class="status" id="serviceOrdersStatus" role="status"></p>
+  <div id="serviceOrdersList"></div>
+</section>
+
+<section class="card hidden" id="messagesBox">
+  <h2>Messages</h2>
+  <p class="lede">Messages visitors wrote in the website chat, newest first.</p>
+  <div class="row"><button class="btn ghost" id="reloadMessagesBtn" type="button">Reload</button></div>
+  <p class="status" id="messagesStatus" role="status"></p>
+  <div id="messagesList"></div>
 </section>
 
 <footer><a href="/">← Back to website</a> · This admin page does not appear in search engines (noindex).</footer>
@@ -296,8 +365,14 @@ function switchTab(name){
   document.getElementById("visualBox").classList.toggle("hidden", name !== "visual");
   dashBox.classList.toggle("hidden", name !== "products");
   contentBox.classList.toggle("hidden", name !== "content");
+  document.getElementById("reviewsBox").classList.toggle("hidden", name !== "reviews");
+  document.getElementById("ordersBox").classList.toggle("hidden", name !== "orders");
+  document.getElementById("messagesBox").classList.toggle("hidden", name !== "messages");
   document.body.classList.toggle("wide", name === "visual");
   if (name === "visual") initVisualEditor();
+  if (name === "reviews" && !reviewsLoaded) loadReviews();
+  if (name === "orders" && !ordersLoaded) { loadOrders(); loadServiceOrders(); }
+  if (name === "messages" && !messagesLoaded) loadMessages();
 }
 document.getElementById("tabBar").addEventListener("click", function(e){
   var t = e.target.closest ? e.target.closest(".tab") : null;
@@ -353,7 +428,17 @@ var SECTION_TITLES = {
   nav: "Top menu", hero: "Homepage top (hero)", reviews: "Reviews section",
   services: "Services section", tools: "Free tools section", projects: "Selected Work (portfolio)",
   extensions: "Products section", buy: "Buy / payment box", faq: "FAQ (questions)",
-  contact: "Contact section", footer: "Footer (page bottom)", theme: "Design colours", site: "Website sections (show / hide)"
+  contact: "Contact section", footer: "Footer (page bottom)", theme: "Design colours", site: "Website sections (show / hide)",
+  order: "Order a design (packages)",
+  custom1: "New section 1", custom2: "New section 2", custom3: "New section 3",
+  svc_logo: "Service page — Logo Design", svc_brand_identity: "Service page — Brand Identity",
+  svc_social: "Service page — Social Media", svc_thumbnail: "Service page — YouTube Thumbnail",
+  svc_motion: "Service page — Motion Graphics", svc_packaging: "Service page — Packaging",
+  svc_poster: "Service page — Poster & Banner", svc_tshirt: "Service page — T-Shirt & Hoodie",
+  tool_upscaler: "Tool page — Image Upscaler", tool_expander: "Tool page — AI Image Expander",
+  tool_bgremover: "Tool page — Background Remover", tool_compressor: "Tool page — Image Compressor",
+  tool_converter: "Tool page — Image Converter", tool_resizer: "Tool page — Image Resizer",
+  tool_palette: "Tool page — Colour Palette"
 };
 var FRIENDLY_KEYS = {
   "hero.portrait_url": "Your photo", "hero.cta1": "First button", "hero.cta2": "Second button",
@@ -364,7 +449,14 @@ var FRIENDLY_KEYS = {
   "site.show_reviews": "Show Reviews section", "site.show_services": "Show Services section",
   "site.show_tools": "Show Free Tools section", "site.show_projects": "Show Selected Work section",
   "site.show_extensions": "Show Products section", "site.show_faq": "Show FAQ section",
-  "site.show_contact": "Show Contact section"
+  "site.show_contact": "Show Contact section", "site.show_order": "Show Order a design section",
+  "site.show_custom1": "Show New section 1", "site.show_custom2": "Show New section 2",
+  "site.show_custom3": "Show New section 3",
+  "projects.card7_image": "Work photo 7", "projects.card8_image": "Work photo 8",
+  "projects.card9_image": "Work photo 9", "projects.card10_image": "Work photo 10",
+  "projects.card11_image": "Work photo 11", "projects.card12_image": "Work photo 12",
+  "theme.accent": "Main colour", "theme.mint": "Light colour",
+  "theme.background": "Page background", "theme.text": "Text colour"
 };
 function friendlyLabel(section, key){
   if (FRIENDLY_KEYS[section + "." + key]) return FRIENDLY_KEYS[section + "." + key];
@@ -389,10 +481,14 @@ function renderContent(rows){
       contentGroups.appendChild(h);
     }
     var longText = r.value.length > 80 || r.value.indexOf("<") >= 0;
+    var isColour = r.section === "theme";
+    var colourValue = /^#[0-9a-fA-F]{6}$/.test(r.value.trim()) ? r.value.trim() : "#2ED3A3";
     var row = document.createElement("div");
     row.className = "content-row";
     row.innerHTML = "<div class=\"content-key\"><b>" + esc(friendlyLabel(r.section, r.key)) + "</b><br><small>" + esc(r.section + "." + r.key) + "</small></div>"
-      + (longText
+      + (isColour
+          ? "<div class=\"colour-wrap\"><input type=\"color\" data-colour=\"" + i + "\" value=\"" + colourValue + "\" aria-label=\"Pick a colour\"><input data-c=\"" + i + "\" value=\"" + esc(r.value) + "\"></div>"
+          : longText
           ? "<textarea data-c=\"" + i + "\">" + esc(r.value) + "</textarea>"
           : "<input data-c=\"" + i + "\" value=\"" + esc(r.value) + "\">")
       + "<button class=\"btn\" type=\"button\" data-save-content=\"" + i + "\">Save</button>"
@@ -529,6 +625,21 @@ contentGroups.addEventListener("click", function(e){
   });
 });
 
+contentGroups.addEventListener("change", function(e){
+  var picker = e.target;
+  if (!picker.hasAttribute || !picker.hasAttribute("data-colour")) return;
+  var idx = parseInt(picker.getAttribute("data-colour"), 10);
+  var rows = readContent();
+  var r = rows[idx];
+  if (!r) return;
+  r.value = picker.value.toUpperCase();
+  var input = contentGroups.querySelector('[data-c="' + idx + '"]');
+  if (input) input.value = r.value;
+  setStatus(contentStatus, "Saving colour…", "info");
+  adminPost({ action: "saveContentRow", section: r.section, contentKey: r.key, value: r.value })
+    .then(function(){ setStatus(contentStatus, friendlyLabel(r.section, r.key) + " saved ✓ — reload the website to see it.", "ok"); })
+    .catch(function(err){ setStatus(contentStatus, err.message, "err"); });
+});
 contentGroups.addEventListener("click", function(e){
   var btn = e.target.closest ? e.target.closest("[data-del-content]") : null;
   if (!btn) return;
@@ -658,7 +769,11 @@ var VE_SECTIONS = [
   { key: "show_projects",   id: "projects",   label: "Selected Work" },
   { key: "show_extensions", id: "extensions", label: "Products" },
   { key: "show_faq",        id: "faq",        label: "FAQ" },
-  { key: "show_contact",    id: "contact",    label: "Contact" }
+  { key: "show_contact",    id: "contact",    label: "Contact" },
+  { key: "show_order",      id: "order",      label: "Order a design" },
+  { key: "show_custom1",    id: "custom1",    label: "New section 1" },
+  { key: "show_custom2",    id: "custom2",    label: "New section 2" },
+  { key: "show_custom3",    id: "custom3",    label: "New section 3" }
 ];
 
 function veSetStatus(msg, isErr){
@@ -748,7 +863,14 @@ function veApplySectionInPreview(sec, on){
     if (!doc) return;
     var el = doc.getElementById(sec.id);
     if (!el) return;
-    el.style.display = "";
+    if (sec.id.indexOf("custom") === 0) {
+      var t = el.querySelector("[data-cms$='.title']");
+      var hasTitle = t && t.textContent.trim() && t.textContent.trim() !== "(removed — click to write)" &&
+                     !t.hasAttribute("data-ve-empty");
+      el.style.display = hasTitle ? "" : "none";
+    } else {
+      el.style.display = "";
+    }
     el.classList.toggle("ve-hidden-section", !on);
   } catch(e){}
 }
@@ -764,8 +886,7 @@ function initVisualEditor(){
   veFrame.src = "./?ve=" + Date.now();
 }
 document.getElementById("veRefresh").addEventListener("click", function(){
-  veSetStatus("Loading preview…");
-  veFrame.src = "./?ve=" + Date.now();
+  veLoadPage(veCurrentPage);
 });
 document.getElementById("veDesktop").addEventListener("click", function(){ veSetSize(false); });
 document.getElementById("veMobile").addEventListener("click", function(){ veSetSize(true); });
@@ -791,12 +912,28 @@ function setupEditorFrame(doc, win){
     "#veFaqBar button{background:#fff;color:#17201C;border:1px solid #CBD3CF;border-radius:8px;padding:7px 13px;" +
     "font:700 13px Inter,Arial,sans-serif;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.3)}" +
     "#veFaqBar button.ve-del{color:#C0392B;border-color:#EBC5BF}" +
-    ".ve-faq-empty summary{color:#6FE8C0!important}";
+    ".ve-faq-empty summary{color:#6FE8C0!important}" +
+    ".ve-add-btn{display:block;width:100%;margin:18px 0 4px;padding:16px;background:rgba(46,211,163,.08);" +
+    "border:2px dashed rgba(46,211,163,.65);border-radius:14px;color:#6FE8C0;" +
+    "font:700 15px Inter,Arial,sans-serif;cursor:pointer;text-align:center}" +
+    ".ve-add-btn:hover{background:rgba(46,211,163,.18)}" +
+    ".ve-add-inline{display:inline-block;width:auto;margin:10px 0;padding:9px 18px;border-radius:999px;font-size:13.5px}" +
+    "#veSlotBar{position:absolute;z-index:9999;display:none;gap:6px}" +
+    "#veSlotBar button{background:#fff;color:#17201C;border:1px solid #CBD3CF;border-radius:8px;padding:7px 13px;" +
+    "font:700 13px Inter,Arial,sans-serif;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.3)}" +
+    "#veSlotBar button.ve-del{color:#C0392B;border-color:#EBC5BF}";
   doc.head.appendChild(style);
 
   var label = doc.createElement("div");
   label.id = "veLabel";
   doc.body.appendChild(label);
+  var slotBar = doc.createElement("div");
+  slotBar.id = "veSlotBar";
+  slotBar.innerHTML = '<button type="button" data-ve-slot="link">🔗 Link</button>' +
+                      '<button type="button" class="ve-del" data-ve-slot="remove">× Remove</button>';
+  doc.body.appendChild(slotBar);
+  var slotTarget = null;   /* card/link under the slot bar */
+  var sectionTarget = null; /* custom section under the slot bar */
   var faqBar = doc.createElement("div");
   faqBar.id = "veFaqBar";
   faqBar.innerHTML = '<button type="button" data-ve-faq="add">+ Add question</button>' +
@@ -806,6 +943,7 @@ function setupEditorFrame(doc, win){
   /* Texts removed earlier are hidden on the live site; show them here as
      placeholders so they can be clicked and written again. */
   doc.querySelectorAll("[data-cms]").forEach(function(el){
+    if (el.closest && (el.closest("[data-slot]") || el.closest(".custom-section"))) return;
     if (el.style.display === "none") {
       el.style.display = "";
       if (!el.textContent.trim()) {
@@ -818,6 +956,34 @@ function setupEditorFrame(doc, win){
   /* Open every FAQ so questions AND answers can be clicked. */
   doc.querySelectorAll(".faq-list details").forEach(function(d){ d.open = true; });
   refreshFaqEditor(doc);
+  /* WordPress panel: + Add buttons (editor-only, injected here — never on
+     the live site) for services, tools, work, menu links, new sections. */
+  function addButton(label, group, inline){
+    var b = doc.createElement("button");
+    b.type = "button";
+    b.className = "ve-add-btn" + (inline ? " ve-add-inline" : "");
+    b.textContent = label;
+    b.setAttribute("data-ve-add", group);
+    return b;
+  }
+  [["services", "#services .grid"], ["tools", "#tools .grid"], ["projects", "#projects .grid"]]
+    .forEach(function(pair){
+      var grid = doc.querySelector(pair[1]);
+      if (grid && grid.parentNode) {
+        grid.parentNode.insertBefore(addButton(VE_SLOT_GROUPS[pair[0]].addLabel, pair[0]), grid.nextSibling);
+      }
+    });
+  var mainNav = doc.getElementById("mainNav");
+  if (mainNav && mainNav.parentNode) {
+    mainNav.parentNode.insertBefore(addButton(VE_SLOT_GROUPS.nav.addLabel, "nav", true), mainNav.nextSibling);
+  }
+  var faqSec = doc.getElementById("faq");
+  if (faqSec && faqSec.parentNode) {
+    var wrap = doc.createElement("div");
+    wrap.className = "wrap";
+    wrap.appendChild(addButton("+ Add section", "section"));
+    faqSec.parentNode.insertBefore(wrap, faqSec);
+  }
   syncSectionToggles();
 
   var editing = null;      /* element being edited */
@@ -848,6 +1014,27 @@ function setupEditorFrame(doc, win){
     hovered = el;
     if (el && el !== editing) { el.classList.add("ve-hover"); showLabel(el); }
     else if (!el) hideLabel();
+    var slotEl = e.target.closest ? e.target.closest("[data-slot]") : null;
+    var customSec = e.target.closest ? e.target.closest(".custom-section") : null;
+    if (slotEl && slotEl.style.display !== "none" && !slotIsEmpty(slotEl)) {
+      slotTarget = slotEl; sectionTarget = null;
+      var sr = slotEl.getBoundingClientRect();
+      slotBar.style.display = "flex";
+      slotBar.querySelector('[data-ve-slot="link"]').style.display = "";
+      slotBar.querySelector('[data-ve-slot="remove"]').textContent = "× Remove";
+      slotBar.style.left = Math.max(4, sr.right + win.scrollX - 190) + "px";
+      slotBar.style.top = (sr.top + win.scrollY + 8) + "px";
+    } else if (customSec && customSec.style.display !== "none") {
+      sectionTarget = customSec; slotTarget = null;
+      var cr = customSec.getBoundingClientRect();
+      slotBar.style.display = "flex";
+      slotBar.querySelector('[data-ve-slot="link"]').style.display = "none";
+      slotBar.querySelector('[data-ve-slot="remove"]').textContent = "× Remove section";
+      slotBar.style.left = Math.max(4, cr.right + win.scrollX - 190) + "px";
+      slotBar.style.top = (cr.top + win.scrollY + 8) + "px";
+    } else if (!e.target.closest || !e.target.closest("#veSlotBar")) {
+      slotBar.style.display = "none";
+    }
     var det = e.target.closest ? e.target.closest(".faq-list details") : null;
     if (det) {
       faqTarget = det;
@@ -861,9 +1048,9 @@ function setupEditorFrame(doc, win){
   });
   doc.addEventListener("mouseleave", function(){
     if (hovered) hovered.classList.remove("ve-hover");
-    hovered = null; hideLabel(); faqBar.style.display = "none";
+    hovered = null; hideLabel(); faqBar.style.display = "none"; slotBar.style.display = "none";
   });
-  win.addEventListener("scroll", function(){ hideLabel(); faqBar.style.display = "none"; }, { passive: true });
+  win.addEventListener("scroll", function(){ hideLabel(); faqBar.style.display = "none"; slotBar.style.display = "none"; }, { passive: true });
 
   function cleanHtml(html){
     var tmp = doc.createElement("div");
@@ -940,6 +1127,26 @@ function setupEditorFrame(doc, win){
   doc.addEventListener("submit", function(e){ e.preventDefault(); }, true);
 
   doc.addEventListener("click", function(e){
+    /* WordPress panel: + Add buttons and card/link/section controls */
+    var addBtn = e.target.closest ? e.target.closest("[data-ve-add]") : null;
+    if (addBtn) {
+      e.preventDefault(); e.stopPropagation();
+      finishEdit(true);
+      var group = addBtn.getAttribute("data-ve-add");
+      if (group === "section") veAddSection(doc);
+      else veAddSlot(doc, group);
+      return;
+    }
+    var slotBtn = e.target.closest ? e.target.closest("[data-ve-slot]") : null;
+    if (slotBtn) {
+      e.preventDefault(); e.stopPropagation();
+      finishEdit(true);
+      if (slotBtn.getAttribute("data-ve-slot") === "link" && slotTarget) openLinkPopup(slotTarget, {});
+      else if (sectionTarget) veRemoveSection(doc, sectionTarget);
+      else if (slotTarget) veRemoveSlot(doc, slotTarget);
+      slotBar.style.display = "none";
+      return;
+    }
     /* FAQ add/delete buttons */
     var faqBtn = e.target.closest ? e.target.closest("[data-ve-faq]") : null;
     if (faqBtn) {
@@ -1195,6 +1402,478 @@ function openOptionsPopup(select){
     chain.then(function(){ closeVePopup(); veToast("Choices saved — live on the website."); })
          .catch(function(){});
   });
+}
+
+
+/* ================= WordPress panel additions (2026-12-08) =================
+   Reviews manager, Orders, Messages, colour presets, page picker, and
+   add/remove controls for cards, menu links and new sections. */
+function adminPost(payload){
+  payload.key = getKey();
+  return fetch(EXEC_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify(payload)
+  }).then(function(r){ return r.json(); }).then(function(d){
+    if (!d || !d.ok) throw new Error((d && d.error) || "Something went wrong. Try again.");
+    return d;
+  });
+}
+
+/* ---- Reviews manager ---- */
+var reviewsStatus = document.getElementById("reviewsStatus");
+var reviewsList = document.getElementById("reviewsList");
+var reviewsLoaded = false;
+function starsText(n){
+  var out = "";
+  for (var i = 1; i <= 5; i++) out += i <= n ? "★" : "☆";
+  return out;
+}
+function loadReviews(){
+  setStatus(reviewsStatus, "Loading reviews…", "info");
+  return adminPost({ action: "adminReviews" }).then(function(d){
+    reviewsLoaded = true;
+    var list = d.reviews || [];
+    reviewsList.innerHTML = "";
+    if (!list.length) {
+      reviewsList.innerHTML = '<p class="lede">No reviews yet. When visitors leave a review on the website, it appears here.</p>';
+    }
+    list.forEach(function(rv){
+      var hidden = String(rv.status).toUpperCase() !== "APPROVED";
+      var div = document.createElement("div");
+      div.className = "mgr-row" + (hidden ? " mgr-hidden" : "");
+      div.innerHTML =
+        '<div class="mgr-main"><b>' + esc(rv.name) + '</b> <span class="mgr-stars">' + starsText(rv.rating) + '</span>' +
+        '<div class="mgr-meta">' + esc(rv.date) + (rv.product ? " · " + esc(rv.product) : "") +
+        ' · <span class="mgr-badge' + (hidden ? " off" : "") + '">' + (hidden ? "Hidden" : "Showing on website") + '</span></div>' +
+        '<p class="mgr-text">' + esc(rv.text) + '</p></div>' +
+        '<div class="mgr-actions">' +
+        '<button class="btn ghost" type="button" data-rev-toggle>' + (hidden ? "Show" : "Hide") + '</button>' +
+        '<button class="btn danger" type="button" data-rev-del>Delete</button></div>';
+      div.querySelector("[data-rev-toggle]").addEventListener("click", function(){
+        var btn = this;
+        btn.disabled = true; btn.textContent = "Saving…";
+        adminPost({ action: "setReviewStatus", row: rv.row, name: rv.name, text: rv.text,
+                    status: hidden ? "Approved" : "Hidden" })
+          .then(function(){
+            setStatus(reviewsStatus, hidden ? "Review is now showing on the website ✓" : "Review hidden from the website ✓", "ok");
+            loadReviews();
+          })
+          .catch(function(err){ btn.disabled = false; setStatus(reviewsStatus, err.message, "err"); });
+      });
+      div.querySelector("[data-rev-del]").addEventListener("click", function(){
+        if (!confirm("Delete this review forever?\n\n\"" + rv.text + "\" — " + rv.name)) return;
+        var btn = this;
+        btn.disabled = true; btn.textContent = "Deleting…";
+        adminPost({ action: "deleteReview", row: rv.row, name: rv.name, text: rv.text })
+          .then(function(){ setStatus(reviewsStatus, "Review deleted ✓", "ok"); loadReviews(); })
+          .catch(function(err){ btn.disabled = false; setStatus(reviewsStatus, err.message, "err"); });
+      });
+      reviewsList.appendChild(div);
+    });
+    setStatus(reviewsStatus, list.length + (list.length === 1 ? " review." : " reviews."), "ok");
+  }).catch(function(err){
+    setStatus(reviewsStatus, "Problem loading reviews: " + err.message, "err");
+  });
+}
+document.getElementById("reloadReviewsBtn").addEventListener("click", loadReviews);
+
+/* ---- Orders ---- */
+var ordersStatus = document.getElementById("ordersStatus");
+var ordersList = document.getElementById("ordersList");
+var ordersLoaded = false;
+function loadOrders(){
+  setStatus(ordersStatus, "Loading orders…", "info");
+  return adminPost({ action: "adminOrders" }).then(function(d){
+    ordersLoaded = true;
+    var list = d.orders || [];
+    ordersList.innerHTML = "";
+    if (!list.length) {
+      ordersList.innerHTML = '<p class="lede">No orders yet. When a buyer pays and submits their Transaction ID on the website, the order appears here for approval.</p>';
+    }
+    list.forEach(function(o){
+      var sent = String(o.status).toUpperCase() === "SENT";
+      var div = document.createElement("div");
+      div.className = "mgr-row";
+      div.innerHTML =
+        '<div class="mgr-main"><b>' + esc(o.name) + '</b> — ' + esc(o.product) +
+        '<div class="mgr-meta">' + esc(o.date) + ' · ' + esc(o.email) + '</div>' +
+        '<div class="mgr-meta">' + esc(o.method) + ' · TrxID <b>' + esc(o.trxId) + '</b>' +
+        (o.amount ? ' · ' + esc(o.amount) : '') +
+        ' · <span class="mgr-badge' + (sent ? "" : " wait") + '">' + (sent ? "Approved — key sent" : "Waiting for approval") + '</span></div>' +
+        (sent && o.key ? '<div class="mgr-meta">License key: <b>' + esc(o.key) + '</b></div>' : '') +
+        '</div>' +
+        '<div class="mgr-actions">' +
+        (sent ? '' : '<button class="btn" type="button" data-order-approve>Approve &amp; email key</button>') +
+        '</div>';
+      var btn = div.querySelector("[data-order-approve]");
+      if (btn) btn.addEventListener("click", function(){
+        if (!confirm("Approve this order?\n\n" + o.name + " — " + o.product + "\n" + o.method + " TrxID " + o.trxId +
+                     "\n\nThe license key + file link will be emailed to " + o.email + " right away.")) return;
+        btn.disabled = true; btn.textContent = "Approving…";
+        adminPost({ action: "adminApproveOrder", row: o.row, trxId: o.trxId })
+          .then(function(res){
+            var msg = res.already
+              ? "This order was already approved. Key: " + res.key
+              : "Approved ✓ Key " + res.key + " emailed to " + res.email + " with the file link.";
+            return loadOrders().then(function(){ setStatus(ordersStatus, msg, "ok"); });
+          })
+          .catch(function(err){
+            btn.disabled = false; btn.textContent = "Approve & email key";
+            setStatus(ordersStatus, err.message, "err");
+          });
+      });
+      ordersList.appendChild(div);
+    });
+    var waiting = list.filter(function(o){ return String(o.status).toUpperCase() !== "SENT"; }).length;
+    setStatus(ordersStatus, list.length + (list.length === 1 ? " order" : " orders") +
+      (waiting ? " — " + waiting + " waiting for approval." : "."), "ok");
+  }).catch(function(err){
+    setStatus(ordersStatus, "Problem loading orders: " + err.message, "err");
+  });
+}
+document.getElementById("reloadOrdersBtn").addEventListener("click", loadOrders);
+
+/* ---- Design (service) orders ---- */
+var serviceOrdersStatus = document.getElementById("serviceOrdersStatus");
+var serviceOrdersList = document.getElementById("serviceOrdersList");
+function loadServiceOrders(){
+  setStatus(serviceOrdersStatus, "Loading design orders…", "info");
+  return adminPost({ action: "adminServiceOrders" }).then(function(d){
+    var list = d.orders || [];
+    serviceOrdersList.innerHTML = "";
+    if (!list.length) {
+      serviceOrdersList.innerHTML = '<p class="lede">No design orders yet. When a client orders a package on the website, it appears here.</p>';
+    }
+    list.forEach(function(o){
+      var div = document.createElement("div");
+      div.className = "mgr-row";
+      var badgeClass = o.status === "Done" ? "" : (o.status === "In progress" ? " wait" : " off");
+      div.innerHTML =
+        '<div class="mgr-main"><b>' + esc(o.name) + '</b> — ' + esc(o.package) +
+        ' <span class="mgr-badge' + badgeClass + '">' + esc(o.status || "New") + '</span>' +
+        '<div class="mgr-meta">' + esc(o.date) + ' · ' + esc(o.contact) +
+        (o.deadline ? ' · Deadline: ' + esc(o.deadline) : '') + '</div>' +
+        '<p class="mgr-text">' + esc(o.details) + '</p></div>' +
+        '<div class="mgr-actions"><select data-so-status aria-label="Order status" style="width:auto">' +
+        ["New", "In progress", "Done"].map(function(st){
+          return '<option' + (st === o.status ? ' selected' : '') + '>' + st + '</option>';
+        }).join("") + '</select></div>';
+      div.querySelector("[data-so-status]").addEventListener("change", function(){
+        var sel = this;
+        sel.disabled = true;
+        adminPost({ action: "setServiceOrderStatus", row: o.row, name: o.name,
+                    package: o.package, status: sel.value })
+          .then(function(){
+            setStatus(serviceOrdersStatus, "Status saved ✓ — " + o.name + " is now \"" + sel.value + "\".", "ok");
+            loadServiceOrders();
+          })
+          .catch(function(err){ sel.disabled = false; setStatus(serviceOrdersStatus, err.message, "err"); });
+      });
+      serviceOrdersList.appendChild(div);
+    });
+    var fresh = list.filter(function(o){ return (o.status || "New") === "New"; }).length;
+    setStatus(serviceOrdersStatus, list.length + (list.length === 1 ? " design order" : " design orders") +
+      (fresh ? " — " + fresh + " new." : "."), "ok");
+  }).catch(function(err){
+    setStatus(serviceOrdersStatus, "Problem loading design orders: " + err.message, "err");
+  });
+}
+document.getElementById("reloadServiceOrdersBtn").addEventListener("click", loadServiceOrders);
+
+/* ---- Messages (website chat) ---- */
+var messagesStatus = document.getElementById("messagesStatus");
+var messagesList = document.getElementById("messagesList");
+var messagesLoaded = false;
+function loadMessages(){
+  setStatus(messagesStatus, "Loading messages…", "info");
+  return adminPost({ action: "adminMessages" }).then(function(d){
+    messagesLoaded = true;
+    var list = d.messages || [];
+    messagesList.innerHTML = "";
+    if (!list.length) {
+      messagesList.innerHTML = '<p class="lede">No messages yet. When a visitor writes in the website chat, their message appears here.</p>';
+    }
+    list.forEach(function(m){
+      var div = document.createElement("div");
+      div.className = "mgr-row";
+      div.innerHTML =
+        '<div class="mgr-main"><p class="mgr-text" style="margin-top:0">' + esc(m.message) + '</p>' +
+        '<div class="mgr-meta">' + esc(m.date) + (m.source ? " · " + esc(m.source) : "") +
+        (m.page ? " · " + esc(m.page) : "") + '</div></div>' +
+        '<div class="mgr-actions"><button class="btn danger" type="button" data-msg-del>Delete</button></div>';
+      div.querySelector("[data-msg-del]").addEventListener("click", function(){
+        if (!confirm("Delete this message?")) return;
+        var btn = this;
+        btn.disabled = true; btn.textContent = "Deleting…";
+        adminPost({ action: "deleteMessage", row: m.row, message: m.message })
+          .then(function(){ setStatus(messagesStatus, "Message deleted ✓", "ok"); loadMessages(); })
+          .catch(function(err){ btn.disabled = false; setStatus(messagesStatus, err.message, "err"); });
+      });
+      messagesList.appendChild(div);
+    });
+    setStatus(messagesStatus, list.length + (list.length === 1 ? " message." : " messages."), "ok");
+  }).catch(function(err){
+    setStatus(messagesStatus, "Problem loading messages: " + err.message, "err");
+  });
+}
+document.getElementById("reloadMessagesBtn").addEventListener("click", loadMessages);
+
+/* ---- Colour presets (Site Content) ---- */
+var THEME_PRESETS = [
+  { name: "Mint / Teal", accent: "#2ED3A3", mint: "#6FE8C0" },
+  { name: "Blue",        accent: "#2E7CF6", mint: "#7CC4FF" },
+  { name: "Purple",      accent: "#8B5CF6", mint: "#C4B5FD" },
+  { name: "Orange",      accent: "#F97316", mint: "#FDBA74" }
+];
+(function buildPresets(){
+  var box = document.getElementById("themePresets");
+  if (!box) return;
+  THEME_PRESETS.forEach(function(p){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "preset-btn";
+    btn.innerHTML = '<span class="preset-sw" style="background:linear-gradient(135deg,' +
+      p.mint + ',' + p.accent + ')"></span>' + esc(p.name);
+    btn.addEventListener("click", function(){
+      btn.disabled = true;
+      setStatus(contentStatus, "Saving colours…", "info");
+      adminPost({ action: "saveContentRow", section: "theme", contentKey: "accent", value: p.accent })
+        .then(function(){ return adminPost({ action: "saveContentRow", section: "theme", contentKey: "mint", value: p.mint }); })
+        .then(function(){
+          btn.disabled = false;
+          setStatus(contentStatus, p.name + " colours saved ✓ — reload the website to see them.", "ok");
+          loadContent();
+        })
+        .catch(function(err){ btn.disabled = false; setStatus(contentStatus, err.message, "err"); });
+    });
+    box.appendChild(btn);
+  });
+})();
+
+/* ---- Visual Editor: page picker ---- */
+var veCurrentPage = "./";
+var vePageSelect = document.getElementById("vePage");
+function veLoadPage(path){
+  veCurrentPage = path;
+  veSetStatus("Loading preview…");
+  document.getElementById("veSections").style.display = path === "./" ? "" : "none";
+  veFrame.src = path + "?ve=" + Date.now();
+}
+if (vePageSelect) vePageSelect.addEventListener("change", function(){
+  veLoadPage(vePageSelect.value);
+});
+
+/* ---- Visual Editor: add/remove cards, menu links, new sections ---- */
+var VE_SLOT_GROUPS = {
+  services: { noun: "service", addLabel: "+ Add service", max: 12,
+    fields: [["title", "New service — click to change it"],
+             ["desc", "Write what this service includes — click to change it."],
+             ["link", "See more →"]] },
+  tools: { noun: "tool", addLabel: "+ Add tool", max: 10,
+    fields: [["title", "New tool — click to change it"],
+             ["desc", "Write what this tool does — click to change it."],
+             ["link", "Use free tool →"]] },
+  projects: { noun: "work", addLabel: "+ Add work", max: 12,
+    fields: [["title", "New work — click to change it"]] },
+  nav: { noun: "menu link", addLabel: "+ Add link", max: 10, fields: [] }
+};
+function slotBase(el){
+  /* services.card9_title -> {section:"services", base:"card9"} ; nav.link7 -> {section:"nav", base:"link7"} */
+  var p = splitKey(el.getAttribute("data-slot-title"));
+  return { section: p.section, base: p.key.replace(/_title$/, "") };
+}
+function slotTitleEl(el){
+  if (el.hasAttribute("data-cms")) return el;
+  return el.querySelector('[data-cms="' + el.getAttribute("data-slot-title") + '"]');
+}
+function slotIsEmpty(el){
+  var t = slotTitleEl(el);
+  if (!t) return true;
+  var text = t.textContent.trim();
+  return t.hasAttribute("data-ve-empty") || !text || text === "(removed — click to write)";
+}
+function contentValue(section, key){
+  var v = "";
+  contentRows.forEach(function(r){ if (r.section === section && r.key === key) v = r.value; });
+  return v;
+}
+function veSaveChain(pairs){
+  var chain = Promise.resolve();
+  pairs.forEach(function(pair){
+    chain = chain.then(function(){ return veSave(pair[0], pair[1], pair[2]); });
+  });
+  return chain;
+}
+function openLinkPopup(el, opts){
+  opts = opts || {};
+  var hrefKey = el.getAttribute("data-cms-href");
+  var hp = hrefKey ? splitKey(hrefKey) : null;
+  var currentUrl = hp ? (contentValue(hp.section, hp.key) || el.getAttribute("href") || "") : "";
+  var titleEl = slotTitleEl(el);
+  var overlay = vePopup(
+    "<h3>" + (opts.isNew ? "Add a menu link" : "Change where this link goes") + "</h3>" +
+    "<p>Paste the full address, like https://example.com — or a section of this page, like #contact.</p>" +
+    (opts.isNew ? '<label for="veLinkText">Link text (what visitors see)</label>' +
+                  '<input id="veLinkText" placeholder="e.g. Blog">' : "") +
+    '<label for="veLinkUrl">Link address</label>' +
+    '<input id="veLinkUrl" placeholder="https://…" value="' + esc(opts.isNew ? "" : currentUrl) + '">' +
+    '<div class="row"><button class="btn" type="button" id="veLinkSave">' +
+    (opts.isNew ? "Add link" : "Save link") + '</button>' +
+    '<button class="btn ghost" type="button" id="veLinkClose">Cancel</button></div>' +
+    '<p class="status info" id="veLinkStatus"></p>'
+  );
+  var status = overlay.querySelector("#veLinkStatus");
+  overlay.querySelector("#veLinkClose").addEventListener("click", closeVePopup);
+  overlay.querySelector("#veLinkSave").addEventListener("click", function(){
+    var url = overlay.querySelector("#veLinkUrl").value.trim();
+    if (!url) { status.textContent = "Paste a link address first."; status.className = "status err"; return; }
+    var pairs = [];
+    if (opts.isNew) {
+      var text = overlay.querySelector("#veLinkText").value.trim();
+      if (!text) { status.textContent = "Write the link text first."; status.className = "status err"; return; }
+      var tp = splitKey(el.getAttribute("data-slot-title"));
+      pairs.push([tp.section, tp.key, text]);
+      el.textContent = text;
+      el.removeAttribute("data-ve-empty");
+      el.classList.remove("ve-removed");
+    }
+    if (hp) pairs.push([hp.section, hp.key, url]);
+    status.textContent = "Saving…";
+    veSaveChain(pairs).then(function(){
+      el.setAttribute("href", url);
+      el.style.display = "";
+      closeVePopup();
+      veToast(opts.isNew ? "Menu link added — live on the website." : "Link saved — live on the website.");
+      if (opts.onDone) opts.onDone();
+    }).catch(function(err){ status.textContent = "Could not save: " + err.message; status.className = "status err"; });
+  });
+  var first = overlay.querySelector(opts.isNew ? "#veLinkText" : "#veLinkUrl");
+  if (first) first.focus();
+}
+function veAddSlot(doc, groupName){
+  var cfg = VE_SLOT_GROUPS[groupName];
+  var slots = Array.prototype.slice.call(doc.querySelectorAll('[data-slot="' + groupName + '"]'));
+  var slot = null;
+  slots.forEach(function(el){ if (!slot && slotIsEmpty(el)) slot = el; });
+  if (!slot) {
+    veToast("You already have the maximum " + cfg.max + " " + cfg.noun + "s. Remove one to add another.");
+    return;
+  }
+  if (groupName === "nav") { openLinkPopup(slot, { isNew: true }); return; }
+  var base = slotBase(slot);
+  var pairs = [];
+  cfg.fields.forEach(function(f){
+    var key = base.base + "_" + f[0];
+    var el = slot.querySelector('[data-cms="' + base.section + "." + key + '"]');
+    if (el) {
+      el.textContent = f[1];
+      el.style.display = "";
+      el.removeAttribute("data-ve-empty");
+      el.classList.remove("ve-removed");
+    }
+    pairs.push([base.section, key, f[1]]);
+  });
+  if (groupName === "projects") {
+    var img = slot.querySelector("img[data-cms-img]");
+    if (img) {
+      img.style.display = "";
+      var ip = splitKey(img.getAttribute("data-cms-img"));
+      pairs.push([ip.section, ip.key, ""]);
+    }
+  }
+  slot.style.display = "";
+  veSaveChain(pairs).then(function(){
+    veToast("Added. Click the text" + (groupName === "projects" ? " and photo" : "") + " to make it yours.");
+    slot.scrollIntoView({ behavior: "smooth", block: "center" });
+  }).catch(function(){});
+}
+function veRemoveSlot(doc, el){
+  var groupName = el.getAttribute("data-slot");
+  var cfg = VE_SLOT_GROUPS[groupName];
+  var titleEl = slotTitleEl(el);
+  var name = titleEl ? titleEl.textContent.trim() : "";
+  if (!window.confirm("Remove this " + cfg.noun + " from the website?" + (name ? "\n\n\"" + name + "\"" : ""))) return;
+  var base = slotBase(el);
+  var pairs = [];
+  if (groupName === "nav") {
+    var tp = splitKey(el.getAttribute("data-slot-title"));
+    pairs.push([tp.section, tp.key, ""]);
+    el.textContent = "";
+    el.setAttribute("data-ve-empty", "1");
+  } else {
+    cfg.fields.forEach(function(f){
+      var key = base.base + "_" + f[0];
+      var fel = el.querySelector('[data-cms="' + base.section + "." + key + '"]');
+      if (fel) { fel.textContent = ""; fel.setAttribute("data-ve-empty", "1"); }
+      pairs.push([base.section, key, ""]);
+    });
+    if (groupName === "projects") {
+      var img = el.querySelector("img[data-cms-img]");
+      if (img) {
+        var ip = splitKey(img.getAttribute("data-cms-img"));
+        pairs.push([ip.section, ip.key, ""]);
+      }
+    }
+  }
+  var hrefKey = el.getAttribute("data-cms-href");
+  if (hrefKey) { var hp = splitKey(hrefKey); pairs.push([hp.section, hp.key, ""]); }
+  el.style.display = "none";
+  veSaveChain(pairs).then(function(){
+    veToast("Removed from the website. Use \"" + cfg.addLabel + "\" to add one back.");
+  }).catch(function(){ el.style.display = ""; });
+}
+function veAddSection(doc){
+  var target = null;
+  [1, 2, 3].forEach(function(n){
+    if (target) return;
+    var sec = doc.getElementById("custom" + n);
+    if (!sec) return;
+    var title = sec.querySelector('[data-cms="custom' + n + '.title"]');
+    var text = title ? title.textContent.trim() : "";
+    if (!text || text === "(removed — click to write)" || (title && title.hasAttribute("data-ve-empty"))) {
+      target = { n: n, sec: sec };
+    }
+  });
+  if (!target) { veToast("You already have 3 new sections. Remove one to add another."); return; }
+  var n = target.n, sec = target.sec;
+  var values = {
+    eyebrow: "New section",
+    title: "New heading — click to change it",
+    body: "Write something here — click to change it."
+  };
+  var pairs = [["site", "show_custom" + n, "yes"]];
+  Object.keys(values).forEach(function(k){
+    var el = sec.querySelector('[data-cms="custom' + n + "." + k + '"]');
+    if (el) {
+      el.textContent = values[k];
+      el.style.display = "";
+      el.removeAttribute("data-ve-empty");
+      el.classList.remove("ve-removed");
+    }
+    pairs.push(["custom" + n, k, values[k]]);
+  });
+  sec.style.display = "";
+  sec.classList.remove("ve-hidden-section");
+  veSaveChain(pairs).then(function(){
+    syncSectionToggles();
+    veToast("Section added. Click the heading and text to make it yours.");
+    sec.scrollIntoView({ behavior: "smooth", block: "center" });
+  }).catch(function(){});
+}
+function veRemoveSection(doc, sec){
+  var n = sec.id.replace("custom", "");
+  if (!window.confirm("Remove this whole section from the website?")) return;
+  var pairs = [];
+  ["eyebrow", "title", "body"].forEach(function(k){
+    var el = sec.querySelector('[data-cms="custom' + n + "." + k + '"]');
+    if (el) { el.textContent = ""; el.setAttribute("data-ve-empty", "1"); }
+    pairs.push(["custom" + n, k, ""]);
+  });
+  sec.style.display = "none";
+  veSaveChain(pairs).then(function(){
+    veToast("Section removed. Use \"+ Add section\" to add one back.");
+  }).catch(function(){ sec.style.display = ""; });
 }
 
 /* Always ask for the Admin Key when the panel opens — no auto-login. */

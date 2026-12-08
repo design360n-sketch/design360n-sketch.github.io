@@ -245,6 +245,23 @@ footer a{color:#0A1712;font-weight:700}
   header .head{height:auto;min-height:58px;border-radius:26px;padding:10px 14px}
 }
 
+
+/* WP PANEL HOVER LAYER 2026-12-08 — dynamic hover states, reference theme */
+.btn{transition:transform .25s ease,box-shadow .25s ease,background-position .45s ease,background-color .25s ease,color .25s ease;background-size:180% 100%}
+.btn:hover{transform:translateY(-2px);background-position:90% 0;box-shadow:0 16px 36px rgba(46,211,163,.32)}
+.card{transition:transform .32s ease,box-shadow .32s ease,border-color .32s ease}
+.card:hover{transform:translateY(-4px);border-color:rgba(111,232,192,.45);box-shadow:0 24px 48px rgba(0,0,0,.42),0 12px 34px rgba(46,211,163,.18)}
+.other a{transition:transform .25s ease,background .25s ease,border-color .25s ease,color .25s ease}
+.other a:hover{transform:translateY(-2px);color:#6FE8C0;border-color:rgba(111,232,192,.5);background:rgba(111,232,192,.1)}
+header nav a,.nav a{border-radius:999px;transition:background .25s ease,color .25s ease,transform .25s ease}
+header nav a:hover,.nav a:hover{background:rgba(111,232,192,.16);color:#fff;transform:translateY(-1px)}
+.faq-item{transition:border-color .28s ease,transform .28s ease}
+.faq-item:hover{transform:translateX(4px);border-color:rgba(111,232,192,.42)}
+footer a{transition:color .25s ease}
+@media(prefers-reduced-motion:reduce){
+  .btn:hover,.card:hover,.other a:hover,header nav a:hover,.nav a:hover,.faq-item:hover{transform:none}
+  *{transition-duration:.01ms!important}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="apple-touch-icon" href="../favicon.svg">
@@ -259,8 +276,8 @@ footer a{color:#0A1712;font-weight:700}
 <p class="crumbs"><a href="https://design360n-sketch.github.io/">Home</a> &nbsp;/&nbsp; Free Tools &nbsp;/&nbsp; Image Compressor</p>
 <p class="eyebrow">FREE TOOL — DESIGN360N &nbsp;·&nbsp; NO SIGNUP, NO WATERMARK</p>
 <div class="tool-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/></svg></div>
-<h1>Free Image Compressor</h1>
-<p class="lead">Make your photos smaller so they load fast and send easily — without ruining how they look. Pick a quality, compress, and see exactly how much size you saved before you download.</p>
+<h1 data-cms="tool_compressor.title">Free Image Compressor</h1>
+<p class="lead" data-cms="tool_compressor.lead">Make your photos smaller so they load fast and send easily — without ruining how they look. Pick a quality, compress, and see exactly how much size you saved before you download.</p>
 </div>
 <section><div class="card">
 <label class="drop" for="file"><span class="drop-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6FE8C0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M6 10l6-6 6 6"/><path d="M4 20h16"/></svg></span>Choose an image or drop it here
@@ -418,6 +435,32 @@ const dz=document.querySelector('.drop');
 ['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.style.borderColor='#6FE8C0';}));
 ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.style.borderColor='';}));
 dz.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)showFile(f);});
+</script>
+<script>
+/* WordPress panel: hero title + intro text come from the Google Sheet
+   (Content tab) via ?action=content, same as the homepage. If the fetch
+   fails, the built-in text stays. Theme colours apply here too. */
+(function(){
+  var EXEC_URL = "https://script.google.com/macros/s/AKfycbx5HH2LS6FDoHpnKoIM9tDYfNqQ1CxXCe2iFO1MColMUSpacgwnzdO95mwoyLHFovtvvw/exec";
+  var THEME_VARS = { "theme.accent": "--teal", "theme.mint": "--mint", "theme.background": "--bg", "theme.text": "--text" };
+  fetch(EXEC_URL + "?action=content", {cache: "no-store"})
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (!d || !d.ok || !d.content) return;
+      var content = d.content;
+      document.querySelectorAll("[data-cms]").forEach(function(el){
+        var v = content[el.getAttribute("data-cms")];
+        if (v === undefined || v === null) return;
+        if (v === "") { el.style.display = "none"; return; }
+        el.style.display = "";
+        el.textContent = v;
+      });
+      Object.keys(THEME_VARS).forEach(function(key){
+        if (content[key]) document.documentElement.style.setProperty(THEME_VARS[key], content[key]);
+      });
+    })
+    .catch(function(){ /* built-in text stays */ });
+})();
 </script>
 </body>
 </html>

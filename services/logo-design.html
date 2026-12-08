@@ -227,6 +227,23 @@ footer a{color:#0A1712;font-weight:700}
   header .head{height:auto;min-height:58px;border-radius:26px;padding:10px 14px}
 }
 
+
+/* WP PANEL HOVER LAYER 2026-12-08 — dynamic hover states, reference theme */
+.btn{transition:transform .25s ease,box-shadow .25s ease,background-position .45s ease,background-color .25s ease,color .25s ease;background-size:180% 100%}
+.btn:hover{transform:translateY(-2px);background-position:90% 0;box-shadow:0 16px 36px rgba(46,211,163,.32)}
+.card{transition:transform .32s ease,box-shadow .32s ease,border-color .32s ease}
+.card:hover{transform:translateY(-4px);border-color:rgba(111,232,192,.45);box-shadow:0 24px 48px rgba(0,0,0,.42),0 12px 34px rgba(46,211,163,.18)}
+.other a{transition:transform .25s ease,background .25s ease,border-color .25s ease,color .25s ease}
+.other a:hover{transform:translateY(-2px);color:#6FE8C0;border-color:rgba(111,232,192,.5);background:rgba(111,232,192,.1)}
+header nav a,.nav a{border-radius:999px;transition:background .25s ease,color .25s ease,transform .25s ease}
+header nav a:hover,.nav a:hover{background:rgba(111,232,192,.16);color:#fff;transform:translateY(-1px)}
+.faq-item{transition:border-color .28s ease,transform .28s ease}
+.faq-item:hover{transform:translateX(4px);border-color:rgba(111,232,192,.42)}
+footer a{transition:color .25s ease}
+@media(prefers-reduced-motion:reduce){
+  .btn:hover,.card:hover,.other a:hover,header nav a:hover,.nav a:hover,.faq-item:hover{transform:none}
+  *{transition-duration:.01ms!important}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="apple-touch-icon" href="../favicon.svg">
@@ -240,8 +257,8 @@ footer a{color:#0A1712;font-weight:700}
 <div class="hero">
 <p class="crumbs"><a href="https://design360n-sketch.github.io/">Home</a> &nbsp;/&nbsp; Services &nbsp;/&nbsp; Logo Design</p>
 <p class="eyebrow">DESIGN360N — NOYON MIA &nbsp;·&nbsp; DHAKA, BANGLADESH</p>
-<h1>Logo Design in Bangladesh</h1>
-<p class="lead">A good logo makes your business easy to remember. I design custom logos for businesses, restaurants, cafes, shops and startups in Bangladesh — and for clients worldwide. Every logo is made from scratch for your brand, not from a template.</p>
+<h1 data-cms="svc_logo.title">Logo Design in Bangladesh</h1>
+<p class="lead" data-cms="svc_logo.lead">A good logo makes your business easy to remember. I design custom logos for businesses, restaurants, cafes, shops and startups in Bangladesh — and for clients worldwide. Every logo is made from scratch for your brand, not from a template.</p>
 <div class="cta-row">
 <a class="btn" href="https://wa.me/8801799137986?text=Hello%20Noyon%2C%20I%20need%20Logo%20Design.">Order on WhatsApp ↗</a>
 <a class="btn ghost" href="https://design360n-sketch.github.io/#contact">Contact form →</a>
@@ -265,5 +282,31 @@ footer a{color:#0A1712;font-weight:700}
 </div></div></section>
 </main>
 <footer><div class="wrap foot"><span>© 2026 Design360n — Mohammad Noyon Mia</span><span>Worldwide · Online service</span></div></footer>
+<script>
+/* WordPress panel: hero title + intro text come from the Google Sheet
+   (Content tab) via ?action=content, same as the homepage. If the fetch
+   fails, the built-in text stays. Theme colours apply here too. */
+(function(){
+  var EXEC_URL = "https://script.google.com/macros/s/AKfycbx5HH2LS6FDoHpnKoIM9tDYfNqQ1CxXCe2iFO1MColMUSpacgwnzdO95mwoyLHFovtvvw/exec";
+  var THEME_VARS = { "theme.accent": "--teal", "theme.mint": "--mint", "theme.background": "--bg", "theme.text": "--text" };
+  fetch(EXEC_URL + "?action=content", {cache: "no-store"})
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (!d || !d.ok || !d.content) return;
+      var content = d.content;
+      document.querySelectorAll("[data-cms]").forEach(function(el){
+        var v = content[el.getAttribute("data-cms")];
+        if (v === undefined || v === null) return;
+        if (v === "") { el.style.display = "none"; return; }
+        el.style.display = "";
+        el.textContent = v;
+      });
+      Object.keys(THEME_VARS).forEach(function(key){
+        if (content[key]) document.documentElement.style.setProperty(THEME_VARS[key], content[key]);
+      });
+    })
+    .catch(function(){ /* built-in text stays */ });
+})();
+</script>
 </body>
 </html>
