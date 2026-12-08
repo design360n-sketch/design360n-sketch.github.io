@@ -6,51 +6,90 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Admin — Design360n</title>
 <style>
-:root{--bg:#0B0B0B;--panel:#121212;--panel2:#161616;--line:rgba(255,255,255,.09);
---text:#FFFFFF;--muted:#A7A7A0;--mint:#6FE8C0;--teal:#2ED3A3;--ink:#06231B;--radius:20px;--danger:#FF9D8A}
+/* Clean professional admin — WordPress/Linear/Stripe language.
+   Light neutral surfaces, one mint/teal accent, no gradients/glow. */
+:root{--bg:#F6F7F8;--panel:#FFFFFF;--panel2:#FFFFFF;--line:#E3E6E8;
+--text:#17201C;--muted:#5F6B66;--mint:#0E9F7A;--teal:#0B8A68;--ink:#FFFFFF;--radius:14px;--danger:#C0392B;
+--accent-soft:#E7F6F1}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-header{padding:32px 0 8px}
-h1{font-size:34px;line-height:1.15}
+body.wide .wrap{max-width:1560px}
+header{padding:28px 0 4px}
+h1{font-size:28px;line-height:1.2;letter-spacing:-.02em}
 h1 span{color:var(--mint)}
-.lede{color:var(--muted);margin-top:8px;max-width:720px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:24px 0}
-label{display:block;font-size:14px;color:var(--muted);margin:14px 0 6px}
-input,textarea,select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:11px 14px;font:inherit;font-size:15px}
+h2{font-size:21px;letter-spacing:-.01em}
+.lede{color:var(--muted);margin-top:6px;max-width:760px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:20px 0;box-shadow:0 1px 3px rgba(20,30,25,.05)}
+label{display:block;font-size:14px;font-weight:600;color:var(--text);margin:14px 0 6px}
+input,textarea,select{width:100%;background:#fff;border:1px solid #CBD3CF;border-radius:10px;color:var(--text);padding:11px 14px;font:inherit;font-size:15px}
 textarea{min-height:64px;resize:vertical}
-input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
-.btn{display:inline-block;background:var(--mint);color:var(--ink);border:0;border-radius:999px;padding:12px 26px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
-.btn.ghost{background:transparent;color:var(--mint);border:1px solid var(--mint)}
-.btn.danger{background:transparent;color:var(--danger);border:1px solid var(--danger);padding:8px 16px;font-size:14px}
-.btn:disabled{opacity:.5;cursor:wait}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--mint);outline-offset:1px;border-color:var(--mint)}
+.btn{display:inline-block;background:var(--mint);color:#fff;border:1px solid var(--mint);border-radius:10px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;font-size:15px}
+.btn:hover{background:var(--teal)}
+.btn.ghost{background:#fff;color:var(--teal);border:1px solid #B9DCD1}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.danger{background:#fff;color:var(--danger);border:1px solid #EBC5BF;padding:8px 16px;font-size:14px}
+.btn.danger:hover{background:#FDF0EE}
+.btn:disabled{opacity:.55;cursor:wait}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
 .status{margin-top:14px;font-weight:700}
-.status.ok{color:var(--mint)} .status.err{color:var(--danger)} .status.info{color:var(--muted)}
-.note{background:rgba(111,232,192,.08);border:1px solid rgba(111,232,192,.3);border-radius:14px;padding:16px 18px;color:var(--muted);font-size:15px}
+.status.ok{color:var(--teal)} .status.err{color:var(--danger)} .status.info{color:var(--muted)}
+.note{background:var(--accent-soft);border:1px solid #CBE9DD;border-radius:12px;padding:14px 16px;color:#33514A;font-size:15px}
 .note b{color:var(--text)}
-table{width:100%;border-collapse:collapse;margin-top:8px}
+table{width:100%;min-width:1280px;border-collapse:collapse;margin-top:8px}
 th,td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top;text-align:left}
-th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+th{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 td input,td textarea{padding:8px 10px;font-size:14px}
 td .vis{width:auto}
-.hidden{display:none}
+.hidden{display:none!important}
 footer{color:var(--muted);font-size:14px;padding:8px 0 40px}
-a{color:var(--mint)}
-.upload-btn{display:inline-block;margin-top:8px;background:transparent;color:var(--mint);border:1px solid var(--mint);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer}
-.upload-btn:hover{background:rgba(111,232,192,.1)}
-.thumb{display:block;max-width:140px;max-height:100px;border-radius:10px;margin-top:8px;object-fit:cover}
-.content-section{margin:22px 0 4px;color:var(--mint);font-size:17px;text-transform:capitalize}
-.content-row{display:grid;grid-template-columns:250px 1fr;gap:14px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}
-.content-key{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--muted);padding-top:10px;word-break:break-all}
-@media(max-width:700px){.content-row{grid-template-columns:1fr}.content-key{padding-top:0}}
+a{color:var(--teal)}
+.upload-btn{display:inline-block;margin-top:8px;background:#fff;color:var(--teal);border:1px solid #B9DCD1;border-radius:8px;padding:7px 14px;font-size:13.5px;font-weight:700;cursor:pointer}
+.upload-btn:hover{background:var(--accent-soft)}
+.thumb{display:block;max-width:140px;max-height:100px;border-radius:10px;margin-top:8px;object-fit:cover;border:1px solid var(--line)}
+.file-note{font-size:13px;color:var(--muted);margin-top:6px}
+.content-section{margin:26px 0 4px;color:var(--text);font-size:17px}
+.content-row{display:grid;grid-template-columns:250px 1fr auto auto;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.content-key{font-size:14.5px;color:var(--text);padding-top:8px;word-break:break-word}
+.content-key small{color:var(--muted);font-size:12px}
+@media(max-width:760px){.content-row{grid-template-columns:1fr}.content-key{padding-top:0}}
+/* Tabs */
+.tabbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:20px 0 0}
+.tabbar .spacer{flex:1}
+.tab{background:#fff;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;font-size:15px}
+.tab:hover{color:var(--text);border-color:#CBD3CF}
+.tab.active{background:var(--text);color:#fff;border-color:var(--text)}
+/* Visual editor */
+.ve-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ve-toolbar .spacer{flex:1}
+.ve-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.ve-seg button{border:0;background:#fff;padding:10px 18px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer;font-size:14.5px}
+.ve-seg button.active{background:var(--text);color:#fff}
+.ve-status{font-weight:700;color:var(--teal);font-size:14.5px}
+.ve-status.err{color:var(--danger)}
+.ve-hint{color:var(--muted);font-size:14.5px;margin-top:10px}
+.ve-sections{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);align-items:center}
+.ve-sections b{font-size:14px;margin-right:2px}
+.ve-toggle{display:inline-flex;gap:7px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;cursor:pointer;margin:0}
+.ve-toggle input{width:auto;accent-color:var(--mint)}
+.ve-frame-wrap{margin-top:16px;background:#E9ECEB;border:1px solid var(--line);border-radius:14px;padding:14px;overflow:auto}
+.ve-frame{display:block;margin:0 auto;width:100%;height:calc(100vh - 190px);min-height:560px;border:1px solid #D5DBD8;border-radius:10px;background:#0B0B0B;transition:width .25s ease}
+.ve-frame.mobile{width:390px;max-width:100%}
+/* Popup + toast */
+.ve-overlay{position:fixed;inset:0;background:rgba(18,26,22,.45);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
+.ve-popup{background:#fff;border-radius:16px;padding:24px;width:100%;max-width:460px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.ve-popup h3{font-size:18px;margin-bottom:6px}
+.ve-popup p{color:var(--muted);font-size:14.5px}
+.ve-popup .row{margin-top:14px}
+.ve-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--text);color:#fff;border-radius:10px;padding:13px 20px;font-weight:600;font-size:15px;z-index:110;box-shadow:0 16px 40px rgba(0,0,0,.3);max-width:92vw;text-align:center}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <h1>Design360n <span>Admin</span></h1>
-  <p class="lede">From this dashboard you can edit everything on the website — products, every text, and the theme colours. Save, and the live site updates right away.</p>
+  <p class="lede">Edit your website like WordPress: click things in the Visual Editor, manage products, or change any text. Everything saves to the live site right away.</p>
 </header>
 
 <!-- Login: the Admin Key is checked with the server and kept only for this tab's session -->
@@ -65,22 +104,44 @@ a{color:var(--mint)}
   <p class="status" id="loginStatus" role="status"></p>
 </section>
 
-<section class="card hidden" id="dashBox">
-  <div class="row" style="margin-top:0;justify-content:space-between">
-    <h2>Products</h2>
-    <div class="row" style="margin-top:0">
-      <a class="btn ghost" id="sheetLink" href="https://docs.google.com/spreadsheets/d/1t0fu3amLtxpq_Rb3CnAfebd-rkOkI6_RWf4j0EdlAsk/edit" target="_blank" rel="noopener">Open Google Sheet</a>
-      <button class="btn ghost" id="logoutBtn" type="button">Logout (Clear key)</button>
-    </div>
+<nav class="tabbar hidden" id="tabBar" aria-label="Dashboard sections">
+  <button class="tab active" type="button" data-tab="visual">Visual Editor</button>
+  <button class="tab" type="button" data-tab="products">Products</button>
+  <button class="tab" type="button" data-tab="content">Site Content</button>
+  <span class="spacer"></span>
+  <a class="btn ghost" id="sheetLink" href="https://docs.google.com/spreadsheets/d/1t0fu3amLtxpq_Rb3CnAfebd-rkOkI6_RWf4j0EdlAsk/edit" target="_blank" rel="noopener">Open Google Sheet</a>
+  <button class="btn ghost" id="logoutBtn" type="button">Logout</button>
+</nav>
+
+<section class="card hidden" id="visualBox">
+  <div class="ve-toolbar">
+    <h2>Visual Editor</h2>
+    <span class="ve-seg" role="group" aria-label="Preview size">
+      <button type="button" id="veDesktop" class="active">Desktop</button>
+      <button type="button" id="veMobile">Mobile</button>
+    </span>
+    <button class="btn ghost" type="button" id="veRefresh">Refresh preview</button>
+    <a class="btn ghost" href="./" target="_blank" rel="noopener">Open live site</a>
+    <span class="spacer"></span>
+    <span class="ve-status" id="veStatus" role="status">All changes saved</span>
   </div>
+  <p class="ve-hint">This is your real website. <b>Click any text to change it</b>, click a photo to replace it. Press <b>Enter</b> or click outside to save — it goes live right away. Clear a text completely to remove it from the website.</p>
+  <div class="ve-sections" id="veSections"><b>Show on website:</b></div>
+  <div class="ve-frame-wrap">
+    <iframe class="ve-frame" id="veFrame" title="Website preview — click to edit"></iframe>
+  </div>
+</section>
+
+<section class="card hidden" id="dashBox">
+  <h2>Products</h2>
   <div class="note" style="margin-top:16px">
-    <b>You can also edit from the Sheet:</b> add / edit / delete rows in the Google Sheet's <b>Products</b> tab and the site reads them — the dashboard and the Sheet share the same backend. Set Visible to <b>NO</b> and the product hides from the site but stays in the Sheet.
+    <b>How products work:</b> Upload image = the picture on the card. Upload file = the file the buyer receives after you approve their order. Press <b>Save</b> on the row when done. <b>You can also edit from the Sheet:</b> add / edit / delete rows in the Google Sheet's <b>Products</b> tab and the site reads them — the dashboard and the Sheet share the same backend. Set Visible to <b>NO</b> and the product hides from the site but stays in the Sheet.
   </div>
   <div style="overflow-x:auto">
   <table id="prodTable">
     <thead><tr>
       <th>Name *</th><th>Category</th><th>Version</th><th>Price</th><th>PriceLabel</th>
-      <th>Description</th><th>Image URL</th><th>Visible</th><th>Order</th><th></th>
+      <th>Description</th><th>Image URL</th><th>Product file</th><th>Visible</th><th>Order</th><th></th>
     </tr></thead>
     <tbody id="prodBody"></tbody>
   </table>
@@ -96,7 +157,7 @@ a{color:var(--mint)}
 <section class="card hidden" id="contentBox">
   <h2>Site Content</h2>
   <div class="note" style="margin-top:16px">
-    <b>Every text on the homepage is here.</b> Edit a value and press <b>Save all content</b> — the live site picks it up on the next load. Theme colours are under <b>theme</b>. The two values with HTML tags (buy.pay_method_intro and buy.pay_instruction_template) keep the bold parts; {method} and {number} are filled in automatically.
+    <b>Every text on the homepage is here — no coding needed.</b> Change any text and press its <b>Save</b> button. Delete removes that text (the site falls back to its built-in wording). Design colours are at the bottom under <b>Design colours</b> — type a colour code like #2ED3A3. Edit a value and press <b>Save all content</b> — the live site picks it up on the next load. Theme colours are under <b>theme</b>. The two values with HTML tags (buy.pay_method_intro and buy.pay_instruction_template) keep the bold parts; {method} and {number} are filled in automatically.
   </div>
   <div id="contentGroups"></div>
   <div class="row">
@@ -165,9 +226,13 @@ function rowHtml(p){
     + "<td><input data-f=\"imageUrl\" value=\"" + esc(p.imageUrl) + "\" placeholder=\"https://…\">"
     + "<label class=\"upload-btn\">Upload image<input type=\"file\" accept=\"image/*\" data-upload hidden></label>"
     + "<img class=\"thumb\" alt=\"\"" + (p.imageUrl ? " src=\"" + esc(p.imageUrl) + "\"" : " hidden") + "></td>"
+    + "<td><input data-f=\"fileUrl\" value=\"" + esc(p.fileUrl) + "\" placeholder=\"File link (sent after approval)\">"
+    + "<label class=\"upload-btn\">Upload file<input type=\"file\" data-upload-file hidden></label>"
+    + "<div class=\"file-note\">" + (p.fileUrl ? "File linked ✓" : "No file yet") + "</div></td>"
     + "<td><input class=\"vis\" type=\"checkbox\" data-f=\"visible\"" + (p.visible === false ? "" : " checked") + "></td>"
     + "<td><input data-f=\"sortOrder\" type=\"number\" value=\"" + esc(p.sortOrder == null ? "" : p.sortOrder) + "\" style=\"width:70px\"></td>"
-    + "<td><button class=\"btn danger\" type=\"button\" data-act=\"del\">Delete</button></td>";
+    + "<td><button class=\"btn\" type=\"button\" data-act=\"save-one\">Save</button> "
+    + "<button class=\"btn danger\" type=\"button\" data-act=\"del\">Delete</button></td>";
 }
 function addRow(p){
   var tr = document.createElement("tr");
@@ -196,7 +261,11 @@ function render(products){
 
 function loadProducts(){
   setStatus(dashStatus, "Loading products…", "info");
-  return fetch(EXEC_URL + "?action=products", { cache: "no-store" })
+  return fetch(EXEC_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ action: "adminProducts", key: getKey() })
+    })
     .then(function(r){ return r.json(); })
     .then(function(d){
       if (!d || !d.ok) throw new Error((d && d.error) || "Could not load products.");
@@ -210,11 +279,25 @@ function loadProducts(){
 }
 function showDash(){
   loginBox.classList.add("hidden");
-  dashBox.classList.remove("hidden");
-  contentBox.classList.remove("hidden");
+  document.getElementById("tabBar").classList.remove("hidden");
+  switchTab("visual");
   loadProducts();
   loadContent();
 }
+function switchTab(name){
+  document.querySelectorAll("#tabBar .tab").forEach(function(t){
+    t.classList.toggle("active", t.getAttribute("data-tab") === name);
+  });
+  document.getElementById("visualBox").classList.toggle("hidden", name !== "visual");
+  dashBox.classList.toggle("hidden", name !== "products");
+  contentBox.classList.toggle("hidden", name !== "content");
+  document.body.classList.toggle("wide", name === "visual");
+  if (name === "visual") initVisualEditor();
+}
+document.getElementById("tabBar").addEventListener("click", function(e){
+  var t = e.target.closest ? e.target.closest(".tab") : null;
+  if (t) switchTab(t.getAttribute("data-tab"));
+});
 
 
 /* Product image upload: read the file as base64, send it to Apps Script,
@@ -259,6 +342,35 @@ prodBody.addEventListener("change", function(e){
 });
 
 /* Site Content: every homepage text + theme colours, grouped by section. */
+/* Plain-English labels so a non-developer can use the dashboard.
+   The technical key stays small underneath for reference. */
+var SECTION_TITLES = {
+  nav: "Top menu", hero: "Homepage top (hero)", reviews: "Reviews section",
+  services: "Services section", tools: "Free tools section", projects: "Selected Work (portfolio)",
+  extensions: "Products section", buy: "Buy / payment box", faq: "FAQ (questions)",
+  contact: "Contact section", footer: "Footer (page bottom)", theme: "Design colours", site: "Website sections (show / hide)"
+};
+var FRIENDLY_KEYS = {
+  "hero.portrait_url": "Your photo", "hero.cta1": "First button", "hero.cta2": "Second button",
+  "nav.cta": "Menu button", "nav.menu": "Mobile menu button",
+  "projects.card1_image": "Work photo 1", "projects.card2_image": "Work photo 2",
+  "projects.card3_image": "Work photo 3", "projects.card4_image": "Work photo 4",
+  "projects.card5_image": "Work photo 5", "projects.card6_image": "Work photo 6",
+  "site.show_reviews": "Show Reviews section", "site.show_services": "Show Services section",
+  "site.show_tools": "Show Free Tools section", "site.show_projects": "Show Selected Work section",
+  "site.show_extensions": "Show Products section", "site.show_faq": "Show FAQ section",
+  "site.show_contact": "Show Contact section"
+};
+function friendlyLabel(section, key){
+  if (FRIENDLY_KEYS[section + "." + key]) return FRIENDLY_KEYS[section + "." + key];
+  var k = key.replace(/_/g, " ").replace(/([a-z])([0-9])/g, "$1 $2").trim();
+  k = k.replace(/\bcta\b/gi, "button").replace(/\bph\b/gi, "placeholder").replace(/\burl\b/gi, "link");
+  k = k.charAt(0).toUpperCase() + k.slice(1);
+  return k;
+}
+function sectionTitle(section){
+  return SECTION_TITLES[section] || (section.charAt(0).toUpperCase() + section.slice(1));
+}
 function renderContent(rows){
   contentRows = rows;
   contentGroups.innerHTML = "";
@@ -268,16 +380,18 @@ function renderContent(rows){
       currentSection = r.section;
       var h = document.createElement("h3");
       h.className = "content-section";
-      h.textContent = currentSection;
+      h.textContent = sectionTitle(currentSection);
       contentGroups.appendChild(h);
     }
     var longText = r.value.length > 80 || r.value.indexOf("<") >= 0;
     var row = document.createElement("div");
     row.className = "content-row";
-    row.innerHTML = "<div class=\"content-key\">" + esc(r.section + "." + r.key) + "</div>"
+    row.innerHTML = "<div class=\"content-key\"><b>" + esc(friendlyLabel(r.section, r.key)) + "</b><br><small>" + esc(r.section + "." + r.key) + "</small></div>"
       + (longText
           ? "<textarea data-c=\"" + i + "\">" + esc(r.value) + "</textarea>"
-          : "<input data-c=\"" + i + "\" value=\"" + esc(r.value) + "\">");
+          : "<input data-c=\"" + i + "\" value=\"" + esc(r.value) + "\">")
+      + "<button class=\"btn\" type=\"button\" data-save-content=\"" + i + "\">Save</button>"
+      + "<button class=\"btn danger\" type=\"button\" data-del-content=\"" + i + "\" title=\"Delete this row\">Delete</button>";
     contentGroups.appendChild(row);
   });
 }
@@ -299,6 +413,7 @@ function loadContent(){
         rows.push({ section: k.slice(0, dot), key: k.slice(dot + 1), value: d.content[k] });
       });
       renderContent(rows);
+      syncSectionToggles();
       setStatus(contentStatus, rows.length + " content values loaded.", "ok");
     })
     .catch(function(err){
@@ -343,6 +458,123 @@ document.getElementById("addContentBtn").addEventListener("click", function(){
   document.getElementById("newKey").value = "";
   document.getElementById("newValue").value = "";
   setStatus(contentStatus, "Row added. Press Save all content to publish it.", "ok");
+});
+
+prodBody.addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest("[data-act='save-one']") : null;
+  if (!btn) return;
+  var tr = btn.closest("tr");
+  var p = { id: tr.dataset.id || "" };
+  tr.querySelectorAll("[data-f]").forEach(function(el){
+    p[el.getAttribute("data-f")] = el.type === "checkbox" ? el.checked : el.value.trim();
+  });
+  if (!p.name) { setStatus(dashStatus, "Product Name is required.", "err"); return; }
+  p.sortOrder = parseInt(p.sortOrder, 10) || 1;
+  btn.disabled = true;
+  btn.textContent = "Saving…";
+  fetch(EXEC_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify({ action: "saveProduct", key: getKey(), product: p })
+  }).then(function(r){ return r.json(); }).then(function(d){
+    btn.disabled = false;
+    if (d && d.ok) {
+      if (d.id) tr.dataset.id = d.id;
+      btn.textContent = "Saved ✓";
+      setTimeout(function(){ btn.textContent = "Save"; }, 2000);
+      setStatus(dashStatus, p.name + " saved.", "ok");
+    } else {
+      btn.textContent = "Save";
+      setStatus(dashStatus, (d && d.error) || "Save failed.", "err");
+    }
+  }).catch(function(){
+    btn.disabled = false;
+    btn.textContent = "Save";
+    setStatus(dashStatus, "Could not reach the server. Try again.", "err");
+  });
+});
+
+contentGroups.addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest("[data-save-content]") : null;
+  if (!btn) return;
+  var idx = parseInt(btn.getAttribute("data-save-content"), 10);
+  var rows = readContent();
+  var r = rows[idx];
+  if (!r) return;
+  btn.disabled = true;
+  btn.textContent = "Saving…";
+  fetch(EXEC_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify({ action: "saveContentRow", key: getKey(), section: r.section, contentKey: r.key, value: r.value })
+  }).then(function(r2){ return r2.json(); }).then(function(d){
+    btn.disabled = false;
+    if (d && d.ok) {
+      btn.textContent = "Saved ✓";
+      setTimeout(function(){ btn.textContent = "Save"; }, 2000);
+      setStatus(contentStatus, r.section + "." + r.key + " saved.", "ok");
+    } else {
+      btn.textContent = "Save";
+      setStatus(contentStatus, (d && d.error) || "Save failed.", "err");
+    }
+  }).catch(function(){
+    btn.disabled = false;
+    btn.textContent = "Save";
+    setStatus(contentStatus, "Could not reach the server. Try again.", "err");
+  });
+});
+
+contentGroups.addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest("[data-del-content]") : null;
+  if (!btn) return;
+  var idx = parseInt(btn.getAttribute("data-del-content"), 10);
+  var rows = readContent();
+  var r = rows[idx];
+  if (!r) return;
+  if (!confirm("Delete " + r.section + "." + r.key + "? The site will fall back to its built-in text for this. Press Save all content after deleting.")) return;
+  rows.splice(idx, 1);
+  renderContent(rows);
+  setStatus(contentStatus, "Row deleted. Press Save all content to publish.", "ok");
+});
+
+/* Product file upload: the file buyers receive after approval. */
+prodBody.addEventListener("change", function(e){
+  var input = e.target;
+  if (!input.hasAttribute || !input.hasAttribute("data-upload-file")) return;
+  var file = input.files && input.files[0];
+  if (!file) return;
+  var tr = input.closest("tr");
+  if (file.size > 25 * 1024 * 1024) {
+    setStatus(dashStatus, "File too large (max 25MB). Upload it to Drive and paste the link instead.", "err");
+    input.value = "";
+    return;
+  }
+  var note = tr.querySelector(".file-note");
+  if (note) note.textContent = "Uploading " + file.name + "…";
+  setStatus(dashStatus, "Uploading product file…", "info");
+  var reader = new FileReader();
+  reader.onload = function(){
+    fetch(EXEC_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ action: "uploadFile", key: getKey(), filename: file.name, data: String(reader.result || "") })
+    }).then(function(r){ return r.json(); }).then(function(d){
+      input.value = "";
+      if (d && d.ok && d.url) {
+        tr.querySelector("[data-f='fileUrl']").value = d.url;
+        if (note) note.textContent = "File linked ✓ (" + (d.name || file.name) + ")";
+        setStatus(dashStatus, "Product file uploaded. Press Save all products to publish.", "ok");
+      } else {
+        if (note) note.textContent = "Upload failed";
+        setStatus(dashStatus, (d && d.error) || "File upload failed.", "err");
+      }
+    }).catch(function(){
+      input.value = "";
+      if (note) note.textContent = "Upload failed";
+      setStatus(dashStatus, "Could not reach the server. Try again.", "err");
+    });
+  };
+  reader.readAsDataURL(file);
 });
 
 document.getElementById("loginBtn").addEventListener("click", function(){
@@ -405,6 +637,560 @@ document.getElementById("saveBtn").addEventListener("click", function(){
   })
   .finally(function(){ btn.disabled = false; });
 });
+
+
+/* ================= Visual Editor (WordPress-style click-to-edit) =================
+   The real homepage loads in an iframe (same site, relative path). Clicking a
+   text/photo edits it in place and saves that one value with saveContentRow.
+   No technical names are shown — friendly labels only. */
+var veFrame = document.getElementById("veFrame");
+var veStatus = document.getElementById("veStatus");
+var veStarted = false;
+var VE_SECTIONS = [
+  { key: "show_reviews",    id: "reviews",    label: "Reviews" },
+  { key: "show_services",   id: "services",   label: "Services" },
+  { key: "show_tools",      id: "tools",      label: "Free Tools" },
+  { key: "show_projects",   id: "projects",   label: "Selected Work" },
+  { key: "show_extensions", id: "extensions", label: "Products" },
+  { key: "show_faq",        id: "faq",        label: "FAQ" },
+  { key: "show_contact",    id: "contact",    label: "Contact" }
+];
+
+function veSetStatus(msg, isErr){
+  veStatus.textContent = msg;
+  veStatus.className = "ve-status" + (isErr ? " err" : "");
+}
+function veToast(msg){
+  var old = document.querySelector(".ve-toast");
+  if (old) old.remove();
+  var t = document.createElement("div");
+  t.className = "ve-toast";
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(function(){ t.remove(); }, 4200);
+}
+/* Save ONE content value; keep the Site Content tab in sync. */
+function veSave(section, key, value){
+  veSetStatus("Saving…");
+  return fetch(EXEC_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify({ action: "saveContentRow", key: getKey(), section: section, contentKey: key, value: value })
+  }).then(function(r){ return r.json(); }).then(function(d){
+    if (!d || !d.ok) throw new Error((d && d.error) || "Save failed.");
+    veSetStatus("Saved ✓ — live on the website");
+    var found = false;
+    contentRows.forEach(function(r, i){
+      if (r.section === section && r.key === key) {
+        found = true; r.value = value;
+        var input = contentGroups.querySelector('[data-c="' + i + '"]');
+        if (input) input.value = value;
+      }
+    });
+    if (!found) contentRows.push({ section: section, key: key, value: value });
+    return d;
+  }).catch(function(err){
+    veSetStatus("Could not save: " + err.message, true);
+    throw err;
+  });
+}
+function splitKey(full){
+  var dot = full.indexOf(".");
+  return { section: full.slice(0, dot), key: full.slice(dot + 1) };
+}
+function veFriendly(full){
+  var p = splitKey(full);
+  return friendlyLabel(p.section, p.key) + " · " + sectionTitle(p.section);
+}
+
+/* ---- Section show/hide toggles ---- */
+(function buildSectionToggles(){
+  var box = document.getElementById("veSections");
+  VE_SECTIONS.forEach(function(sec){
+    var label = document.createElement("label");
+    label.className = "ve-toggle";
+    label.innerHTML = '<input type="checkbox" data-ve-section="' + sec.key + '" checked> ' + esc(sec.label);
+    box.appendChild(label);
+  });
+  box.addEventListener("change", function(e){
+    var input = e.target;
+    if (!input.hasAttribute || !input.hasAttribute("data-ve-section")) return;
+    var sec = VE_SECTIONS.filter(function(x){ return x.key === input.getAttribute("data-ve-section"); })[0];
+    if (!sec) return;
+    var on = input.checked;
+    veApplySectionInPreview(sec, on);
+    veSave("site", sec.key, on ? "yes" : "no").then(function(){
+      veToast(on ? sec.label + " section is now shown on the website." :
+                   sec.label + " section is hidden on the website. It stays visible here, faded, so you can still edit it.");
+    }).catch(function(){ input.checked = !on; veApplySectionInPreview(sec, !on); });
+  });
+})();
+function veSectionValue(key){
+  var row = null;
+  contentRows.forEach(function(r){ if (r.section === "site" && r.key === key) row = r; });
+  if (!row) return true;
+  return ["no","false","hide","hidden","0","off"].indexOf(String(row.value).trim().toLowerCase()) === -1;
+}
+function syncSectionToggles(){
+  document.querySelectorAll("[data-ve-section]").forEach(function(input){
+    input.checked = veSectionValue(input.getAttribute("data-ve-section"));
+  });
+  VE_SECTIONS.forEach(function(sec){ veApplySectionInPreview(sec, veSectionValue(sec.key)); });
+}
+function veApplySectionInPreview(sec, on){
+  try {
+    var doc = veFrame.contentDocument;
+    if (!doc) return;
+    var el = doc.getElementById(sec.id);
+    if (!el) return;
+    el.style.display = "";
+    el.classList.toggle("ve-hidden-section", !on);
+  } catch(e){}
+}
+
+/* ---- Iframe setup ---- */
+function initVisualEditor(){
+  if (veStarted) return;
+  veStarted = true;
+  veFrame.addEventListener("load", function(){
+    try { setupEditorFrame(veFrame.contentDocument, veFrame.contentWindow); }
+    catch(e){ veSetStatus("Preview could not be opened for editing. Use Refresh preview.", true); }
+  });
+  veFrame.src = "./?ve=" + Date.now();
+}
+document.getElementById("veRefresh").addEventListener("click", function(){
+  veSetStatus("Loading preview…");
+  veFrame.src = "./?ve=" + Date.now();
+});
+document.getElementById("veDesktop").addEventListener("click", function(){ veSetSize(false); });
+document.getElementById("veMobile").addEventListener("click", function(){ veSetSize(true); });
+function veSetSize(mobile){
+  veFrame.classList.toggle("mobile", mobile);
+  document.getElementById("veDesktop").classList.toggle("active", !mobile);
+  document.getElementById("veMobile").classList.toggle("active", mobile);
+}
+
+function setupEditorFrame(doc, win){
+  if (!doc || !doc.body) return;
+  veSetStatus("All changes saved");
+  var style = doc.createElement("style");
+  style.textContent =
+    "[data-cms],[data-cms-html],[data-cms-ph],[data-cms-img]{cursor:pointer}" +
+    ".ve-hover{outline:2px dashed #2ED3A3!important;outline-offset:3px;border-radius:4px}" +
+    ".ve-editing{outline:2px solid #2ED3A3!important;outline-offset:3px;background:rgba(46,211,163,.10);cursor:text;min-width:60px;min-height:1em}" +
+    ".ve-removed{opacity:.55;font-style:italic}" +
+    ".ve-hidden-section{opacity:.32;outline:2px dashed rgba(255,157,138,.8);outline-offset:-6px}" +
+    "#veLabel{position:absolute;z-index:9999;background:#0B8A68;color:#fff;font:600 12.5px/1.3 Inter,Arial,sans-serif;" +
+    "padding:5px 10px;border-radius:7px;pointer-events:none;display:none;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.35)}" +
+    "#veFaqBar{position:absolute;z-index:9999;display:none;gap:6px}" +
+    "#veFaqBar button{background:#fff;color:#17201C;border:1px solid #CBD3CF;border-radius:8px;padding:7px 13px;" +
+    "font:700 13px Inter,Arial,sans-serif;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.3)}" +
+    "#veFaqBar button.ve-del{color:#C0392B;border-color:#EBC5BF}" +
+    ".ve-faq-empty summary{color:#6FE8C0!important}";
+  doc.head.appendChild(style);
+
+  var label = doc.createElement("div");
+  label.id = "veLabel";
+  doc.body.appendChild(label);
+  var faqBar = doc.createElement("div");
+  faqBar.id = "veFaqBar";
+  faqBar.innerHTML = '<button type="button" data-ve-faq="add">+ Add question</button>' +
+                     '<button type="button" class="ve-del" data-ve-faq="del">Delete</button>';
+  doc.body.appendChild(faqBar);
+
+  /* Texts removed earlier are hidden on the live site; show them here as
+     placeholders so they can be clicked and written again. */
+  doc.querySelectorAll("[data-cms]").forEach(function(el){
+    if (el.style.display === "none") {
+      el.style.display = "";
+      if (!el.textContent.trim()) {
+        el.textContent = "(removed — click to write)";
+        el.classList.add("ve-removed");
+        el.setAttribute("data-ve-empty", "1");
+      }
+    }
+  });
+  /* Open every FAQ so questions AND answers can be clicked. */
+  doc.querySelectorAll(".faq-list details").forEach(function(d){ d.open = true; });
+  refreshFaqEditor(doc);
+  syncSectionToggles();
+
+  var editing = null;      /* element being edited */
+  var original = "";       /* its original HTML */
+  var hovered = null;
+  var faqTarget = null;    /* details under the FAQ bar */
+
+  function editableOf(node){
+    if (!node || !node.closest) return null;
+    return node.closest("[data-cms],[data-cms-html],[data-cms-ph],[data-cms-img]");
+  }
+  function keyOf(el){
+    return el.getAttribute("data-cms") || el.getAttribute("data-cms-html") ||
+           el.getAttribute("data-cms-ph") || el.getAttribute("data-cms-img");
+  }
+  function showLabel(el){
+    var r = el.getBoundingClientRect();
+    label.textContent = "✎ " + veFriendly(keyOf(el));
+    label.style.display = "block";
+    label.style.left = (r.left + win.scrollX) + "px";
+    label.style.top = Math.max(4, r.top + win.scrollY - 30) + "px";
+  }
+  function hideLabel(){ label.style.display = "none"; }
+
+  doc.addEventListener("mouseover", function(e){
+    var el = editableOf(e.target);
+    if (hovered && hovered !== el) hovered.classList.remove("ve-hover");
+    hovered = el;
+    if (el && el !== editing) { el.classList.add("ve-hover"); showLabel(el); }
+    else if (!el) hideLabel();
+    var det = e.target.closest ? e.target.closest(".faq-list details") : null;
+    if (det) {
+      faqTarget = det;
+      var r = det.getBoundingClientRect();
+      faqBar.style.display = "flex";
+      faqBar.style.left = (r.left + win.scrollX) + "px";
+      faqBar.style.top = (r.bottom + win.scrollY + 6) + "px";
+      faqBar.querySelector('[data-ve-faq="del"]').style.display =
+        det.classList.contains("ve-faq-empty") ? "none" : "";
+    }
+  });
+  doc.addEventListener("mouseleave", function(){
+    if (hovered) hovered.classList.remove("ve-hover");
+    hovered = null; hideLabel(); faqBar.style.display = "none";
+  });
+  win.addEventListener("scroll", function(){ hideLabel(); faqBar.style.display = "none"; }, { passive: true });
+
+  function cleanHtml(html){
+    var tmp = doc.createElement("div");
+    tmp.innerHTML = html;
+    tmp.querySelectorAll("script,style,iframe,object,embed").forEach(function(n){ n.remove(); });
+    tmp.querySelectorAll("*").forEach(function(n){
+      Array.prototype.slice.call(n.attributes).forEach(function(a){
+        if (!(n.tagName === "A" && a.name === "href")) n.removeAttribute(a.name);
+      });
+    });
+    return tmp.innerHTML.trim();
+  }
+  function finishEdit(save){
+    if (!editing) return;
+    var el = editing; editing = null;
+    el.classList.remove("ve-editing");
+    el.removeAttribute("contenteditable");
+    if (!save) { el.innerHTML = original; return; }
+    var full = keyOf(el), parts = splitKey(full);
+    var isHtml = el.hasAttribute("data-cms-html");
+    var value = isHtml ? cleanHtml(el.innerHTML) : el.textContent.replace(/\s+/g, " ").trim();
+    if (value === "" && !el.hasAttribute("data-ve-empty")) {
+      if (!win.confirm("Remove this text from the website?\n\nYou can write it again later from here or from Site Content.")) {
+        el.innerHTML = original; return;
+      }
+    }
+    if (value === "") {
+      el.textContent = "(removed — click to write)";
+      el.classList.add("ve-removed");
+      el.setAttribute("data-ve-empty", "1");
+    } else {
+      el.classList.remove("ve-removed");
+      el.removeAttribute("data-ve-empty");
+      if (isHtml) el.innerHTML = value; else el.textContent = value;
+      if (el.hasAttribute("data-count")) {
+        var n = parseInt(value.replace(/[^0-9]/g, ""), 10);
+        if (!isNaN(n)) el.setAttribute("data-count", n);
+      }
+    }
+    veSave(parts.section, parts.key, value).catch(function(){ el.innerHTML = original; });
+  }
+  function startEdit(el){
+    if (editing === el) return;
+    finishEdit(true);
+    editing = el;
+    original = el.innerHTML;
+    if (el.hasAttribute("data-ve-empty")) el.textContent = "";
+    el.classList.add("ve-editing");
+    el.setAttribute("contenteditable", "true");
+    el.focus();
+    try {
+      var range = doc.createRange();
+      range.selectNodeContents(el);
+      var sel = win.getSelection();
+      sel.removeAllRanges(); sel.addRange(range);
+    } catch(e){}
+    hideLabel();
+  }
+
+  doc.addEventListener("keydown", function(e){
+    if (!editing) return;
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); finishEdit(true); }
+    else if (e.key === "Escape") { e.preventDefault(); finishEdit(false); }
+  });
+  doc.addEventListener("paste", function(e){
+    if (!editing) return;
+    e.preventDefault();
+    var text = (e.clipboardData || win.clipboardData).getData("text/plain");
+    doc.execCommand("insertText", false, text);
+  });
+  doc.addEventListener("focusout", function(e){
+    if (editing && e.target === editing) finishEdit(true);
+  });
+  doc.addEventListener("submit", function(e){ e.preventDefault(); }, true);
+
+  doc.addEventListener("click", function(e){
+    /* FAQ add/delete buttons */
+    var faqBtn = e.target.closest ? e.target.closest("[data-ve-faq]") : null;
+    if (faqBtn) {
+      e.preventDefault(); e.stopPropagation();
+      if (faqBtn.getAttribute("data-ve-faq") === "add") veAddFaq(doc);
+      else if (faqTarget) veDeleteFaq(doc, faqTarget);
+      faqBar.style.display = "none";
+      return;
+    }
+    var el = editableOf(e.target);
+    /* Photo: open the photo popup */
+    if (el && el.hasAttribute("data-cms-img")) {
+      e.preventDefault(); e.stopPropagation();
+      finishEdit(true);
+      openImagePopup(el);
+      return;
+    }
+    /* Product photo: managed in the Products tab */
+    var img = e.target.closest ? e.target.closest("#extensions img") : null;
+    if (img) {
+      e.preventDefault(); e.stopPropagation();
+      veToast("Product photos are changed in the Products tab — open it at the top of this page.");
+      return;
+    }
+    /* Dropdown choices: edit them in a small popup */
+    var select = e.target.closest ? e.target.closest("select") : null;
+    if (select && select.querySelector("option[data-cms]")) {
+      e.preventDefault(); e.stopPropagation();
+      finishEdit(true);
+      openOptionsPopup(select);
+      return;
+    }
+    if (el && el.hasAttribute("data-cms-ph")) {
+      e.preventDefault(); e.stopPropagation();
+      finishEdit(true);
+      openPlaceholderPopup(el);
+      return;
+    }
+    if (el && el.tagName !== "OPTION") {
+      e.preventDefault(); e.stopPropagation();
+      startEdit(el);
+      return;
+    }
+    /* Nothing in the preview may navigate away while editing. */
+    var link = e.target.closest ? e.target.closest("a,button") : null;
+    if (link) {
+      e.preventDefault(); e.stopPropagation();
+      finishEdit(true);
+      veToast("You are in the editor, so links do not open here. Click any text or photo to change it.");
+    }
+  }, true);
+}
+
+/* ---- FAQ add/remove (slots faq.q1..q12 pre-rendered in index.html) ---- */
+function faqSlots(doc){
+  var out = [];
+  doc.querySelectorAll(".faq-list details").forEach(function(det){
+    var sum = det.querySelector("summary[data-cms]");
+    if (!sum) return;
+    var m = /^faq\.q(\d+)$/.exec(sum.getAttribute("data-cms") || "");
+    if (m) out.push({ n: +m[1], det: det, sum: sum, ans: det.querySelector("p[data-cms]") });
+  });
+  return out.sort(function(a, b){ return a.n - b.n; });
+}
+function faqIsEmpty(slot){
+  var t = slot.sum.textContent.trim();
+  return slot.sum.hasAttribute("data-ve-empty") || !t ||
+         t === "(removed — click to write)" || t === "+ Add a question";
+}
+function refreshFaqEditor(doc){
+  var firstEmptyShown = false;
+  faqSlots(doc).forEach(function(slot){
+    slot.det.open = true;
+    if (faqIsEmpty(slot)) {
+      if (!firstEmptyShown) {
+        firstEmptyShown = true;
+        slot.det.style.display = "";
+        slot.det.classList.add("ve-faq-empty");
+        if (!slot.sum.textContent.trim()) slot.sum.textContent = "+ Add a question";
+        if (slot.ans && !slot.ans.textContent.trim()) slot.ans.textContent = "The answer will go here.";
+      } else {
+        slot.det.style.display = "none";
+        slot.det.classList.remove("ve-faq-empty");
+      }
+    } else {
+      slot.det.style.display = "";
+      slot.det.classList.remove("ve-faq-empty");
+    }
+  });
+}
+function veAddFaq(doc){
+  var slot = null;
+  faqSlots(doc).forEach(function(x){ if (!slot && faqIsEmpty(x)) slot = x; });
+  if (!slot) { veToast("You already have the maximum 12 questions. Delete one to add another."); return; }
+  var q = "New question — click to change it";
+  var a = "Write the answer here — click to change it.";
+  slot.sum.textContent = q;
+  slot.sum.removeAttribute("data-ve-empty");
+  slot.sum.classList.remove("ve-removed");
+  if (slot.ans) { slot.ans.textContent = a; slot.ans.removeAttribute("data-ve-empty"); slot.ans.classList.remove("ve-removed"); }
+  slot.det.classList.remove("ve-faq-empty");
+  slot.det.style.display = "";
+  slot.det.open = true;
+  veSave("faq", "q" + slot.n, q)
+    .then(function(){ return veSave("faq", "a" + slot.n, a); })
+    .then(function(){
+      refreshFaqEditor(doc);
+      veToast("Question added. Click it to write your own question and answer.");
+      slot.det.scrollIntoView({ behavior: "smooth", block: "center" });
+    })
+    .catch(function(){ refreshFaqEditor(doc); });
+}
+function veDeleteFaq(doc, det){
+  var slot = null;
+  faqSlots(doc).forEach(function(x){ if (x.det === det) slot = x; });
+  if (!slot || faqIsEmpty(slot)) return;
+  if (!window.confirm("Delete this question from the website?\n\n\"" + slot.sum.textContent.trim() + "\"")) return;
+  veSave("faq", "q" + slot.n, "")
+    .then(function(){ return veSave("faq", "a" + slot.n, ""); })
+    .then(function(){
+      slot.sum.textContent = "";
+      slot.sum.setAttribute("data-ve-empty", "1");
+      if (slot.ans) { slot.ans.textContent = ""; slot.ans.setAttribute("data-ve-empty", "1"); }
+      refreshFaqEditor(doc);
+      veToast("Question deleted from the website.");
+    })
+    .catch(function(){});
+}
+
+/* ---- Popups (photo / placeholder / dropdown choices) ---- */
+function vePopup(html){
+  closeVePopup();
+  var overlay = document.createElement("div");
+  overlay.className = "ve-overlay";
+  overlay.id = "veOverlay";
+  overlay.innerHTML = '<div class="ve-popup" role="dialog" aria-modal="true">' + html + "</div>";
+  overlay.addEventListener("click", function(e){ if (e.target === overlay) closeVePopup(); });
+  document.body.appendChild(overlay);
+  return overlay;
+}
+function closeVePopup(){
+  var o = document.getElementById("veOverlay");
+  if (o) o.remove();
+}
+function openImagePopup(img){
+  var full = img.getAttribute("data-cms-img");
+  var parts = splitKey(full);
+  var overlay = vePopup(
+    "<h3>Change photo</h3><p>" + esc(veFriendly(full)) + ". Upload a new photo, or paste a photo link.</p>" +
+    '<div class="row"><label class="btn" style="margin:0">Upload new photo' +
+    '<input type="file" accept="image/*" id="veImgFile" hidden></label></div>' +
+    '<label for="veImgUrl">…or paste a photo link</label>' +
+    '<input id="veImgUrl" placeholder="https://…">' +
+    '<div class="row"><button class="btn" type="button" id="veImgUse">Use this link</button>' +
+    '<button class="btn ghost" type="button" id="veImgOriginal">Use original photo</button>' +
+    '<button class="btn danger" type="button" id="veImgRemove">Remove photo</button>' +
+    '<button class="btn ghost" type="button" id="veImgClose">Cancel</button></div>' +
+    '<p class="status info" id="veImgStatus"></p>'
+  );
+  var status = overlay.querySelector("#veImgStatus");
+  function applyAndSave(url, doneMsg){
+    status.textContent = "Saving…";
+    veSave(parts.section, parts.key, url).then(function(){
+      if (url === "none") img.style.display = "none";
+      else if (url) { img.style.display = ""; img.src = url; }
+      closeVePopup();
+      veToast(doneMsg);
+    }).catch(function(err){ status.textContent = "Could not save: " + err.message; status.className = "status err"; });
+  }
+  overlay.querySelector("#veImgClose").addEventListener("click", closeVePopup);
+  overlay.querySelector("#veImgUse").addEventListener("click", function(){
+    var url = overlay.querySelector("#veImgUrl").value.trim();
+    if (!url) { status.textContent = "Paste a photo link first."; status.className = "status err"; return; }
+    applyAndSave(url, "Photo changed — live on the website.");
+  });
+  overlay.querySelector("#veImgOriginal").addEventListener("click", function(){
+    applyAndSave("", "Original photo is back. Refresh the preview to see it.");
+  });
+  overlay.querySelector("#veImgRemove").addEventListener("click", function(){
+    if (window.confirm("Remove this photo from the website?")) applyAndSave("none", "Photo removed from the website.");
+  });
+  overlay.querySelector("#veImgFile").addEventListener("change", function(e){
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      status.textContent = "Photo is too large (max 5MB). Please choose a smaller photo.";
+      status.className = "status err";
+      return;
+    }
+    status.textContent = "Uploading photo…";
+    status.className = "status info";
+    var reader = new FileReader();
+    reader.onload = function(){
+      fetch(EXEC_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ action: "uploadImage", key: getKey(), filename: file.name, data: String(reader.result || "") })
+      }).then(function(r){ return r.json(); }).then(function(d){
+        if (d && d.ok && d.url) applyAndSave(d.url, "New photo is live on the website.");
+        else throw new Error((d && d.error) || "Upload failed.");
+      }).catch(function(err){
+        status.textContent = "Upload problem: " + err.message;
+        status.className = "status err";
+      });
+    };
+    reader.readAsDataURL(file);
+  });
+}
+function openPlaceholderPopup(el){
+  var full = el.getAttribute("data-cms-ph");
+  var parts = splitKey(full);
+  var overlay = vePopup(
+    "<h3>Change the grey hint text</h3><p>" + esc(veFriendly(full)) +
+    ". This is the light text shown inside the empty box.</p>" +
+    '<label for="vePhText">Hint text</label>' +
+    '<input id="vePhText" value="' + esc(el.getAttribute("placeholder") || "") + '">' +
+    '<div class="row"><button class="btn" type="button" id="vePhSave">Save</button>' +
+    '<button class="btn ghost" type="button" id="vePhClose">Cancel</button></div>'
+  );
+  overlay.querySelector("#vePhClose").addEventListener("click", closeVePopup);
+  overlay.querySelector("#vePhSave").addEventListener("click", function(){
+    var value = overlay.querySelector("#vePhText").value.trim();
+    veSave(parts.section, parts.key, value).then(function(){
+      el.setAttribute("placeholder", value);
+      closeVePopup();
+      veToast("Hint text saved — live on the website.");
+    }).catch(function(){});
+  });
+  overlay.querySelector("#vePhText").focus();
+}
+function openOptionsPopup(select){
+  var options = Array.prototype.slice.call(select.querySelectorAll("option[data-cms]"));
+  var rows = options.map(function(opt, i){
+    return '<label>Choice ' + (i + 1) + '</label><input data-ve-opt="' + i + '" value="' + esc(opt.textContent.trim()) + '">';
+  }).join("");
+  var overlay = vePopup(
+    "<h3>Change the dropdown choices</h3><p>These are the choices visitors can pick. Change any of them and press Save choices.</p>" +
+    rows +
+    '<div class="row"><button class="btn" type="button" id="veOptSave">Save choices</button>' +
+    '<button class="btn ghost" type="button" id="veOptClose">Cancel</button></div>'
+  );
+  overlay.querySelector("#veOptClose").addEventListener("click", closeVePopup);
+  overlay.querySelector("#veOptSave").addEventListener("click", function(){
+    var chain = Promise.resolve();
+    options.forEach(function(opt, i){
+      var value = overlay.querySelector('[data-ve-opt="' + i + '"]').value.trim();
+      if (value && value !== opt.textContent.trim()) {
+        var parts = splitKey(opt.getAttribute("data-cms"));
+        chain = chain.then(function(){ return veSave(parts.section, parts.key, value); })
+                     .then(function(){ opt.textContent = value; });
+      }
+    });
+    chain.then(function(){ closeVePopup(); veToast("Choices saved — live on the website."); })
+         .catch(function(){});
+  });
+}
 
 /* If the key was saved before, skip the login box and go straight to the dashboard. */
 (function(){
