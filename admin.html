@@ -157,7 +157,7 @@ function loadProducts(){
       setStatus(dashStatus, (d.products || []).length + " products loaded.", "ok");
     })
     .catch(function(err){
-      setStatus(dashStatus, "Load korte problem: " + err.message + " — Sheet thekeo check korte paren.", "err");
+      setStatus(dashStatus, "Problem loading: " + err.message + " — you can also check the Sheet.", "err");
       render([]);
     });
 }
@@ -193,7 +193,7 @@ document.getElementById("saveBtn").addEventListener("click", function(){
     if (!products[i].name) { setStatus(dashStatus, "Every product needs a Name (row " + (i + 1) + ").", "err"); return; }
   }
   btn.disabled = true;
-  setStatus(dashStatus, "Save hocche…", "info");
+  setStatus(dashStatus, "Saving…", "info");
   /* text/plain is used so the browser sends no CORS preflight. */
   fetch(EXEC_URL, {
     method: "POST",
