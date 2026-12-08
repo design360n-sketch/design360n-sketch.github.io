@@ -103,6 +103,12 @@ a{color:var(--teal)}
 .colour-wrap input[type="color"]{width:52px;height:44px;padding:3px;flex:none;cursor:pointer}
 .ve-page-select{width:auto;min-width:210px;padding:10px 14px;font-weight:700}
 @media(max-width:640px){.mgr-row{flex-direction:column}.mgr-actions{justify-content:flex-start}.ve-page-select{min-width:0;width:100%}}
+.mgr-badge.review{background:#E4F3EC;color:#14705A}
+.mgr-code{display:inline-block;background:#0F2820;color:#6FE8C0;border-radius:8px;
+  padding:2px 10px;font-size:13px;font-weight:800;letter-spacing:.06em;margin-left:6px}
+.mgr-progress{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.mgr-progress input{flex:1;min-width:220px}
+.mgr-progress-label{font-size:13px;font-weight:700;color:var(--muted);margin-top:14px}
 .ve-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--text);color:#fff;border-radius:10px;padding:13px 20px;font-weight:600;font-size:15px;z-index:110;box-shadow:0 16px 40px rgba(0,0,0,.3);max-width:92vw;text-align:center}
 </style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -234,7 +240,7 @@ a{color:var(--teal)}
   <p class="status" id="ordersStatus" role="status"></p>
   <div id="ordersList"></div>
   <h2 style="margin-top:34px">Design orders</h2>
-  <p class="lede">Clients who ordered a design package on the website. Change the status as you work: <b>New → In progress → Done</b>. It saves right away.</p>
+  <p class="lede">Clients who ordered a design package on the website. Change the status as you work: <b>New → In progress → In review → Done</b>, and write a progress note — the client sees both when they track their order with their code. It saves right away.</p>
   <div class="row"><button class="btn ghost" id="reloadServiceOrdersBtn" type="button">Reload</button></div>
   <p class="status" id="serviceOrdersStatus" role="status"></p>
   <div id="serviceOrdersList"></div>
@@ -1548,27 +1554,49 @@ function loadServiceOrders(){
     list.forEach(function(o){
       var div = document.createElement("div");
       div.className = "mgr-row";
-      var badgeClass = o.status === "Done" ? "" : (o.status === "In progress" ? " wait" : " off");
+      var badgeClass = o.status === "Done" ? "" :
+        (o.status === "In review" ? " review" :
+        (o.status === "In progress" ? " wait" : " off"));
       div.innerHTML =
         '<div class="mgr-main"><b>' + esc(o.name) + '</b> — ' + esc(o.package) +
         ' <span class="mgr-badge' + badgeClass + '">' + esc(o.status || "New") + '</span>' +
+        (o.code ? '<span class="mgr-code">' + esc(o.code) + '</span>' : '') +
         '<div class="mgr-meta">' + esc(o.date) + ' · ' + esc(o.contact) +
         (o.deadline ? ' · Deadline: ' + esc(o.deadline) : '') + '</div>' +
-        '<p class="mgr-text">' + esc(o.details) + '</p></div>' +
+        '<p class="mgr-text">' + esc(o.details) + '</p>' +
+        '<div class="mgr-progress-label">Progress note (client sees this when tracking)</div>' +
+        '<div class="mgr-progress"><input type="text" data-so-progress maxlength="500" ' +
+        'placeholder="e.g. First draft ready — sent on WhatsApp for your feedback" value="' +
+        esc(o.progress || "") + '">' +
+        '<button class="btn ghost" type="button" data-so-save-note>Save note</button></div></div>' +
         '<div class="mgr-actions"><select data-so-status aria-label="Order status" style="width:auto">' +
-        ["New", "In progress", "Done"].map(function(st){
+        ["New", "In progress", "In review", "Done"].map(function(st){
           return '<option' + (st === o.status ? ' selected' : '') + '>' + st + '</option>';
         }).join("") + '</select></div>';
+      function saveOrder(status, progress, doneMsg){
+        return adminPost({ action: "setServiceOrderStatus", row: o.row, name: o.name,
+                           package: o.package, status: status, progress: progress })
+          .then(function(){
+            setStatus(serviceOrdersStatus, doneMsg, "ok");
+            loadServiceOrders();
+          });
+      }
       div.querySelector("[data-so-status]").addEventListener("change", function(){
         var sel = this;
         sel.disabled = true;
-        adminPost({ action: "setServiceOrderStatus", row: o.row, name: o.name,
-                    package: o.package, status: sel.value })
-          .then(function(){
-            setStatus(serviceOrdersStatus, "Status saved ✓ — " + o.name + " is now \"" + sel.value + "\".", "ok");
-            loadServiceOrders();
-          })
+        var note = div.querySelector("[data-so-progress]").value;
+        saveOrder(sel.value, note,
+          "Status saved ✓ — " + o.name + " is now \"" + sel.value + "\". The client sees this when tracking.")
           .catch(function(err){ sel.disabled = false; setStatus(serviceOrdersStatus, err.message, "err"); });
+      });
+      div.querySelector("[data-so-save-note]").addEventListener("click", function(){
+        var btn = this;
+        btn.disabled = true;
+        var note = div.querySelector("[data-so-progress]").value;
+        var status = div.querySelector("[data-so-status]").value;
+        saveOrder(status, note,
+          "Progress note saved ✓ — " + o.name + " sees it on the tracking page.")
+          .catch(function(err){ btn.disabled = false; setStatus(serviceOrdersStatus, err.message, "err"); });
       });
       serviceOrdersList.appendChild(div);
     });

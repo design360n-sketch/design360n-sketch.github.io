@@ -1386,6 +1386,243 @@ footer span[style]{color:#1E4234!important}
 @media(prefers-reduced-motion:reduce){
   .portrait:hover img,.cta-photo:hover img{transform:none}}
 
+
+/* ===== ONE-TONE + SECTION HIGHLIGHT + ORDER TRACKING LAYER 2026-12-08 =====
+   Noyon: harsh white vs deep contrast hurts his eyes. ONE-TONE website:
+   no light cream/white sections at all — one continuous deep
+   teal-charcoal family (base → slightly lighter teal panels/cards →
+   mint/teal gradient accents). Sections separated by spacing, hairlines
+   and subtle glow, never light/dark flips. CTA + footer mint→teal
+   gradient stays as the one bright moment. Every section highlighted
+   (eyebrow pill, strong heading, gradient accent); ORDER PACKAGES +
+   SELECTED WORK get the most value. Plus Fiverr-style order tracking. */
+
+/* ---------- one-tone surfaces ---------- */
+body{background:
+  radial-gradient(1000px 540px at 88% -4%,color-mix(in srgb,var(--teal) 18%,transparent),transparent 62%),
+  radial-gradient(840px 480px at 2% 6%,color-mix(in srgb,var(--mint) 10%,transparent),transparent 60%),
+  radial-gradient(1200px 700px at 50% 46%,color-mix(in srgb,var(--teal) 8%,transparent),transparent 68%),
+  linear-gradient(180deg,#10281F,var(--h-base) 34%,var(--h-base2) 78%,#0C2019)}
+section+section{border-top:0}
+
+/* hero: deep teal gradient card (was light cream) */
+.hero-grid{color:var(--h-text);border:1px solid var(--h-line-dark);
+  background:
+    radial-gradient(620px 420px at 96% -12%,color-mix(in srgb,var(--teal) 34%,transparent),transparent 62%),
+    radial-gradient(520px 380px at -6% 110%,color-mix(in srgb,var(--mint) 16%,transparent),transparent 60%),
+    linear-gradient(150deg,#1C4638,#122C24 74%);
+  box-shadow:var(--h-shadow),0 0 0 1px color-mix(in srgb,var(--mint) 16%,transparent),
+    inset 0 1px 0 rgba(220,255,238,.08)}
+.hero h1{color:var(--h-text)}
+.hero p.role{color:var(--h-muted)}
+.hero p.role strong{color:var(--h-text)}
+.hero .eyebrow{color:var(--mint);border-color:var(--h-line-dark);
+  background:color-mix(in srgb,var(--mint) 10%,transparent)}
+.hero .btn-ghost{color:var(--h-text);border-color:rgba(176,232,205,.32);
+  background:rgba(111,232,192,.05)}
+.hero .btn-ghost:hover{color:#0B2A20;background:linear-gradient(100deg,var(--mint),var(--teal));
+  border-color:transparent;box-shadow:0 14px 32px color-mix(in srgb,var(--teal) 40%,transparent)}
+
+/* every section container: same teal family, hairline + soft glow */
+#reviews>.wrap,#services>.wrap,#tools>.wrap,#projects>.wrap,#order>.wrap,
+#extensions>.wrap,#faq>.wrap,.custom-section>.wrap{color:var(--h-text);
+  background:
+    radial-gradient(640px 380px at 96% -8%,color-mix(in srgb,var(--teal) 18%,transparent),transparent 62%),
+    radial-gradient(520px 340px at -6% 108%,color-mix(in srgb,var(--mint) 10%,transparent),transparent 60%),
+    linear-gradient(150deg,var(--h-panel),var(--h-panel2) 74%);
+  border:1px solid var(--h-line-dark);
+  box-shadow:var(--h-shadow),inset 0 1px 0 rgba(220,255,238,.06)}
+#reviews h2,#services h2,#tools h2,#projects h2,#order h2,
+#extensions h2,#faq h2,.custom-section h2{color:var(--h-text)}
+#reviews .lede,#services .lede,#tools .lede,#projects .lede,#order .lede,
+#extensions .lede,#faq .lede,.custom-section .lede{color:var(--h-muted)}
+
+/* cards everywhere: slightly lighter teal, one family */
+#reviews .rev-card,#reviews .rev-summary,#reviews .rev-form,
+#tools .card,#extensions .card.ext,.card.pkg{
+  background:var(--h-card-dark);border:1px solid var(--h-line-dark);color:var(--h-text);
+  box-shadow:inset 0 1px 0 rgba(220,255,238,.07),0 18px 42px rgba(4,34,25,.34)}
+#tools .card h3,#extensions .card.ext h3,.rev-card h3,.rev-form h3,
+.card.pkg h3{color:var(--h-text)}
+#tools .card p,#extensions .card.ext p,.rev-card p,.card.pkg p{color:var(--h-muted)}
+#extensions .ext li{color:var(--h-muted)}
+#extensions .price span,#extensions .price-note,#extensions .ext-alt,
+.pkg-delivery{color:#8FB3A2}
+.rev-card .rev-meta{color:#8FB3A2}
+.rev-summary .rev-count{color:var(--h-muted)}
+.rev-form p,.rev-form label{color:var(--h-muted)}
+.rev-form input,.rev-form select,.rev-form textarea{
+  background:#1B4034;border:1px solid rgba(176,232,205,.22);color:var(--h-text)}
+.rev-empty{color:var(--h-muted)}
+#tools .tool-ico{background:color-mix(in srgb,var(--mint) 16%,#1B4034);
+  border-color:color-mix(in srgb,var(--teal) 38%,transparent);color:var(--mint)}
+.card.pkg .ext-cat{color:var(--mint)}
+.card.pkg .price b{background:linear-gradient(100deg,var(--mint),var(--teal));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.card.pkg:hover{border-color:color-mix(in srgb,var(--mint) 45%,transparent);
+  box-shadow:inset 0 1px 0 rgba(220,255,238,.09),0 28px 54px rgba(4,34,25,.48),
+    0 0 0 1px color-mix(in srgb,var(--mint) 34%,transparent),
+    0 16px 44px color-mix(in srgb,var(--teal) 26%,transparent)}
+
+/* ---------- section highlight (every section) ---------- */
+main section .eyebrow{display:inline-flex;align-items:center;gap:10px;
+  padding:7px 16px 7px 13px;border-radius:999px;
+  border:1px solid var(--h-line-dark);
+  background:color-mix(in srgb,var(--mint) 11%,transparent);
+  color:var(--mint);
+  box-shadow:inset 0 1px 0 rgba(220,255,238,.08)}
+main section .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;
+  flex:none;background:var(--grad);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--mint) 22%,transparent)}
+main section h2{position:relative;padding-bottom:18px}
+main section h2::after{content:"";position:absolute;left:0;bottom:0;
+  width:64px;height:4px;border-radius:4px;background:var(--grad);
+  box-shadow:0 4px 14px color-mix(in srgb,var(--teal) 40%,transparent)}
+.hero h1,.contact-grid h2{padding-bottom:0}
+.contact-grid h2::after{display:none}
+
+/* ---------- MOST VALUE: Order packages + Selected Work ---------- */
+#order h2,#projects h2{font-size:clamp(34px,4.4vw,52px);letter-spacing:-.025em}
+#order h2::after,#projects h2::after{width:96px;height:5px}
+#order .lede,#projects .lede{font-size:18px}
+#order>.wrap,#projects>.wrap{
+  background:
+    radial-gradient(800px 480px at 96% -12%,color-mix(in srgb,var(--teal) 36%,transparent),transparent 62%),
+    radial-gradient(640px 430px at -6% 112%,color-mix(in srgb,var(--mint) 20%,transparent),transparent 60%),
+    linear-gradient(150deg,#1D4A3A,#122C24 76%);
+  box-shadow:var(--h-shadow),
+    0 0 0 1px color-mix(in srgb,var(--mint) 30%,transparent),
+    0 32px 88px color-mix(in srgb,var(--teal) 30%,transparent),
+    inset 0 1px 0 rgba(220,255,238,.09)}
+
+/* featured package: scaled up, gradient border, badge pill */
+#order .grid{align-items:center}
+.card.pkg{position:relative}
+.card.pkg-featured{padding:42px 30px 34px;z-index:1;
+  border:2px solid transparent;
+  background:linear-gradient(165deg,#24523F,#1A3E31) padding-box,
+    linear-gradient(150deg,var(--mint),var(--teal) 60%,color-mix(in srgb,var(--teal) 70%,#0E3A2C)) border-box;
+  box-shadow:0 36px 72px rgba(4,34,25,.52),
+    0 20px 52px color-mix(in srgb,var(--teal) 36%,transparent)}
+@media(min-width:901px){
+  .card.pkg-featured{transform:scale(1.045)}
+  .card.pkg-featured:hover{transform:scale(1.045) translateY(-6px)}}
+.card.pkg-featured .ext-cat{display:inline-flex;align-self:flex-start;
+  padding:6px 14px;border-radius:999px;color:#0B2A20;font-weight:800;
+  background:linear-gradient(100deg,var(--mint),var(--teal));
+  box-shadow:0 8px 22px color-mix(in srgb,var(--teal) 42%,transparent)}
+.card.pkg-featured h3{font-size:26px}
+.card.pkg-featured .price b{font-size:34px}
+.card.pkg-featured .pkg-btn{box-shadow:0 16px 36px color-mix(in srgb,var(--teal) 46%,transparent)}
+
+/* portfolio: richer hover overlay + category chip, shapes unchanged */
+.card.work{position:relative}
+.card.work .work-body::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 30%,
+    color-mix(in srgb,var(--teal) 36%,rgba(8,34,26,.55)) 58%,transparent 66%);
+  opacity:0;transition:opacity .45s ease}
+.card.work:hover .work-body::before{opacity:1}
+.card.work .work-body::after{content:"Behance case ↗";position:absolute;
+  top:14px;right:14px;pointer-events:none;
+  padding:6px 13px;border-radius:999px;font-size:12px;font-weight:700;
+  letter-spacing:.04em;color:#EFF8F2;
+  background:rgba(14,44,35,.74);border:1px solid rgba(176,232,205,.42);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  opacity:0;transform:translateY(-6px);
+  transition:opacity .35s ease,transform .35s ease}
+.card.work:hover .work-body::after{opacity:1;transform:none}
+.card.work:hover{border-color:color-mix(in srgb,var(--mint) 48%,transparent);
+  box-shadow:inset 0 1px 0 rgba(220,255,238,.1),0 30px 60px rgba(4,34,25,.5),
+    0 0 0 1px color-mix(in srgb,var(--mint) 34%,transparent),
+    0 16px 44px color-mix(in srgb,var(--teal) 30%,transparent)}
+@media(prefers-reduced-motion:reduce){
+  .card.work .work-body::before,.card.work .work-body::after{transition:none}
+  .card.pkg-featured,.card.pkg-featured:hover{transform:none}}
+
+/* ---------- order tracking panel ---------- */
+.track-panel{margin-top:36px;border-radius:26px;padding:30px 30px 28px;
+  color:var(--h-text);border:1px solid color-mix(in srgb,var(--mint) 26%,transparent);
+  background:
+    radial-gradient(540px 300px at 98% -20%,color-mix(in srgb,var(--teal) 32%,transparent),transparent 62%),
+    linear-gradient(155deg,#1A3E31,#0F2820 80%);
+  box-shadow:0 28px 60px rgba(4,34,25,.44),inset 0 1px 0 rgba(220,255,238,.08)}
+.track-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+.track-head h3{font-size:22px;color:var(--h-text);margin:0}
+.track-head p{color:var(--h-muted);font-size:15px;margin:0}
+.track-form{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.track-form input{flex:1 1 200px;min-width:0;padding:14px 16px;border-radius:14px;
+  background:#1B4034;border:1px solid rgba(176,232,205,.26);color:var(--h-text);
+  font-size:15.5px;outline:none;transition:border-color .25s ease,box-shadow .25s ease}
+.track-form input::placeholder{color:#8FB3A2}
+.track-form input:focus{border-color:var(--mint);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--mint) 22%,transparent)}
+.track-form .btn{flex:none}
+.track-error{margin-top:16px;padding:14px 16px;border-radius:14px;font-size:15px;
+  color:#FFE9D6;background:rgba(255,170,90,.12);
+  border:1px solid rgba(255,190,120,.34)}
+.track-card{margin-top:22px;padding:24px 24px 20px;border-radius:20px;
+  background:rgba(10,28,22,.55);border:1px solid rgba(176,232,205,.18)}
+.track-meta{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;color:var(--h-muted)}
+.track-meta b{color:var(--h-text)}
+.track-meta .track-code-chip{font-weight:800;letter-spacing:.06em;color:var(--mint)}
+.track-note{margin-top:16px;padding:14px 16px;border-radius:14px;font-size:15px;
+  line-height:1.6;color:#EAF6EE;
+  background:color-mix(in srgb,var(--mint) 11%,transparent);
+  border:1px solid color-mix(in srgb,var(--mint) 30%,transparent)}
+.track-note b{color:var(--mint)}
+.track-timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);
+  margin-top:30px}
+.track-timeline::before{content:"";position:absolute;left:12.5%;right:12.5%;top:17px;
+  height:5px;border-radius:5px;background:rgba(176,232,205,.18)}
+.track-fill{position:absolute;left:12.5%;top:17px;height:5px;border-radius:5px;width:0;
+  background:linear-gradient(90deg,var(--mint),var(--teal));
+  box-shadow:0 3px 12px color-mix(in srgb,var(--teal) 48%,transparent);
+  transition:width 1s cubic-bezier(.22,.8,.3,1)}
+.track-step{position:relative;text-align:center;padding:0 4px}
+.track-dot{position:relative;z-index:1;width:39px;height:39px;margin:0 auto;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:800;color:#8FB3A2;
+  background:#1B4034;border:2px solid rgba(176,232,205,.3);
+  transition:background .4s ease,color .4s ease,border-color .4s ease,box-shadow .4s ease}
+.track-step.done .track-dot{color:#0B2A20;border-color:transparent;
+  background:linear-gradient(135deg,var(--mint),var(--teal))}
+.track-step.current .track-dot{color:#0B2A20;border-color:transparent;
+  background:linear-gradient(135deg,var(--mint),var(--teal));
+  box-shadow:0 0 0 6px color-mix(in srgb,var(--mint) 24%,transparent),
+    0 10px 24px color-mix(in srgb,var(--teal) 48%,transparent)}
+.track-step span{display:block;margin-top:10px;font-size:13.5px;font-weight:650;
+  color:#8FB3A2;line-height:1.35}
+.track-step.done span,.track-step.current span{color:var(--h-text)}
+@media(max-width:640px){
+  .track-panel{padding:24px 20px 22px}
+  .track-form .btn{width:100%}
+  .track-step span{font-size:12px}
+  .track-dot{width:34px;height:34px;font-size:14px}
+  .track-timeline::before,.track-fill{top:15px}}
+@media(prefers-reduced-motion:reduce){.track-fill{transition:none}}
+
+/* success screen: tracking code big + copy */
+.order-code-box{margin:18px 0;padding:18px;border-radius:16px;text-align:center;
+  background:rgba(10,28,22,.55);
+  border:1px dashed color-mix(in srgb,var(--mint) 48%,transparent)}
+.order-code-box small{display:block;color:var(--h-muted);font-size:13.5px;margin-bottom:6px}
+.order-code{font-size:30px;font-weight:850;letter-spacing:.08em;color:var(--mint);
+  word-break:break-all}
+.order-code-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+#tools .tag{color:var(--mint);background:color-mix(in srgb,var(--mint) 14%,#1B4034);
+  border-color:color-mix(in srgb,var(--teal) 38%,transparent)}
+.more-link{color:var(--mint)}
+
+
+/* one-tone specificity fixes: ID-scoped light-era rules */
+#reviews .rev-form p,#reviews .rev-form label{color:var(--h-muted)}
+#extensions .ext-cat{color:var(--mint)}
+#tools .card .go{color:var(--mint)}
+#reviews .eyebrow::before,#tools .eyebrow::before,#extensions .eyebrow::before,
+.custom-section .eyebrow::before,#order .eyebrow::before{
+  background:var(--grad);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--mint) 22%,transparent)}
+
 </style>
 </head>
 <body>
@@ -1544,9 +1781,21 @@ footer span[style]{color:#1E4234!important}
   <h2 data-cms="order.heading">Order your design online</h2>
   <p class="lede" data-cms="order.intro">Pick a package, tell me about your project, and I will reply personally on WhatsApp to confirm everything before starting.</p>
   <div class="grid grid-3">
-<div class="card pkg"><p class="ext-cat" data-cms="order.pkg1_tag">Most popular</p><h3 data-cms="order.pkg1_name">Logo Design</h3><p data-cms="order.pkg1_desc">A custom logo for your business, restaurant, cafe or startup — made from scratch, never from a template.</p><div class="price"><b data-cms="order.pkg1_price">from ৳2,500</b></div><p class="pkg-delivery">⏱ <span data-cms="order.pkg1_delivery">Delivery in 2–3 days</span></p><button class="btn pkg-btn" type="button" data-order-pkg="1" data-cms="order.pkg1_button">Order now →</button></div>
+<div class="card pkg pkg-featured"><p class="ext-cat" data-cms="order.pkg1_tag">Most popular</p><h3 data-cms="order.pkg1_name">Logo Design</h3><p data-cms="order.pkg1_desc">A custom logo for your business, restaurant, cafe or startup — made from scratch, never from a template.</p><div class="price"><b data-cms="order.pkg1_price">from ৳2,500</b></div><p class="pkg-delivery">⏱ <span data-cms="order.pkg1_delivery">Delivery in 2–3 days</span></p><button class="btn pkg-btn" type="button" data-order-pkg="1" data-cms="order.pkg1_button">Order now →</button></div>
 <div class="card pkg"><p class="ext-cat" data-cms="order.pkg2_tag">Social media</p><h3 data-cms="order.pkg2_name">Banner &amp; Social Media Design</h3><p data-cms="order.pkg2_desc">Facebook and Instagram posts, banners and ad creatives that stop the scroll and match your brand.</p><div class="price"><b data-cms="order.pkg2_price">from ৳500</b></div><p class="pkg-delivery">⏱ <span data-cms="order.pkg2_delivery">Delivery in 1–2 days</span></p><button class="btn pkg-btn" type="button" data-order-pkg="2" data-cms="order.pkg2_button">Order now →</button></div>
 <div class="card pkg"><p class="ext-cat" data-cms="order.pkg3_tag">Print ready</p><h3 data-cms="order.pkg3_name">Poster &amp; Flyer Design</h3><p data-cms="order.pkg3_desc">Event posters, offer posters and flyers for print and social media — everything said in one look.</p><div class="price"><b data-cms="order.pkg3_price">from ৳800</b></div><p class="pkg-delivery">⏱ <span data-cms="order.pkg3_delivery">Delivery in 1–2 days</span></p><button class="btn pkg-btn" type="button" data-order-pkg="3" data-cms="order.pkg3_button">Order now →</button></div>
+  </div>
+  <div class="track-panel" id="trackPanel">
+    <div class="track-head">
+      <h3>Track your order</h3>
+      <p>Already ordered? See exactly where your design is — like Fiverr.</p>
+    </div>
+    <form class="track-form" id="trackForm" novalidate>
+      <input id="trackCode" placeholder="Tracking code (e.g. D360-ABC234)" autocomplete="off" aria-label="Tracking code">
+      <input id="trackContact" placeholder="WhatsApp number or email you ordered with" autocomplete="off" aria-label="WhatsApp number or email you ordered with">
+      <button class="btn" type="submit" id="trackBtn">Track order →</button>
+    </form>
+    <div class="track-result" id="trackResult" role="status"></div>
   </div>
 </div></section>
 
@@ -2448,6 +2697,14 @@ if(orderSubmitBtn){
     <div id="orderSuccess" hidden>
       <p class="eyebrow">Order received</p>
       <h3>Thank you! Your order is in ✓</h3>
+      <div class="order-code-box" id="soCodeBox" hidden>
+        <small>Save this code to track your order</small>
+        <div class="order-code" id="soCode"></div>
+        <div class="order-code-actions">
+          <button class="btn btn-ghost" type="button" id="soCopyCode">Copy code</button>
+          <button class="btn btn-ghost" type="button" id="soTrackNow">Track this order</button>
+        </div>
+      </div>
       <p class="order-success-text">I will reply personally to confirm the details and price. Want a faster reply? Send the same order on WhatsApp:</p>
       <a class="btn" id="soWhatsApp" href="https://wa.me/8801799137986" target="_blank" rel="noopener">Send on WhatsApp →</a>
       <div style="margin-top:14px"><button class="btn btn-ghost" type="button" id="soDone">Done</button></div>
@@ -2498,6 +2755,7 @@ if(orderSubmitBtn){
       openOrder(parseInt(btn.getAttribute("data-order-pkg"), 10) || 1);
     });
   });
+  var lastOrder = { code: "", contact: "" };
   document.getElementById("orderClose").addEventListener("click", closeOrder);
   document.getElementById("soDone").addEventListener("click", closeOrder);
   overlay.addEventListener("click", function(e){ if (e.target === overlay) closeOrder(); });
@@ -2533,6 +2791,17 @@ if(orderSubmitBtn){
       btn.disabled = false;
       btn.textContent = "Send order →";
       if (d && d.ok) {
+        lastOrder = { code: d.code || "", contact: contact };
+        var codeBox = document.getElementById("soCodeBox");
+        if (d.code) {
+          document.getElementById("soCode").textContent = d.code;
+          codeBox.hidden = false;
+          document.getElementById("soWhatsApp").href =
+            "https://wa.me/8801799137986?text=" +
+            encodeURIComponent(summary + "\nTracking code: " + d.code);
+        } else {
+          codeBox.hidden = true;
+        }
         formWrap.hidden = true;
         success.hidden = false;
       } else {
@@ -2544,6 +2813,96 @@ if(orderSubmitBtn){
       formWrap.hidden = true;
       success.hidden = false;
     });
+  });
+
+  /* ---- Fiverr-style order tracking ---- */
+  var trackForm = document.getElementById("trackForm");
+  var trackResult = document.getElementById("trackResult");
+  var STEPS = ["Order placed", "In progress", "In review", "Delivered"];
+  var STATUS_STEP = { "New": 0, "In progress": 1, "In review": 2, "Done": 3 };
+  function escHtml(t){
+    return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function renderTrack(d){
+    var step = STATUS_STEP[d.status];
+    if (step === undefined) step = 0;
+    var stepsHtml = STEPS.map(function(label, i){
+      var cls = i < step || step === 3 ? "done" : (i === step ? "current" : "");
+      var mark = (i < step || step === 3) ? "✓" : String(i + 1);
+      return '<div class="track-step ' + cls + '"><div class="track-dot">' + mark +
+             '</div><span>' + label + '</span></div>';
+    }).join("");
+    trackResult.innerHTML =
+      '<div class="track-card">' +
+        '<div class="track-meta"><span class="track-code-chip">' + escHtml(d.code) + '</span>' +
+        '<span>Package: <b>' + escHtml(d.package) + '</b></span>' +
+        '<span>Ordered: <b>' + escHtml(d.date) + '</b></span>' +
+        (d.deadline ? '<span>Deadline: <b>' + escHtml(d.deadline) + '</b></span>' : '') +
+        '</div>' +
+        '<div class="track-timeline"><div class="track-fill" id="trackFill"></div>' + stepsHtml + '</div>' +
+        (d.progress ? '<p class="track-note"><b>Latest update:</b> ' + escHtml(d.progress) + '</p>' : '') +
+      '</div>';
+    var fill = document.getElementById("trackFill");
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        fill.style.width = (step / 3 * 75) + "%";
+      });
+    });
+  }
+  function doTrack(code, contact){
+    var btn = document.getElementById("trackBtn");
+    btn.disabled = true;
+    btn.textContent = "Checking…";
+    trackResult.innerHTML = "";
+    fetch(EXEC_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ action: "trackOrder", code: code, contact: contact })
+    }).then(function(r){ return r.json(); }).then(function(d){
+      btn.disabled = false;
+      btn.textContent = "Track order →";
+      if (d && d.ok) {
+        renderTrack(d);
+      } else {
+        trackResult.innerHTML = '<p class="track-error">' +
+          escHtml((d && d.error) || "We could not find that order. Please check the code and contact, then try again.") + '</p>';
+      }
+    }).catch(function(){
+      btn.disabled = false;
+      btn.textContent = "Track order →";
+      trackResult.innerHTML = '<p class="track-error">Tracking is unavailable right now. Please try again in a minute, or message me on WhatsApp.</p>';
+    });
+  }
+  if (trackForm) {
+    trackForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      var code = document.getElementById("trackCode").value.trim();
+      var contact = document.getElementById("trackContact").value.trim();
+      if (!code || !contact) {
+        trackResult.innerHTML = '<p class="track-error">Please enter your tracking code and the WhatsApp number or email you ordered with.</p>';
+        return;
+      }
+      doTrack(code, contact);
+    });
+  }
+  var copyBtn = document.getElementById("soCopyCode");
+  if (copyBtn) copyBtn.addEventListener("click", function(){
+    var code = document.getElementById("soCode").textContent.trim();
+    function done(){ copyBtn.textContent = "Copied ✓"; setTimeout(function(){ copyBtn.textContent = "Copy code"; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done).catch(done);
+    } else { done(); }
+  });
+  var trackNowBtn = document.getElementById("soTrackNow");
+  if (trackNowBtn) trackNowBtn.addEventListener("click", function(){
+    closeOrder();
+    document.getElementById("trackCode").value = lastOrder.code;
+    document.getElementById("trackContact").value = lastOrder.contact;
+    var panel = document.getElementById("trackPanel");
+    if (panel) panel.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (lastOrder.code && lastOrder.contact) doTrack(lastOrder.code, lastOrder.contact);
   });
 })();
 </script>

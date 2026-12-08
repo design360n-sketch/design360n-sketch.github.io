@@ -322,6 +322,36 @@ footer{color:var(--h-ink);
   background:linear-gradient(125deg,color-mix(in srgb,var(--mint) 86%,#EFF7EA),color-mix(in srgb,var(--teal) 90%,#0E3A2C))}
 footer a{color:var(--h-ink)}
 
+
+/* ===== ONE-TONE LAYER 2026-12-08 — same as homepage: no light sections.
+   Hero becomes a deep teal gradient card; whole page one continuous
+   teal-charcoal family. Footer gradient stays the one bright moment. */
+.hero{color:var(--h-text);border:1px solid var(--h-line-dark);
+  background:
+    radial-gradient(560px 380px at 98% -12%,color-mix(in srgb,var(--teal) 34%,transparent),transparent 62%),
+    radial-gradient(460px 340px at -6% 112%,color-mix(in srgb,var(--mint) 16%,transparent),transparent 60%),
+    linear-gradient(150deg,#1C4638,#122C24 74%);
+  box-shadow:0 32px 72px rgba(4,34,25,.44),
+    0 0 0 1px color-mix(in srgb,var(--mint) 16%,transparent),
+    inset 0 1px 0 rgba(220,255,238,.08)}
+.hero h1{color:var(--h-text)}
+.hero .lead{color:var(--h-muted)}
+.hero .crumbs{color:#8FB3A2}
+.hero .crumbs a{color:var(--mint)}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;
+  padding:7px 16px 7px 13px;border-radius:999px;
+  border:1px solid var(--h-line-dark);
+  background:color-mix(in srgb,var(--mint) 11%,transparent);color:var(--mint)}
+.hero .btn.ghost{color:var(--h-text);border-color:rgba(176,232,205,.32);
+  background:rgba(111,232,192,.05)}
+.hero .btn.ghost:hover{background:linear-gradient(100deg,var(--mint),var(--teal));
+  color:#0B2A20;border-color:transparent}
+section h2{position:relative;padding-bottom:16px}
+section h2::after{content:"";position:absolute;left:0;bottom:0;
+  width:56px;height:4px;border-radius:4px;
+  background:linear-gradient(90deg,var(--mint),var(--teal));
+  box-shadow:0 4px 14px color-mix(in srgb,var(--teal) 40%,transparent)}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="apple-touch-icon" href="../favicon.svg">
