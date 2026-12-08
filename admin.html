@@ -252,6 +252,73 @@ a{color:var(--mint)}
 .content-key small{color:var(--muted)}
 footer{color:var(--muted)}
 :focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+
+/* ===== EASY ADMIN 2026-12-08 — big, simple, mobile-first ===== */
+body{font-size:17px}
+.btn,.tab,input,textarea,select,.ow-file-btn,.upload-btn{min-height:54px;font-size:16.5px}
+.btn{padding:14px 26px;font-weight:800}
+.tab{padding:14px 20px}
+label{font-size:16px}
+.lede{font-size:16.5px}
+h2{font-size:26px}
+#loginBox input{min-height:60px;font-size:18px}
+#loginBtn{width:100%;min-height:62px;font-size:18px}
+/* simple top nav: main tabs + More */
+.tabbar .tab-adv{display:none}
+.tabbar.more-open .tab-adv{display:inline-flex}
+@media(min-width:1024px){body.logged-in .tabbar.more-open .tab-adv{display:flex}}
+#moreBtn{border-style:dashed}
+/* huge home cards */
+.ov-grid{grid-template-columns:1fr 1fr;gap:20px}
+.ov-card{min-height:190px;padding:28px;border-radius:26px}
+.ov-ico{width:58px;height:58px;border-radius:18px;font-size:27px}
+.ov-num{font-size:60px;margin-top:16px}
+.ov-label{font-size:21px}
+.ov-sub{font-size:15.5px}
+.ov-card .ov-go{display:block;margin-top:12px;font-weight:850;color:#0B8A68;font-size:16px}
+.more-box{margin-top:24px;background:#141414;border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.more-box h3{font-size:18px;margin-bottom:6px}
+.more-box p{color:var(--muted);margin-bottom:14px}
+.more-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.more-grid .btn{width:100%}
+@media(max-width:900px){.more-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:1023px){
+  .tabbar{flex-wrap:wrap;overflow-x:visible}
+  .tabbar .tab,.tabbar .btn{flex:1 1 30%;justify-content:center}
+  .tabbar .tab-adv{display:none}
+  .tabbar.more-open .tab-adv{display:inline-flex}
+}
+@media(max-width:620px){
+  .ov-grid{grid-template-columns:1fr}
+  .ov-card{min-height:0;padding:24px}
+  .ov-num{font-size:52px}
+  .more-grid{grid-template-columns:1fr}
+  .wrap{padding:0 14px 20px}
+  header{padding:22px 0 2px}
+  h1{font-size:27px}
+}
+/* order cards: one clear card, big actions */
+.so-order{display:block}
+.so-head{font-size:20px;line-height:1.35}
+.so-head .so-pkg{display:block;font-size:17px;color:var(--muted);font-weight:700;margin-top:2px}
+.so-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.mgr-badge{font-size:14.5px;padding:5px 14px}
+.mgr-code{font-size:14px;padding:5px 12px;margin-left:0}
+.so-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.so-actions .btn{width:100%;min-height:58px;font-size:16.5px}
+.so-actions .btn:only-child{grid-column:1/-1}
+@media(max-width:760px){.so-actions{grid-template-columns:1fr 1fr}}
+.so-more{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.so-more summary{cursor:pointer;font-weight:800;color:var(--mint);min-height:48px;display:flex;align-items:center;font-size:16px}
+.so-more select{min-height:54px}
+.ow-reply{min-height:84px;font-size:17px;padding:15px}
+.ow-actions .btn,.ow-actions .ow-file-btn{min-height:58px;font-size:16.5px;padding:14px 24px}
+.ow-deliver-row .ow-file-btn{min-height:58px}
+.ow-thread{max-height:520px}
+.ow-msg{font-size:16.5px}
+.mgr-row{padding:22px}
+.mgr-actions .btn{min-height:54px}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="favicon.svg">
@@ -260,78 +327,93 @@ footer{color:var(--muted)}
 <div class="wrap">
 <header>
   <h1>Design360n <span>Admin</span></h1>
-  <p class="lede">Your orders, payments, messages and website — all in one place. Everything saves to the live site right away.</p>
+  <p class="lede">Orders, payments, messages and your website — all here, simple and easy.</p>
 </header>
 
 <!-- Login: the Admin Key is checked with the server and kept only for this tab's session -->
 <section class="card" id="loginBox">
-  <h2>Enter Admin Key</h2>
-  <p class="lede">The key is set as <b>ADMIN_KEY</b> in the Apps Script project's Script Properties. Enter it here and it stays only in this browser.</p>
-  <label for="adminKey">Admin Key *</label>
-  <input id="adminKey" type="password" autocomplete="off" placeholder="Admin Key">
+  <h2>Welcome back 👋</h2>
+  <p class="lede">Type your admin password to open your panel.</p>
+  <label for="adminKey">Admin password</label>
+  <input id="adminKey" type="password" autocomplete="off" placeholder="Your admin password">
   <div class="row">
-    <button class="btn" id="loginBtn" type="button">Open dashboard &rarr;</button>
+    <button class="btn" id="loginBtn" type="button">Open my panel &rarr;</button>
   </div>
   <p class="status" id="loginStatus" role="status"></p>
 </section>
 
 <nav class="tabbar hidden" id="tabBar" aria-label="Dashboard sections">
-  <button class="tab active" type="button" data-tab="overview"><span class="tab-ico">⌂</span>Overview</button>
+  <button class="tab active" type="button" data-tab="overview"><span class="tab-ico">⌂</span>Home</button>
   <button class="tab" type="button" data-tab="orders"><span class="tab-ico">▤</span>Orders</button>
   <button class="tab" type="button" data-tab="messages"><span class="tab-ico">✉</span>Messages</button>
-  <button class="tab" type="button" data-tab="reviews"><span class="tab-ico">★</span>Reviews</button>
-  <button class="tab" type="button" data-tab="visual"><span class="tab-ico">✎</span>Visual Editor</button>
-  <button class="tab" type="button" data-tab="products"><span class="tab-ico">▦</span>Products</button>
-  <button class="tab" type="button" data-tab="content"><span class="tab-ico">Aa</span>Site Content</button>
+  <button class="tab" type="button" data-tab="visual"><span class="tab-ico">✎</span>Edit website</button>
+  <button class="tab" type="button" id="moreBtn" aria-expanded="false"><span class="tab-ico">•••</span>More</button>
+  <button class="tab tab-adv" type="button" data-tab="reviews"><span class="tab-ico">★</span>Reviews</button>
+  <button class="tab tab-adv" type="button" data-tab="products"><span class="tab-ico">▦</span>Products</button>
+  <button class="tab tab-adv" type="button" data-tab="content"><span class="tab-ico">Aa</span>Website text</button>
   <span class="spacer"></span>
-  <a class="btn ghost" id="sheetLink" href="https://docs.google.com/spreadsheets/d/1t0fu3amLtxpq_Rb3CnAfebd-rkOkI6_RWf4j0EdlAsk/edit" target="_blank" rel="noopener">Open Google Sheet</a>
-  <button class="btn ghost" id="logoutBtn" type="button">Logout</button>
+  <a class="btn ghost tab-adv" id="sheetLink" href="https://docs.google.com/spreadsheets/d/1t0fu3amLtxpq_Rb3CnAfebd-rkOkI6_RWf4j0EdlAsk/edit" target="_blank" rel="noopener">Google Sheet</a>
+  <button class="btn ghost" id="logoutBtn" type="button">Log out</button>
 </nav>
 
 <section class="card hidden" id="overviewBox">
-  <h2>Overview</h2>
-  <p class="lede">Tap a card to go straight there.</p>
+  <h2>Home</h2>
+  <p class="lede">Tap one big card — that's it.</p>
   <div class="ov-grid">
     <button class="ov-card" type="button" data-go="orders">
       <span class="ov-ico">▤</span>
       <span class="ov-num" id="ovNewOrders">—</span>
-      <span class="ov-label">New design orders</span>
+      <span class="ov-label">Orders</span>
       <span class="ov-sub" id="ovOrdersSub">Loading…</span>
+      <span class="ov-go">Open orders →</span>
     </button>
     <button class="ov-card" type="button" data-go="orders">
       <span class="ov-ico">৳</span>
       <span class="ov-num" id="ovPendingPay">—</span>
       <span class="ov-label">Payments to check</span>
       <span class="ov-sub" id="ovPaySub">Loading…</span>
+      <span class="ov-go">Check payments →</span>
     </button>
     <button class="ov-card" type="button" data-go="messages">
       <span class="ov-ico">✉</span>
       <span class="ov-num" id="ovMessages">—</span>
       <span class="ov-label">Website messages</span>
-      <span class="ov-sub">From the chat on your site</span>
+      <span class="ov-sub">From the chat on your website</span>
+      <span class="ov-go">Read messages →</span>
     </button>
-    <button class="ov-card" type="button" data-go="reviews">
-      <span class="ov-ico">★</span>
-      <span class="ov-num" id="ovReviews">—</span>
-      <span class="ov-label">Reviews</span>
-      <span class="ov-sub" id="ovReviewsSub">Loading…</span>
+    <button class="ov-card" type="button" data-go="visual">
+      <span class="ov-ico">✎</span>
+      <span class="ov-num">Edit</span>
+      <span class="ov-label">Edit website</span>
+      <span class="ov-sub">Tap any text or photo on your site to change it</span>
+      <span class="ov-go">Start editing →</span>
     </button>
   </div>
   <div class="ov-attention">
-    <h3>Needs your attention</h3>
+    <h3>Things to do</h3>
     <ul id="ovAttention"><li>Loading…</li></ul>
   </div>
   <div class="ov-actions">
-    <button class="btn" type="button" data-go="visual">✎ Edit website</button>
-    <button class="btn ghost" type="button" id="ovRefresh">↻ Refresh numbers</button>
-    <a class="btn ghost" href="./" target="_blank" rel="noopener">View live website</a>
+    <button class="btn ghost" type="button" id="ovRefresh">↻ Refresh</button>
+    <a class="btn ghost" href="./" target="_blank" rel="noopener">See my website</a>
+  </div>
+  <div class="more-box">
+    <h3>More</h3>
+    <p>Used less often — still one tap.</p>
+    <div class="more-grid">
+      <button class="btn ghost" type="button" data-go="reviews">★ Reviews <span id="ovReviews"></span></button>
+      <button class="btn ghost" type="button" data-go="products">▦ Products</button>
+      <button class="btn ghost" type="button" data-go="content">Aa Website text</button>
+      <a class="btn ghost" href="https://docs.google.com/spreadsheets/d/1t0fu3amLtxpq_Rb3CnAfebd-rkOkI6_RWf4j0EdlAsk/edit" target="_blank" rel="noopener">Google Sheet</a>
+    </div>
+    <p class="ov-sub" id="ovReviewsSub" style="margin-top:10px"></p>
   </div>
   <p class="status" id="overviewStatus" role="status"></p>
 </section>
 
 <section class="card hidden" id="visualBox">
   <div class="ve-toolbar">
-    <h2>Visual Editor</h2>
+    <h2>Edit website</h2>
     <span class="ve-seg" role="group" aria-label="Preview size">
       <button type="button" id="veDesktop" class="active">Desktop</button>
       <button type="button" id="veMobile">Mobile</button>
@@ -383,13 +465,13 @@ footer{color:var(--muted)}
   <div class="row">
     <button class="btn" id="addBtn" type="button">+ Add Product</button>
     <button class="btn" id="saveBtn" type="button">Save all products</button>
-    <button class="btn ghost" id="reloadBtn" type="button">Reload</button>
+    <button class="btn ghost" id="reloadBtn" type="button">↻ Refresh</button>
   </div>
   <p class="status" id="dashStatus" role="status"></p>
 </section>
 
 <section class="card hidden" id="contentBox">
-  <h2>Site Content</h2>
+  <h2>Website text</h2>
   <div class="note" style="margin-top:16px">
     <b>Every text on the homepage is here — no coding needed.</b> Change any text and press its <b>Save</b> button. Delete removes that text (the site falls back to its built-in wording). Design colours are at the bottom under <b>Design colours</b> — pick from the colour box, or use a ready-made colour set below. Edit a value and press <b>Save all content</b> — the live site picks it up on the next load. Theme colours are under <b>theme</b>. The two values with HTML tags (buy.pay_method_intro and buy.pay_instruction_template) keep the bold parts; {method} and {number} are filled in automatically.
   </div>
@@ -397,7 +479,7 @@ footer{color:var(--muted)}
   <div id="contentGroups"></div>
   <div class="row">
     <button class="btn" id="saveContentBtn" type="button">Save all content</button>
-    <button class="btn ghost" id="reloadContentBtn" type="button">Reload</button>
+    <button class="btn ghost" id="reloadContentBtn" type="button">↻ Refresh</button>
   </div>
   <p class="status" id="contentStatus" role="status"></p>
   <h3 style="margin-top:24px">Add a content row</h3>
@@ -411,29 +493,29 @@ footer{color:var(--muted)}
 
 <section class="card hidden" id="reviewsBox">
   <h2>Reviews</h2>
-  <p class="lede">Every review visitors left on the website. <b>Hide</b> takes it off the website but keeps it here; <b>Delete</b> removes it forever. Changes are instant.</p>
-  <div class="row"><button class="btn ghost" id="reloadReviewsBtn" type="button">Reload</button></div>
+  <p class="lede">Reviews from your website. <b>Hide</b> = take it off the website. <b>Delete</b> = remove forever.</p>
+  <div class="row"><button class="btn ghost" id="reloadReviewsBtn" type="button">↻ Refresh</button></div>
   <p class="status" id="reviewsStatus" role="status"></p>
   <div id="reviewsList"></div>
 </section>
 
 <section class="card hidden" id="ordersBox">
   <h2>Orders</h2>
-  <p class="lede">Buyers who paid by bKash/Nagad and submitted their Transaction ID. Check the payment, then press <b>Approve &amp; email key</b> — the license key and file link are emailed to the buyer right away.</p>
-  <div class="row"><button class="btn ghost" id="reloadOrdersBtn" type="button">Reload</button></div>
-  <p class="status" id="ordersStatus" role="status"></p>
-  <div id="ordersList"></div>
-  <h2 style="margin-top:34px">Design orders</h2>
-  <p class="lede">Clients who ordered a design package on the website. Open an order's <b>Workspace</b> to chat with the client, send files/images and <b>Deliver work</b> — the client sees and downloads everything on the website with their tracking code. Status and progress note also show on their tracking page.</p>
-  <div class="row"><button class="btn ghost" id="reloadServiceOrdersBtn" type="button">Reload</button></div>
+  <p class="lede">Tap <b>Reply</b> to chat, <b>Send file</b> to send a design, <b>Deliver</b> when the work is finished. The client sees everything on your website.</p>
+  <div class="row"><button class="btn ghost" id="reloadServiceOrdersBtn" type="button">↻ Refresh</button></div>
   <p class="status" id="serviceOrdersStatus" role="status"></p>
   <div id="serviceOrdersList"></div>
+  <h2 style="margin-top:40px">Extension orders</h2>
+  <p class="lede">People who bought an extension. Check bKash/Nagad payment, then tap <b>Approve</b> — the key is emailed to them right away.</p>
+  <div class="row"><button class="btn ghost" id="reloadOrdersBtn" type="button">↻ Refresh</button></div>
+  <p class="status" id="ordersStatus" role="status"></p>
+  <div id="ordersList"></div>
 </section>
 
 <section class="card hidden" id="messagesBox">
   <h2>Messages</h2>
-  <p class="lede">Messages visitors wrote in the website chat, newest first.</p>
-  <div class="row"><button class="btn ghost" id="reloadMessagesBtn" type="button">Reload</button></div>
+  <p class="lede">People who wrote in your website chat. Newest first.</p>
+  <div class="row"><button class="btn ghost" id="reloadMessagesBtn" type="button">↻ Refresh</button></div>
   <p class="status" id="messagesStatus" role="status"></p>
   <div id="messagesList"></div>
 </section>
@@ -563,28 +645,28 @@ function loadOverview(){
       var unpaid = list.filter(function(o){ return (o.paymentStatus || "Unpaid") === "Unpaid"; }).length;
       var clientWrote = list.filter(function(o){ return o.lastFrom === "buyer"; }).length;
       num("ovNewOrders", fresh);
-      sub("ovOrdersSub", list.length + (list.length === 1 ? " design order in total" : " design orders in total"));
+      sub("ovOrdersSub", fresh ? fresh + " new — tap to open" : list.length + (list.length === 1 ? " order in total" : " orders in total"));
       num("ovPendingPay", pending);
-      sub("ovPaySub", unpaid ? unpaid + " unpaid · tap to check payments" : "Tap to check payments");
-      if (fresh) attention.push("<b>" + fresh + " new design order" + (fresh > 1 ? "s" : "") + "</b> waiting — open Orders.");
-      if (pending) attention.push("<b>" + pending + " payment" + (pending > 1 ? "s" : "") + "</b> to verify, then press Mark paid.");
-      if (clientWrote) attention.push("<b>" + clientWrote + " client" + (clientWrote > 1 ? "s" : "") + "</b> wrote last in their order workspace.");
+      sub("ovPaySub", pending ? "Check bKash/Nagad, then tap Mark paid" : (unpaid ? unpaid + " not paid yet" : "All payments OK ✓"));
+      if (fresh) attention.push("<b>" + fresh + " new order" + (fresh > 1 ? "s" : "") + "</b> — open Orders and reply.");
+      if (pending) attention.push("<b>" + pending + " payment" + (pending > 1 ? "s" : "") + "</b> to check — then tap Mark paid.");
+      if (clientWrote) attention.push("<b>" + clientWrote + " client" + (clientWrote > 1 ? "s" : "") + "</b> sent you a message — open Orders to reply.");
     }).catch(function(){ num("ovNewOrders", "—"); num("ovPendingPay", "—"); }),
     adminPost({ action: "adminOrders" }).then(function(d){
       var waiting = (d.orders || []).filter(function(o){
         return String(o.status).toUpperCase() !== "SENT"; }).length;
       if (waiting) attention.push("<b>" + waiting + " product order" + (waiting > 1 ? "s" : "") +
-        "</b> waiting for approval — license key + file email on approve.");
+        "</b> waiting — check payment, then tap Approve.");
     }).catch(function(){}),
     adminPost({ action: "adminMessages" }).then(function(d){
       num("ovMessages", (d.messages || []).length);
     }).catch(function(){ num("ovMessages", "—"); }),
     adminPost({ action: "adminReviews" }).then(function(d){
       var list = d.reviews || [];
-      num("ovReviews", list.length);
+      num("ovReviews", "(" + list.length + ")");
       if (list.length) {
         var avg = list.reduce(function(a, r){ return a + (parseInt(r.rating, 10) || 0); }, 0) / list.length;
-        sub("ovReviewsSub", "Average " + avg.toFixed(1) + " / 5");
+        sub("ovReviewsSub", "Reviews: average " + avg.toFixed(1) + " / 5");
       } else sub("ovReviewsSub", "No reviews yet");
     }).catch(function(){ num("ovReviews", "—"); })
   ];
@@ -592,7 +674,7 @@ function loadOverview(){
     var ul = document.getElementById("ovAttention");
     if (ul) ul.innerHTML = attention.length
       ? attention.map(function(t){ return "<li>" + t + "</li>"; }).join("")
-      : "<li>All clear — nothing waiting right now.</li>";
+      : "<li>All done ✓ Nothing waiting.</li>";
     if (status) setStatus(status, "", "");
   });
 }
@@ -602,6 +684,11 @@ document.addEventListener("click", function(e){
   if (e.target && e.target.id === "ovRefresh") loadOverview();
 });
 function switchTab(name){
+  if (["reviews","products","content"].indexOf(name) > -1) {
+    document.getElementById("tabBar").classList.add("more-open");
+    var mb = document.getElementById("moreBtn");
+    if (mb) mb.setAttribute("aria-expanded", "true");
+  }
   document.querySelectorAll("#tabBar .tab").forEach(function(t){
     t.classList.toggle("active", t.getAttribute("data-tab") === name);
   });
@@ -619,8 +706,15 @@ function switchTab(name){
   if (name === "messages" && !messagesLoaded) loadMessages();
 }
 document.getElementById("tabBar").addEventListener("click", function(e){
+  if (e.target.closest && e.target.closest("#moreBtn")) {
+    var bar = document.getElementById("tabBar");
+    bar.classList.toggle("more-open");
+    document.getElementById("moreBtn").setAttribute("aria-expanded",
+      bar.classList.contains("more-open") ? "true" : "false");
+    return;
+  }
   var t = e.target.closest ? e.target.closest(".tab") : null;
-  if (t) switchTab(t.getAttribute("data-tab"));
+  if (t && t.getAttribute("data-tab")) switchTab(t.getAttribute("data-tab"));
 });
 
 
@@ -1733,7 +1827,7 @@ function loadOrders(){
     var list = d.orders || [];
     ordersList.innerHTML = "";
     if (!list.length) {
-      ordersList.innerHTML = '<p class="lede">No orders yet. When a buyer pays and submits their Transaction ID on the website, the order appears here for approval.</p>';
+      ordersList.innerHTML = '<p class="lede">No extension orders yet.</p>';
     }
     list.forEach(function(o){
       var sent = String(o.status).toUpperCase() === "SENT";
@@ -1744,11 +1838,11 @@ function loadOrders(){
         '<div class="mgr-meta">' + esc(o.date) + ' · ' + esc(o.email) + '</div>' +
         '<div class="mgr-meta">' + esc(o.method) + ' · TrxID <b>' + esc(o.trxId) + '</b>' +
         (o.amount ? ' · ' + esc(o.amount) : '') +
-        ' · <span class="mgr-badge' + (sent ? "" : " wait") + '">' + (sent ? "Approved — key sent" : "Waiting for approval") + '</span></div>' +
+        ' · <span class="mgr-badge' + (sent ? "" : " wait") + '">' + (sent ? "Done — key sent ✓" : "Payment check needed") + '</span></div>' +
         (sent && o.key ? '<div class="mgr-meta">License key: <b>' + esc(o.key) + '</b></div>' : '') +
         '</div>' +
         '<div class="mgr-actions">' +
-        (sent ? '' : '<button class="btn" type="button" data-order-approve>Approve &amp; email key</button>') +
+        (sent ? '' : '<button class="btn" type="button" data-order-approve>Approve + send key</button>') +
         '</div>';
       var btn = div.querySelector("[data-order-approve]");
       if (btn) btn.addEventListener("click", function(){
@@ -1763,7 +1857,7 @@ function loadOrders(){
             return loadOrders().then(function(){ setStatus(ordersStatus, msg, "ok"); });
           })
           .catch(function(err){
-            btn.disabled = false; btn.textContent = "Approve & email key";
+            btn.disabled = false; btn.textContent = "Approve + send key";
             setStatus(ordersStatus, err.message, "err");
           });
       });
@@ -1771,7 +1865,7 @@ function loadOrders(){
     });
     var waiting = list.filter(function(o){ return String(o.status).toUpperCase() !== "SENT"; }).length;
     setStatus(ordersStatus, list.length + (list.length === 1 ? " order" : " orders") +
-      (waiting ? " — " + waiting + " waiting for approval." : "."), "ok");
+      (waiting ? " — " + waiting + " waiting for you." : "."), "ok");
   }).catch(function(err){
     setStatus(ordersStatus, "Problem loading orders: " + err.message, "err");
   });
@@ -1781,6 +1875,14 @@ document.getElementById("reloadOrdersBtn").addEventListener("click", loadOrders)
 /* ---- Design (service) orders ---- */
 var serviceOrdersStatus = document.getElementById("serviceOrdersStatus");
 var serviceOrdersList = document.getElementById("serviceOrdersList");
+function plainStatus(st){
+  return { "New": "New order", "In progress": "Working on it",
+           "In review": "Client checking", "Done": "Finished ✓" }[st] || st || "New order";
+}
+function plainPay(ps){
+  return { "Paid": "Paid ✓", "Pending verification": "Payment check needed",
+           "Unpaid": "Not paid yet" }[ps] || ps || "Not paid yet";
+}
 function owDriveId(url){
   var m = String(url || "").match(/\/file\/d\/([A-Za-z0-9_-]+)/) ||
           String(url || "").match(/[?&]id=([A-Za-z0-9_-]+)/);
@@ -1813,8 +1915,7 @@ function owRenderThread(box, list){
   var thread = box.querySelector("[data-ow-thread]");
   if (!thread) return;
   if (!list || !list.length) {
-    thread.innerHTML = '<p class="ow-empty">No messages yet. Reply here, send a file/image, ' +
-      'or deliver the finished work — the client sees it all on the website.</p>';
+    thread.innerHTML = '<p class="ow-empty">No messages yet. Write a reply below, or send a file.</p>';
     return;
   }
   thread.innerHTML = list.map(owAdminMsgHtml).join("");
@@ -1840,30 +1941,28 @@ function owBuildWorkspace(div, o){
   box.className = "ow-admin";
   box.hidden = true;
   if (!o.code) {
-    box.innerHTML = '<p class="lede">This order has no tracking code (placed before tracking existed), ' +
-      'so there is no client workspace for it. Use WhatsApp/email for this one.</p>';
+    box.innerHTML = '<p class="lede">Old order — no chat here. Use WhatsApp for this client.</p>';
     div.appendChild(box);
     return box;
   }
   box.innerHTML =
-    '<div class="ow-admin-head"><b>Order workspace — ' + esc(o.code) + '</b>' +
-    '<span>Chat + files for this order. The client sees this on the website.</span>' +
+    '<div class="ow-admin-head"><b>Chat with ' + esc(o.name) + '</b>' +
+    '<span>Code ' + esc(o.code) + ' — the client sees this chat on your website.</span>' +
     '<button class="btn ghost" type="button" data-ow-refresh>↻ Refresh</button></div>' +
     '<div class="ow-thread" data-ow-thread><p class="ow-empty">Loading thread…</p></div>' +
     '<textarea class="ow-reply" data-ow-reply maxlength="2000" rows="2" ' +
-    'placeholder="Reply to ' + esc(o.name) + '…" aria-label="Reply to client"></textarea>' +
+    'placeholder="Write your reply here…" aria-label="Reply to client"></textarea>' +
     '<div class="ow-actions">' +
-      '<button class="btn" type="button" data-ow-send>Send message</button>' +
-      '<label class="ow-file-btn">Send file / image' +
+      '<button class="btn" type="button" data-ow-send>Send reply ➤</button>' +
+      '<label class="ow-file-btn">📎 Send file / image' +
       '<input type="file" data-ow-file hidden></label>' +
     '</div>' +
     '<div class="ow-deliver-row">' +
-      '<span><b>Deliver work:</b> upload the finished design — the client gets it in this ' +
-      'thread to preview + download, and the order moves to the status you pick.</span>' +
+      '<span><b>Finished?</b> Tap Deliver and pick the final file. The client can download it right away.</span>' +
       '<select data-ow-deliver-status aria-label="Status after delivery">' +
-      '<option>In review</option><option>Done</option></select>' +
+      '<option value="In review">Client checking</option><option value="Done">Finished</option></select>' +
       '<label class="ow-file-btn" style="background:var(--mint);color:#fff;border-color:var(--mint)">' +
-      'Deliver work<input type="file" data-ow-deliver-file hidden></label>' +
+      '✓ Deliver<input type="file" data-ow-deliver-file hidden></label>' +
     '</div>';
   div.appendChild(box);
   var replyEl = box.querySelector("[data-ow-reply]");
@@ -1887,7 +1986,7 @@ function owBuildWorkspace(div, o){
     adminPost({ action: "adminOrderMessage", code: o.code, message: text })
       .then(function(){
         replyEl.value = "";
-        setStatus(serviceOrdersStatus, "Reply sent ✓ — " + o.name + " sees it in their order workspace.", "ok");
+        setStatus(serviceOrdersStatus, "Reply sent ✓", "ok");
         return owLoadThread(box, o);
       })
       .catch(function(err){ setStatus(serviceOrdersStatus, err.message, "err"); })
@@ -1903,7 +2002,7 @@ function owBuildWorkspace(div, o){
         message: replyEl.value.trim(), filename: file.name, data: dataUrl });
     }).then(function(){
       replyEl.value = ""; input.value = "";
-      setStatus(serviceOrdersStatus, "File sent ✓ — " + o.name + " can preview + download it on the website.", "ok");
+      setStatus(serviceOrdersStatus, "File sent ✓ The client can download it now.", "ok");
       return owLoadThread(box, o);
     }).catch(function(err){
       input.value = "";
@@ -1926,11 +2025,10 @@ function owBuildWorkspace(div, o){
       replyEl.value = ""; input.value = "";
       var sel = div.querySelector("[data-so-status]");
       if (sel) sel.value = res.status || status;
-      var badge = div.querySelector(".mgr-badge");
-      if (badge) badge.textContent = res.status || status;
-      setStatus(serviceOrdersStatus, "Delivered ✓ — " + o.name +
-        " can preview + download the work on the website. Order is now \"" +
-        (res.status || status) + "\".", "ok");
+      var badge = div.querySelector("[data-so-badge]");
+      if (badge) badge.textContent = plainStatus(res.status || status);
+      setStatus(serviceOrdersStatus, "Delivered ✓ " + o.name +
+        " can download the work now.", "ok");
       return owLoadThread(box, o);
     }).catch(function(err){
       input.value = "";
@@ -1945,7 +2043,7 @@ function loadServiceOrders(){
     var list = d.orders || [];
     serviceOrdersList.innerHTML = "";
     if (!list.length) {
-      serviceOrdersList.innerHTML = '<p class="lede">No design orders yet. When a client orders a package on the website, it appears here.</p>';
+      serviceOrdersList.innerHTML = '<p class="lede">No orders yet. New orders will show here.</p>';
     }
     list.forEach(function(o){
       var div = document.createElement("div");
@@ -1953,37 +2051,47 @@ function loadServiceOrders(){
       var badgeClass = o.status === "Done" ? "" :
         (o.status === "In review" ? " review" :
         (o.status === "In progress" ? " wait" : " off"));
+      var pay = o.paymentStatus || "Unpaid";
       div.innerHTML =
-        '<div class="mgr-main"><b>' + esc(o.name) + '</b> — ' + esc(o.package) +
-        ' <span class="mgr-badge' + badgeClass + '">' + esc(o.status || "New") + '</span>' +
+        '<div class="mgr-main"><div class="so-head"><b>' + esc(o.name) + '</b>' +
+        '<span class="so-pkg">' + esc(o.package) + '</span></div>' +
+        '<div class="so-badges">' +
+        '<span class="mgr-badge' + badgeClass + '" data-so-badge>' + esc(plainStatus(o.status || "New")) + '</span>' +
+        '<span class="mgr-badge' +
+        (pay === "Paid" ? "" : (pay === "Pending verification" ? " wait" : " off")) +
+        '">' + esc(plainPay(pay)) + '</span>' +
         (o.code ? '<span class="mgr-code">' + esc(o.code) + '</span>' : '') +
+        '</div>' +
         '<div class="mgr-meta">' + esc(o.date) + ' · ' + esc(o.contact) +
         (o.deadline ? ' · Deadline: ' + esc(o.deadline) : '') + '</div>' +
-        '<div class="mgr-meta">Payment: ' +
-        '<span class="mgr-badge' +
-        ((o.paymentStatus || "Unpaid") === "Paid" ? "" :
-         ((o.paymentStatus || "Unpaid") === "Pending verification" ? " wait" : " off")) +
-        '">' + esc(o.paymentStatus || "Unpaid") + '</span>' +
-        (o.paymentMethod ? ' · ' + esc(o.paymentMethod) : '') +
-        (o.amount ? ' · ' + esc(o.amount) : '') +
-        (o.trxId ? ' · TrxID <b>' + esc(o.trxId) + '</b>' : '') +
-        ((o.paymentStatus || "Unpaid") !== "Paid" && o.code
-          ? ' <button class="btn ghost" type="button" data-so-mark-paid ' +
-            'style="padding:5px 14px;font-size:13.5px;margin-left:6px">Mark paid</button>'
+        ((o.paymentMethod || o.amount || o.trxId)
+          ? '<div class="mgr-meta">' +
+            [o.paymentMethod, o.amount, o.trxId ? "TrxID " + o.trxId : ""]
+              .filter(Boolean).map(esc).join(" · ") + '</div>'
+          : '') +
+        '<p class="mgr-text">' + esc(o.details) + '</p>' +
+        '<div class="so-actions">' +
+        '<button class="btn" type="button" data-so-reply>💬 Reply' +
+        (o.messageCount ? ' (' + o.messageCount + ')' : '') + '</button>' +
+        '<button class="btn ghost" type="button" data-so-sendfile>📎 Send file</button>' +
+        '<button class="btn ghost" type="button" data-so-deliver>✓ Deliver</button>' +
+        (pay !== "Paid" && o.code
+          ? '<button class="btn ghost" type="button" data-so-mark-paid>৳ Mark paid</button>'
           : '') +
         '</div>' +
-        '<p class="mgr-text">' + esc(o.details) + '</p>' +
-        '<div class="mgr-progress-label">Progress note (client sees this when tracking)</div>' +
-        '<div class="mgr-progress"><input type="text" data-so-progress maxlength="500" ' +
-        'placeholder="e.g. First draft ready — sent on WhatsApp for your feedback" value="' +
-        esc(o.progress || "") + '">' +
-        '<button class="btn ghost" type="button" data-so-save-note>Save note</button></div></div>' +
-        '<div class="mgr-actions"><button class="btn ghost" type="button" data-so-workspace>' +
-        'Workspace' + (o.messageCount ? ' (' + o.messageCount + ')' : '') + '</button>' +
-        '<select data-so-status aria-label="Order status" style="width:auto">' +
+        '<details class="so-more"><summary>More options — status &amp; note</summary>' +
+        '<label>Order status</label>' +
+        '<select data-so-status aria-label="Order status">' +
         ["New", "In progress", "In review", "Done"].map(function(st){
-          return '<option' + (st === o.status ? ' selected' : '') + '>' + st + '</option>';
-        }).join("") + '</select></div>';
+          return '<option value="' + st + '"' + (st === o.status ? ' selected' : '') + '>' +
+            plainStatus(st) + '</option>';
+        }).join("") + '</select>' +
+        '<div class="mgr-progress-label">Note for the client (they see this when tracking)</div>' +
+        '<div class="mgr-progress"><input type="text" data-so-progress maxlength="500" ' +
+        'placeholder="e.g. First design ready — please check" value="' +
+        esc(o.progress || "") + '">' +
+        '<button class="btn ghost" type="button" data-so-save-note>Save note</button></div>' +
+        '</details></div>';
       function saveOrder(status, progress, doneMsg){
         return adminPost({ action: "setServiceOrderStatus", row: o.row, name: o.name,
                            package: o.package, status: status, progress: progress })
@@ -1997,7 +2105,7 @@ function loadServiceOrders(){
         sel.disabled = true;
         var note = div.querySelector("[data-so-progress]").value;
         saveOrder(sel.value, note,
-          "Status saved ✓ — " + o.name + " is now \"" + sel.value + "\". The client sees this when tracking.")
+          "Saved ✓ Status: " + plainStatus(sel.value) + ".")
           .catch(function(err){ sel.disabled = false; setStatus(serviceOrdersStatus, err.message, "err"); });
       });
       div.querySelector("[data-so-save-note]").addEventListener("click", function(){
@@ -2006,7 +2114,7 @@ function loadServiceOrders(){
         var note = div.querySelector("[data-so-progress]").value;
         var status = div.querySelector("[data-so-status]").value;
         saveOrder(status, note,
-          "Progress note saved ✓ — " + o.name + " sees it on the tracking page.")
+          "Note saved ✓ The client can see it.")
           .catch(function(err){ btn.disabled = false; setStatus(serviceOrdersStatus, err.message, "err"); });
       });
       var markPaidBtn = div.querySelector("[data-so-mark-paid]");
@@ -2019,46 +2127,61 @@ function loadServiceOrders(){
         markPaidBtn.textContent = "Saving…";
         adminPost({ action: "adminMarkPaid", code: o.code })
           .then(function(){
-            setStatus(serviceOrdersStatus,
-              "Marked paid ✓ — " + o.name + " sees \"Paid\" on their tracking page.", "ok");
+            setStatus(serviceOrdersStatus, "Marked paid ✓", "ok");
             loadServiceOrders();
           })
           .catch(function(err){
             markPaidBtn.disabled = false;
-            markPaidBtn.textContent = "Mark paid";
+            markPaidBtn.textContent = "৳ Mark paid";
             setStatus(serviceOrdersStatus, err.message, "err");
           });
       });
       var owBox = owBuildWorkspace(div, o);
       var owLoaded = false;
-      div.querySelector("[data-so-workspace]").addEventListener("click", function(){
-        var btn = this;
-        owBox.hidden = !owBox.hidden;
-        btn.textContent = owBox.hidden
-          ? 'Workspace' + (o.messageCount ? ' (' + o.messageCount + ')' : '')
-          : 'Close workspace';
-        if (!owBox.hidden && o.code) {
-          if (!owLoaded) {
-            owLoaded = true;
-            owLoadThread(owBox, o).catch(function(err){
-              setStatus(serviceOrdersStatus, err.message, "err");
-            });
-          }
-          if (div._owTimer) clearInterval(div._owTimer);
-          div._owTimer = setInterval(function(){
-            if (!document.contains(div) || owBox.hidden) {
-              clearInterval(div._owTimer); div._owTimer = null; return;
-            }
-            if (!document.hidden) owLoadThread(owBox, o).catch(function(){});
-          }, 25000);
-        } else if (div._owTimer) {
-          clearInterval(div._owTimer); div._owTimer = null;
+      function openWorkspace(){
+        if (!owBox.hidden) return;
+        owBox.hidden = false;
+        if (o.code && !owLoaded) {
+          owLoaded = true;
+          owLoadThread(owBox, o).catch(function(err){
+            setStatus(serviceOrdersStatus, err.message, "err");
+          });
         }
+        if (div._owTimer) clearInterval(div._owTimer);
+        div._owTimer = setInterval(function(){
+          if (!document.contains(div) || owBox.hidden) {
+            clearInterval(div._owTimer); div._owTimer = null; return;
+          }
+          if (!document.hidden && o.code) owLoadThread(owBox, o).catch(function(){});
+        }, 25000);
+      }
+      div.querySelector("[data-so-reply]").addEventListener("click", function(){
+        var wasHidden = owBox.hidden;
+        if (wasHidden) {
+          openWorkspace();
+          var ta = owBox.querySelector("[data-ow-reply]");
+          if (ta) { ta.scrollIntoView({ behavior: "smooth", block: "center" }); ta.focus(); }
+        } else {
+          owBox.hidden = true;
+          if (div._owTimer) { clearInterval(div._owTimer); div._owTimer = null; }
+        }
+      });
+      div.querySelector("[data-so-sendfile]").addEventListener("click", function(){
+        openWorkspace();
+        var inp = owBox.querySelector("[data-ow-file]");
+        if (inp) inp.click();
+        else setStatus(serviceOrdersStatus, "Old order — use WhatsApp for this client.", "err");
+      });
+      div.querySelector("[data-so-deliver]").addEventListener("click", function(){
+        openWorkspace();
+        var inp = owBox.querySelector("[data-ow-deliver-file]");
+        if (inp) inp.click();
+        else setStatus(serviceOrdersStatus, "Old order — use WhatsApp for this client.", "err");
       });
       serviceOrdersList.appendChild(div);
     });
     var fresh = list.filter(function(o){ return (o.status || "New") === "New"; }).length;
-    setStatus(serviceOrdersStatus, list.length + (list.length === 1 ? " design order" : " design orders") +
+    setStatus(serviceOrdersStatus, list.length + (list.length === 1 ? " order" : " orders") +
       (fresh ? " — " + fresh + " new." : "."), "ok");
   }).catch(function(err){
     setStatus(serviceOrdersStatus, "Problem loading design orders: " + err.message, "err");
