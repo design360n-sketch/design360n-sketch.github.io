@@ -279,6 +279,43 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;back
  nav a{padding:7px 9px}
 }
 @media(prefers-reduced-motion:reduce){.hero::before{animation:none}.btn::after{display:none}}
+
+/* ===== CLEAN MINIMAL LAYER 2026-12-08 — professional tone-down ===== */
+:root{--aurora:linear-gradient(100deg,var(--mint),var(--teal))}
+body{background:var(--bg)}
+body::before{background:radial-gradient(800px 460px at 85% -6%,color-mix(in srgb,var(--teal) 8%,transparent),transparent 65%),var(--bg)!important}
+body::after{display:none!important}
+.aurora-bg{display:none!important}
+header{background:color-mix(in srgb,var(--bg) 88%,transparent)!important;backdrop-filter:blur(14px)!important;border-bottom:1px solid rgba(255,255,255,.07)!important;box-shadow:none!important}
+.nav{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+.logo-mark{box-shadow:none!important;background:linear-gradient(135deg,var(--mint),var(--teal))!important}
+.logo span{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--mint)!important}
+nav a:hover{background:rgba(255,255,255,.06)!important;box-shadow:none!important}
+h1{font-size:clamp(38px,5.4vw,56px)!important;line-height:1.08!important;letter-spacing:-.03em!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--text)!important}
+h1 span,.accent{background:linear-gradient(100deg,var(--mint),var(--teal))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.eyebrow{box-shadow:none!important;background:color-mix(in srgb,var(--teal) 10%,transparent)!important;border:1px solid color-mix(in srgb,var(--mint) 30%,transparent)!important}
+.btn{background:linear-gradient(100deg,var(--mint),var(--teal))!important;box-shadow:0 8px 24px color-mix(in srgb,var(--teal) 22%,transparent)!important;font-weight:800!important}
+.btn::after{display:none!important}
+.btn:hover{transform:translateY(-1px)!important}
+.btn.ghost,.btn-ghost{background:transparent!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:none!important;backdrop-filter:none!important}
+.card,.panel,.box,.preview,.other a{border:1px solid rgba(255,255,255,.09)!important;background:rgba(255,255,255,.025)!important;box-shadow:none!important;border-radius:18px!important}
+.card:hover,.other a:hover{border-color:color-mix(in srgb,var(--mint) 40%,transparent)!important;transform:translateY(-2px)!important;box-shadow:0 14px 36px rgba(0,0,0,.32)!important}
+.card::before{display:none!important}
+.tool-ico,.drop-icon{background:color-mix(in srgb,var(--teal) 16%,transparent)!important;color:var(--mint)!important;box-shadow:none!important;border:1px solid color-mix(in srgb,var(--mint) 26%,transparent)!important}
+ul.tick li::before{box-shadow:none!important;background:var(--teal)!important}
+.drop{background:rgba(255,255,255,.02)!important}
+.drop:hover{border-color:var(--mint)!important;background:color-mix(in srgb,var(--teal) 7%,transparent)!important;box-shadow:none!important}
+footer{background:transparent!important}
+footer::before{height:1px!important;background:rgba(255,255,255,.1)!important;opacity:1!important}
+
+
+header{top:0!important}
+.head{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;padding:0!important;min-height:64px!important}
+.hero{padding:72px 0 40px!important}
+.hero::before{display:none!important}
+.hero::after{opacity:.3!important}
+h2{font-size:clamp(30px,4vw,40px)!important;letter-spacing:-.025em!important}
+.lead{font-size:18px!important}
 </style>
 </head>
 <body>
