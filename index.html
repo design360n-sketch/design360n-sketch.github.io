@@ -523,16 +523,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px}
 </div></div></header>
 
 <main id="top">
-<section class="hero-banner" id="featured"><div class="hb-stage" id="ekusheyStage"><div class="hb-bg on" id="hbBgA" style="background-image:url(images/ekushey/ekushey-coco-maya.jpg)"></div><div class="hb-bg" id="hbBgB"></div><div class="hb-viewport"><figure class="hb-slide active" data-brand="Coco Maya"><img src="images/ekushey/ekushey-coco-maya.jpg" alt="Ekushey February poster for Coco Maya" loading="eager"></figure>
-<figure class="hb-slide" data-brand="Al Razzak Restaurant"><img src="images/ekushey/ekushey-al-razzak.jpg" alt="Ekushey February poster for Al Razzak Restaurant" loading="lazy"></figure>
-<figure class="hb-slide" data-brand="Biye Bari"><img src="images/ekushey/ekushey-biye-bari.jpg" alt="Ekushey February poster for Biye Bari" loading="lazy"></figure>
-<figure class="hb-slide" data-brand="Royal"><img src="images/ekushey/ekushey-royal-leather.jpg" alt="Ekushey February poster for Royal" loading="lazy"></figure>
-<figure class="hb-slide" data-brand="Royal"><img src="images/ekushey/ekushey-royal-floormat.jpg" alt="Ekushey February poster for Royal" loading="lazy"></figure>
-<figure class="hb-slide" data-brand="Sam's"><img src="images/ekushey/ekushey-sams.jpg" alt="Ekushey February poster for Sam's" loading="lazy"></figure>
-<figure class="hb-slide" data-brand="Avant Design Studio"><img src="images/ekushey/ekushey-avant.jpg" alt="Ekushey February poster for Avant Design Studio" loading="lazy"></figure>
-<figure class="hb-slide" data-brand="Street Oven"><img src="images/ekushey/ekushey-street-oven.jpg" alt="Ekushey February poster for Street Oven" loading="lazy"></figure>
-<figure class="hb-slide" data-brand="Derwish Catering"><img src="images/ekushey/ekushey-derwish.jpg" alt="Ekushey February poster for Derwish Catering" loading="lazy"></figure>
-<figure class="hb-slide" data-brand="Total Tools"><img src="images/ekushey/ekushey-total-tools.jpg" alt="Ekushey February poster for Total Tools" loading="lazy"></figure></div><button type="button" class="hb-btn" id="carPrev" aria-label="Previous poster">&larr;</button><button type="button" class="hb-btn" id="carNext" aria-label="Next poster">&rarr;</button><div class="hb-caption"><div class="hb-cap-text"><p class="hb-eyebrow">Featured Work &middot; Ekushey February</p><h2 class="hb-title" id="hbTitle">Coco Maya</h2><p class="hb-sub">Ekushey February poster &mdash; 21 February</p></div><div class="hb-cap-nav"><span class="hb-count" id="carCount">1 / 10</span><div class="hb-dots"><button type="button" class="car-dot active" aria-label="Slide 1: Coco Maya"></button><button type="button" class="car-dot" aria-label="Slide 2: Al Razzak Restaurant"></button><button type="button" class="car-dot" aria-label="Slide 3: Biye Bari"></button><button type="button" class="car-dot" aria-label="Slide 4: Royal"></button><button type="button" class="car-dot" aria-label="Slide 5: Royal"></button><button type="button" class="car-dot" aria-label="Slide 6: Sam's"></button><button type="button" class="car-dot" aria-label="Slide 7: Avant Design Studio"></button><button type="button" class="car-dot" aria-label="Slide 8: Street Oven"></button><button type="button" class="car-dot" aria-label="Slide 9: Derwish Catering"></button><button type="button" class="car-dot" aria-label="Slide 10: Total Tools"></button></div></div></div><div class="hb-progress"><span id="hbBar"></span></div></div></section>
+
 <section class="hero"><div class="wrap"><div class="hero-grid">
   <div>
     <p class="eyebrow hero-anim d1">Mohammad Noyon Mia &middot; Graphic Designer &amp; AI Creative</p>
@@ -1095,8 +1086,9 @@ if(orderSubmitBtn){
     });
   });
 }
-// Reviews — stored in this browser (localStorage); shown on this device
+// Reviews — shared: Google Sheet (Reviews tab) via Apps Script; localStorage is only a fallback cache
 (function(){
+  var EXEC_URL = "https://script.google.com/macros/s/AKfycbx5HH2LS6FDoHpnKoIM9tDYfNqQ1CxXCe2iFO1MColMUSpacgwnzdO95mwoyLHFovtvvw/exec";
   var KEY = 'design360n_reviews_v1';
   var listEl = document.getElementById('revList');
   var emptyEl = document.getElementById('revEmpty');
@@ -1104,10 +1096,10 @@ if(orderSubmitBtn){
   var avgStarsEl = document.getElementById('revAvgStars');
   var countEl = document.getElementById('revCount');
   if(!listEl) return;
-  function load(){
+  function loadCache(){
     try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e){ return []; }
   }
-  function save(list){
+  function saveCache(list){
     try { localStorage.setItem(KEY, JSON.stringify(list)); } catch(e){}
   }
   function esc(s){
@@ -1120,8 +1112,8 @@ if(orderSubmitBtn){
     for(var i=1;i<=5;i++){ out += i<=n ? '\u2605' : '\u2606'; }
     return out;
   }
-  function render(){
-    var list = load().slice().reverse();
+  function render(list){
+    list = (list || []).slice().reverse();
     listEl.innerHTML = '';
     if(!list.length){
       emptyEl.hidden = false;
@@ -1146,6 +1138,14 @@ if(orderSubmitBtn){
         '<p class="rev-meta">' + esc(r.product) + ' &middot; ' + esc(r.date) + '</p>';
       listEl.appendChild(card);
     });
+  }
+  function refresh(){
+    fetch(EXEC_URL + '?action=reviews')
+      .then(function(res){ return res.json(); })
+      .then(function(data){
+        if(data && data.ok && data.reviews){ render(data.reviews); saveCache(data.reviews); }
+      })
+      .catch(function(){ /* server na thakle cache-i dekhabe */ });
   }
   var picked = 0;
   var starBtns = Array.prototype.slice.call(document.querySelectorAll('#revStars button'));
@@ -1172,23 +1172,45 @@ if(orderSubmitBtn){
       result.style.color = '';
       return;
     }
-    var list = load();
-    list.push({
+    var review = {
       name: name,
       product: product,
       rating: picked,
       text: text,
       date: new Date().toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'})
-    });
-    save(list);
-    render();
-    form.reset();
-    picked = 0;
-    paintStars();
-    result.textContent = 'Dhonnobad! Apnar review ta joma hoyeche.';
-    result.style.color = 'var(--mint)';
+    };
+    result.textContent = 'Joma hocche...';
+    result.style.color = '';
+    fetch(EXEC_URL, {
+      method: 'POST',
+      headers: {'Content-Type': 'text/plain'},
+      body: JSON.stringify({action: 'submitReview', name: name, product: product, rating: picked, text: text})
+    })
+      .then(function(res){ return res.json(); })
+      .then(function(data){
+        if(data && data.ok){
+          form.reset();
+          picked = 0;
+          paintStars();
+          result.textContent = 'Dhonnobad! Apnar review ta joma hoyeche — sobai dekhte parbe.';
+          result.style.color = 'var(--mint)';
+          refresh();
+        } else { throw new Error((data && data.error) || 'failed'); }
+      })
+      .catch(function(){
+        var list = loadCache();
+        list.push(review);
+        saveCache(list);
+        render(list);
+        form.reset();
+        picked = 0;
+        paintStars();
+        result.textContent = 'Server-e joma hoy ni — apatoto apnar device-e save holo. Pore abar try korun.';
+        result.style.color = '';
+      });
   });
-  render();
+  render(loadCache());
+  refresh();
 })();
 
 </script>
