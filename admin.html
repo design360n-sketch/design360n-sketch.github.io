@@ -148,7 +148,7 @@ function render(products){
 }
 
 function loadProducts(){
-  setStatus(dashStatus, "Products load hocche…", "info");
+  setStatus(dashStatus, "Loading products…", "info");
   return fetch(EXEC_URL + "?action=products", { cache: "no-store" })
     .then(function(r){ return r.json(); })
     .then(function(d){
