@@ -255,7 +255,7 @@ function aiFreeLeft(){if(aiIsPaid())return 99;return Math.max(0,AI_FREE_DAILY-ai
 function aiSyncFree(left){if(typeof left!=='number')return;const s=aiFreeState();s.count=Math.max(0,AI_FREE_DAILY-left);localStorage.setItem('d360n_ai_free',JSON.stringify(s));aiRefreshFreeUI();}
 function aiGate(){
   if(aiIsPaid())return '';
-  if(aiFreeLeft()<=0)return 'Ajker 3-ta free AI use sesh — kal abar try korun, ba $1/month-e unlimited nin (niche Buy korun).';
+  if(aiFreeLeft()<=0)return 'Today's 3 free AI uses are done — try again tomorrow, or get unlimited for $1/month (Buy below).';
   return '';
 }
 function aiRefreshFreeUI(){
@@ -265,16 +265,16 @@ function aiRefreshFreeUI(){
 function aiWirePaidUI(){
   const b=$('unlockBtn'); if(!b)return;
   const show=()=>{const s=$('paidState'); if(!s)return;
-    s.textContent=aiIsPaid()?('Paid key active ✓ — unlimited AI use ($1/month). Key: '+ (localStorage.getItem('d360n_ai_paid_key')||'')):'Paid key thakle boshan — unlimited AI use paben ($1/month). Key kinte chaile niche Buy korun.';};
+    s.textContent=aiIsPaid()?('Paid key active ✓ — unlimited AI use ($1/month). Key: '+ (localStorage.getItem('d360n_ai_paid_key')||'')):'Have a paid key? Enter it — unlimited AI use ($1/month). To buy a key, use Buy below.';};
   b.onclick=()=>{
     const k=($('pkey').value||'').trim().toUpperCase();
-    if(!/^D360-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(k)){setStatus('Key ta thik format-e na — D360-XXXX-XXXX format-e hobe.');return;}
+    if(!/^D360-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(k)){setStatus('That key is not in the right format — it should look like D360-XXXX-XXXX.');return;}
     setStatus('Key check hocche…');
     fetch(AI_PROXY_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'verifyKey',key:k})})
     .then(r=>{if(!r.ok)throw new Error('net');return r.json();}).then(j=>{
       if(j.ok){localStorage.setItem('d360n_ai_paid','1');localStorage.setItem('d360n_ai_paid_key',k);show();aiRefreshFreeUI();setStatus('Paid key active ✓ — ekhon unlimited AI use korte parben.');}
       else setStatus('✗ '+(j.reason||'Key ta kaj kortese na.'));
-    }).catch(()=>setStatus('Key check kora jay nai — connection check kore abar try korun.'));
+    }).catch(()=>setStatus('Could not check the key — check your connection and try again.'));
   };
   show();
 }
@@ -282,12 +282,12 @@ function aiWirePaidUI(){
 function aiCallProxy(mode, inp, extra){
   const body=Object.assign({action:'gemini',mode:mode,device:aiDeviceId(),key:localStorage.getItem('d360n_ai_paid_key')||'',mime:inp.mime,data:inp.data}, extra||{});
   return fetch(AI_PROXY_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)})
-  .then(r=>{if(!r.ok)throw new Error('AI server-e pouchano jay nai — abar try korun.');return r.json();})
+  .then(r=>{if(!r.ok)throw new Error('Could not reach the AI server — try again.');return r.json();})
   .then(j=>{
     if(j.debug)console.warn('[AI debug]', j.debug);
     if(!j.ok)throw new Error(j.reason||'AI kaj kore nai.');
     if(typeof j.freeLeft==='number')aiSyncFree(j.freeLeft);
-    if(!j.image||!j.image.data)throw new Error('AI chobi banate dey nai (safety filter hote pare) — onno chobi diye try korun.');
+    if(!j.image||!j.image.data)throw new Error('The AI did not make an image (it may be the safety filter) — try another image.');
     return j.image;
   });
 }
@@ -316,7 +316,7 @@ function onLoaded(){
   $('go').disabled=false;
 }
 function aiExpand(){
-  if(!srcFile){setStatus('Age ekta chobi upload korun.');return;}
+  if(!srcFile){setStatus('Upload an image first.');return;}
   const gate=aiGate(); if(gate){setStatus(gate);return;}
   const ratio=$('ratio').value;
   const extra=($('extra').value||'').trim();
@@ -338,7 +338,7 @@ function aiExpand(){
       aiRefreshFreeUI();
       setStatus('AI expand done ✓');
     };
-    im.onerror=()=>{setStatus('✗ AI result load hoy nai — abar try korun.');};
+    im.onerror=()=>{setStatus('✗ AI result did not load — try again.');};
     im.src=url;
   }).catch(err=>{setStatus('✗ '+err.message);}).finally(()=>{$('go').disabled=false;});
 }

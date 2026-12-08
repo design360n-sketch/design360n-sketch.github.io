@@ -43,13 +43,13 @@ a{color:var(--mint)}
 <div class="wrap">
 <header>
   <h1>Design360n <span>Admin</span></h1>
-  <p class="lede">এই ড্যাশবোর্ড থেকে ওয়েবসাইটের প্রোডাক্ট (Extensions) add / edit / delete করা যায়। Save করলেই live সাইটে আপডেট হয়ে যাবে।</p>
+  <p class="lede">From this dashboard you can add, edit and delete the website's products (Extensions). Save, and the live site updates right away.</p>
 </header>
 
 <!-- Login: Admin Key sudhu ei browser-er localStorage-e thake, kothao pathano hoy na chhara save request-e -->
 <section class="card" id="loginBox">
-  <h2>Admin Key দিন</h2>
-  <p class="lede">Key ta Apps Script project-er Script Properties-e <b>ADMIN_KEY</b> hishebe set kora ache. Key ta ekhane likhle sudhu ei browser-e save thakbe।</p>
+  <h2>Enter Admin Key</h2>
+  <p class="lede">The key is set as <b>ADMIN_KEY</b> in the Apps Script project's Script Properties. Enter it here and it stays only in this browser.</p>
   <label for="adminKey">Admin Key *</label>
   <input id="adminKey" type="password" autocomplete="off" placeholder="Admin Key">
   <div class="row">
@@ -67,7 +67,7 @@ a{color:var(--mint)}
     </div>
   </div>
   <div class="note" style="margin-top:16px">
-    <b>Sheet diyeo edit kora jay:</b> Google Sheet-er <b>Products</b> tab-e row add / edit / delete korlei site theke pora hoy — Dashboard ar Sheet, duitai ek i backend। Visible <b>NO</b> korle product ta site-e dekhabe na, kintu Sheet-e thakbe।
+    <b>You can also edit from the Sheet:</b> add / edit / delete rows in the Google Sheet's <b>Products</b> tab and the site reads them — the dashboard and the Sheet share the same backend. Set Visible to <b>NO</b> and the product hides from the site but stays in the Sheet.
   </div>
   <div style="overflow-x:auto">
   <table id="prodTable">
@@ -90,7 +90,7 @@ a{color:var(--mint)}
 </div>
 
 <script>
-/* CMS config — ekhanei ekmatro URL; bodlate hole sudhu ei line ta bodlan. */
+/* CMS config — the only URL is here; change just this line to change it. */
 var EXEC_URL = "https://script.google.com/macros/s/AKfycbx5HH2LS6FDoHpnKoIM9tDYfNqQ1CxXCe2iFO1MColMUSpacgwnzdO95mwoyLHFovtvvw/exec";
 var KEY_STORE = "design360n_admin_key_v1";
 var SHEET_URL = "https://docs.google.com/spreadsheets/d/1t0fu3amLtxpq_Rb3CnAfebd-rkOkI6_RWf4j0EdlAsk/edit";
@@ -154,7 +154,7 @@ function loadProducts(){
     .then(function(d){
       if (!d || !d.ok) throw new Error((d && d.error) || "Load hoy ni");
       render(d.products || []);
-      setStatus(dashStatus, (d.products || []).length + " ta product load hoyeche.", "ok");
+      setStatus(dashStatus, (d.products || []).length + " products loaded.", "ok");
     })
     .catch(function(err){
       setStatus(dashStatus, "Load korte problem: " + err.message + " — Sheet thekeo check korte paren.", "err");
@@ -169,7 +169,7 @@ function showDash(){
 
 document.getElementById("loginBtn").addEventListener("click", function(){
   var key = document.getElementById("adminKey").value.trim();
-  if (!key) { setStatus(loginStatus, "Age Admin Key ta boshan.", "err"); return; }
+  if (!key) { setStatus(loginStatus, "Enter the Admin Key first.", "err"); return; }
   try { localStorage.setItem(KEY_STORE, key); } catch(e){}
   setStatus(loginStatus, "", "");
   showDash();
@@ -183,18 +183,18 @@ document.getElementById("reloadBtn").addEventListener("click", loadProducts);
 prodBody.addEventListener("click", function(e){
   if (e.target && e.target.getAttribute("data-act") === "del") {
     var tr = e.target.closest("tr");
-    if (tr && confirm("Ei product ta muche felben? Save na korle change thakbe na.")) tr.remove();
+    if (tr && confirm("Delete this product? Unsaved changes will be lost.")) tr.remove();
   }
 });
 document.getElementById("saveBtn").addEventListener("click", function(){
   var btn = document.getElementById("saveBtn");
   var products = readRows();
   for (var i = 0; i < products.length; i++) {
-    if (!products[i].name) { setStatus(dashStatus, "Prottek product-er Name dite hobe (row " + (i + 1) + ").", "err"); return; }
+    if (!products[i].name) { setStatus(dashStatus, "Every product needs a Name (row " + (i + 1) + ").", "err"); return; }
   }
   btn.disabled = true;
   setStatus(dashStatus, "Save hocche…", "info");
-  /* text/plain use kora hoyeche jate browser CORS preflight na pathay. */
+  /* text/plain is used so the browser sends no CORS preflight. */
   fetch(EXEC_URL, {
     method: "POST",
     headers: { "Content-Type": "text/plain" },
@@ -203,19 +203,19 @@ document.getElementById("saveBtn").addEventListener("click", function(){
   .then(function(r){ return r.json(); })
   .then(function(d){
     if (d && d.ok) {
-      setStatus(dashStatus, "Save hoyeche! " + d.count + " ta product ekhon live site-e dekhabe.", "ok");
+      setStatus(dashStatus, "Saved! " + d.count + " products now show on the live site.", "ok");
       loadProducts();
     } else {
       throw new Error((d && d.error) || "Save hoy ni");
     }
   })
   .catch(function(err){
-    setStatus(dashStatus, "Save korte problem: " + err.message + (err.message === "bad key" ? " — Admin Key ta thik ache kina check korun." : ""), "err");
+    setStatus(dashStatus, "Problem saving: " + err.message + (err.message === "bad key" ? " — check that the Admin Key is correct." : ""), "err");
   })
   .finally(function(){ btn.disabled = false; });
 });
 
-/* Key age theke save thakle login box skip kore direct dashboard. */
+/* If the key was saved before, skip the login box and go straight to the dashboard. */
 if (getKey()) showDash();
 </script>
 </body>

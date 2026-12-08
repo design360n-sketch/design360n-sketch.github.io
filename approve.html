@@ -19,7 +19,7 @@
   var c = q.get('c') || '';
   if (!t || !c) {
     document.addEventListener('DOMContentLoaded', function () {
-      document.getElementById('msg').textContent = 'Ei link-e kono order nei.';
+      document.getElementById('msg').textContent = 'There is no order in this link.';
       document.getElementById('btn').style.display = 'none';
     });
     return;
@@ -40,7 +40,7 @@
 </head>
 <body>
 <h1>Approving your order…</h1>
-<p id="msg">Page-ta nije theke approve page-e na gele, nicher sobuj button-e tap korun:</p>
+<p id="msg">If the page does not go to the approval page by itself, tap the green button below:</p>
 <p><a class="btn" id="btn" href="#">Approve Order</a></p>
 <p>— Team Design360n</p>
 </body>
