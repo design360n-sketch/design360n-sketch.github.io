@@ -662,6 +662,52 @@ body .r-foot-admin{background:var(--ink)!important;color:var(--mint)!important;b
  body footer.r-footer{border-radius:36px 36px 0 0!important}}
 @media(prefers-reduced-motion:reduce){body .btn:hover{transform:none}}
 
+/* ===== ALIGNMENT LAYER 2026-12-08 — one grid, consistent rhythm ===== */
+:root{--al-x:64px}
+@media(max-width:1100px){:root{--al-x:40px}}
+@media(max-width:760px){:root{--al-x:22px}}
+body .wrap{max-width:1220px!important}
+body .wrap.head{align-items:center;padding:8px 12px 8px 24px!important;box-sizing:border-box}
+body .wrap.head .logo,body .wrap.head nav{display:inline-flex;align-items:center}
+body .wrap.head nav a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
+body main.wrap{padding:0!important}
+body main .hero{padding:64px var(--al-x)!important;box-sizing:border-box}
+body main section{padding:56px var(--al-x) 0!important;box-sizing:border-box}
+body main section .eyebrow{margin:0!important}
+body main section h2{margin:18px 0 0!important}
+body main .hero h1{margin:18px 0 0!important}
+body main .hero .lead,body main section .lead{margin:16px 0 0!important;max-width:760px}
+body main .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+body main .cta-row .btn{min-height:54px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+body main .card{padding:30px!important;box-sizing:border-box;height:100%}
+body main section>.card,body main .steps,body main .other,body main .faq-item:first-of-type{margin-top:36px}
+body main .steps{gap:20px!important;align-items:stretch}
+body main .faq-item{padding:22px 26px!important;box-sizing:border-box;margin-top:12px}
+body main .other{gap:12px!important}
+body main input,body main select{height:52px;box-sizing:border-box;width:100%}
+body main textarea{min-height:110px;box-sizing:border-box;width:100%}
+body main label{display:block;margin:0 0 8px!important}
+body main .btn{min-height:52px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+body main .previews{gap:20px!important}
+body footer .r-foot-wrap{padding:64px var(--al-x) 32px!important}
+body .r-foot-grid{gap:48px!important;align-items:start}
+body .r-foot-col h3,body .r-foot-brand .logo{margin:0!important}
+body .r-foot-col ul{margin:14px 0 0!important;padding:0}
+body .r-foot-col li{margin:0!important}
+body .r-foot-col a{display:block;padding:6px 0;line-height:1.5}
+body .r-foot-tag{margin:16px 0 0!important}
+body .r-foot-bottom{margin-top:48px;padding-top:24px;align-items:center}
+@media(max-width:760px){
+ body .wrap.head{margin:0 16px;width:auto;padding:8px 10px 8px 18px!important}
+ body main.wrap{padding:0 22px!important}
+ body main .hero{padding:36px 22px!important}
+ body main section{padding:44px 0 0!important}
+ body main .card{padding:24px 22px!important}
+ body main .cta-row .btn{flex:1}
+ body footer .r-foot-wrap{padding:44px 22px 28px!important}
+ body .r-foot-grid{gap:34px!important}
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="apple-touch-icon" href="../favicon.svg">

@@ -2237,6 +2237,132 @@ body .more-link{color:var(--mint)!important;border:1px solid rgba(95,232,184,.5)
 }
 @media(prefers-reduced-motion:reduce){.ref-burst{animation:none}body .btn:hover,body .card:hover{transform:none}}
 
+/* ===== ALIGNMENT LAYER 2026-12-08 — one grid, consistent rhythm ===== */
+:root{--al-x:64px;--al-y:64px}
+@media(max-width:1100px){:root{--al-x:40px;--al-y:48px}}
+@media(max-width:760px){:root{--al-x:22px;--al-y:36px}}
+/* one outer grid (1220) + one inner content inset everywhere */
+body .wrap{max-width:1220px!important}
+body section{padding:30px 0!important}
+body section.hero{padding:46px 0 30px!important}
+body section>.wrap{padding:var(--al-y) var(--al-x)!important}
+body section#services>.wrap{padding-left:calc(var(--al-x) - 1px)!important;padding-right:calc(var(--al-x) - 1px)!important}
+body section.hero>.wrap{padding:0!important}
+body .hero-grid{padding:var(--al-y) var(--al-x)!important;gap:56px;align-items:center}
+body #contact .wrap{padding:var(--al-y) var(--al-x)!important}
+body .contact-grid{padding:0!important;gap:56px;align-items:start}
+body #siteHeader .wrap{padding:0!important}
+body .ref-stats-wrap{padding:34px 0 0!important}
+body .values-strip .wrap{padding:0!important;background:none!important;border:none!important}
+body footer .r-foot-wrap{padding:64px var(--al-x) 32px!important}
+/* nav vertically centred, pill edges on the outer grid */
+body #siteHeader .nav{align-items:center;padding:8px 12px 8px 24px;box-sizing:border-box}
+body #siteHeader .logo{display:inline-flex;align-items:center}
+@media(min-width:761px){
+ body #siteHeader nav.main{display:inline-flex;align-items:center}
+ body #siteHeader nav.main a,body #siteHeader .nav>.btn{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;white-space:nowrap}
+}
+/* headings rhythm */
+body section .eyebrow{margin:0!important}
+body section h2{margin:18px 0 0!important}
+body section .lede{margin:16px 0 0!important;max-width:720px}
+body .grid{margin-top:44px!important;gap:20px!important;align-items:stretch}
+body .faq-list{margin-top:44px}
+body #faq details{width:auto;max-width:none;margin-top:12px;padding:20px 24px;box-sizing:border-box}
+body #faq .faq-list details:first-child{margin-top:0}
+/* hero */
+body .hero .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch}
+body .hero .cta-row .btn{min-height:54px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+body .hero .ref-stars{margin-top:28px}
+body .hero .portrait{width:100%;max-width:none!important;margin:0;box-sizing:border-box;aspect-ratio:1/1;position:relative}
+body .hero .portrait img{width:100%;height:100%;object-fit:cover;display:block}
+/* stats: three equal cells on the content grid */
+body .stats{display:grid!important;grid-template-columns:repeat(3,1fr);gap:0!important;
+ padding:26px calc(var(--al-x) - 1px)!important;margin:0!important;box-sizing:border-box}
+body .stats>div{text-align:left;padding:0 24px}
+body .stats>div:first-child{padding-left:0}
+body .stats>div:last-child{padding-right:0}
+body .values-inner{padding:30px var(--al-x)!important;box-sizing:border-box}
+/* services numbered rows: number | title left | link right, one line */
+body #services .grid{gap:20px!important}
+body section#services .card{display:flex;flex-direction:row!important;align-items:center;gap:18px;min-height:92px;
+ padding:20px 28px 20px 22px!important;box-sizing:border-box;height:100%}
+body section#services .card::before{position:static!important;flex:0 0 34px;margin:0!important}
+body section#services .card h3{flex:1;margin:0!important;text-align:left!important}
+body section#services .card .go{margin:0!important;white-space:nowrap;text-align:right}
+/* packages: equal cards, price/delivery/button on shared baselines */
+body .card.pkg{transform:none!important;padding:32px 28px!important;height:100%;box-sizing:border-box}
+body .card.pkg .ext-cat{height:32px;display:flex;align-items:center;margin:0!important}
+body .card.pkg{border-width:1px!important}
+body .card.pkg h3{margin:14px 0 0!important;font-size:22px;line-height:1.3;min-height:58px}
+body .card.pkg .price{margin-top:auto!important;padding-top:26px}
+body .card.pkg .pkg-delivery{margin:12px 0 0!important}
+body .card.pkg .pkg-btn{margin-top:18px;min-height:48px;width:100%;
+ display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+body .track-panel{margin-top:36px;padding:30px!important;box-sizing:border-box}
+body .track-form{gap:16px!important;align-items:stretch}
+body .track-form input,body .track-form button{height:52px;box-sizing:border-box}
+/* tools / portfolio / extensions / reviews card baselines */
+body #tools .card,body #extensions .card.ext,body .rev-card{height:100%;box-sizing:border-box}
+body #tools .card h3{min-height:46px;margin:16px 0 0!important}
+body #tools .card .go{margin-top:auto!important;padding-top:18px}
+body #projects .card.work{height:100%;box-sizing:border-box}
+body #projects .work-body{padding:20px 22px 22px!important}
+body #projects .work-body h3{min-height:44px;margin:0!important}
+body #projects .work-meta{margin-top:12px!important}
+body #extensions .card.ext .ext-cat{min-height:40px;margin:0!important}
+body #extensions .card.ext h3{margin:10px 0 0!important;min-height:26px}
+body #extensions .card.ext .price{margin-top:auto!important;padding-top:26px}
+body #extensions .card.ext .buy-btn{margin-top:18px;min-height:48px;width:100%;
+ display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+body .rev-list{gap:20px!important;align-items:stretch}
+body .rev-card{padding:28px!important}
+body .rev-card .rev-meta{margin-top:auto!important;padding-top:16px}
+body .rev-summary{margin-top:36px}
+/* forms: equal input heights, aligned labels */
+body .rev-form{margin-top:36px;padding:30px!important;box-sizing:border-box}
+body .rev-grid2{gap:20px!important}
+body label{display:block;margin:0 0 8px!important}
+body input,body select{height:52px;box-sizing:border-box;width:100%}
+body textarea{min-height:110px;box-sizing:border-box;width:100%}
+body .rev-form .btn,body #contact .btn{min-height:52px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+body .order-modal input,body .order-modal select,body .order-modal textarea{width:100%}
+body .order-modal .btn{min-height:52px;display:inline-flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box}
+/* contact rows padded, photo full column width */
+body .clinks a{padding:16px 20px!important;box-sizing:border-box}
+body .cta-photo{margin-top:32px;width:100%}
+body .cta-photo img{width:100%;height:auto;display:block}
+/* footer columns + uniform link rhythm */
+body .r-foot-grid{gap:48px!important;align-items:start}
+body .r-foot-col h3,body .r-foot-brand .logo{margin:0!important}
+body .r-foot-col ul{margin:14px 0 0!important;padding:0}
+body .r-foot-col li{margin:0!important}
+body .r-foot-col a{display:block;padding:6px 0;line-height:1.5}
+body .r-foot-tag{margin:16px 0 0!important}
+body .r-foot-bottom{margin-top:48px;padding-top:24px;align-items:center}
+@media(max-width:760px){
+ body section{padding:20px 0!important}
+ body section.hero{padding:40px 0 20px!important}
+ body #siteHeader .wrap{padding:0 16px!important}
+ body .ref-stats-wrap{padding:24px 22px 0!important}
+ body .values-strip .wrap{padding:0 22px!important}
+ body .hero-grid{gap:36px}
+ body .hero .cta-row .btn{flex:1}
+ body .stats{grid-template-columns:1fr 1fr;padding:22px!important;row-gap:20px}
+ body .stats>div{padding:0}
+ body .grid{gap:16px!important;margin-top:36px!important}
+ body .faq-list{margin-top:36px}
+ body section#services .grid{gap:16px!important}
+ body section#services .card{min-height:84px;padding:18px 22px 18px 18px!important}
+ body section#services .card .go{white-space:normal;text-align:right}
+ body .track-panel,body .rev-form{padding:24px 20px!important}
+ body .track-form{flex-direction:column}
+ body .track-form input,body .track-form button{width:100%;flex:none!important}
+ body footer .r-foot-wrap{padding:44px 22px 28px!important}
+ body .r-foot-grid{gap:34px!important}
+ body .contact-grid{gap:36px}
+}
+
 </style>
 </head>
 <body>
@@ -3357,6 +3483,7 @@ if(orderSubmitBtn){
           <button class="btn btn-ghost" type="button" id="soTrackNow">Track this order</button>
         </div>
       </div>
+      <p class="order-success-text" id="soAutoNote" hidden>Opening your order tracking…</p>
       <p class="order-success-text">I will reply personally to confirm the details and price. Want a faster reply? Send the same order on WhatsApp:</p>
       <a class="btn" id="soWhatsApp" href="https://wa.me/8801799137986" target="_blank" rel="noopener">Send on WhatsApp →</a>
       <div style="margin-top:14px"><button class="btn btn-ghost" type="button" id="soDone">Done</button></div>
@@ -3399,6 +3526,7 @@ if(orderSubmitBtn){
     if (nameInput) nameInput.focus();
   }
   function closeOrder(){
+    cancelAutoTrack();
     overlay.hidden = true;
     document.body.style.overflow = "";
   }
@@ -3407,7 +3535,9 @@ if(orderSubmitBtn){
       openOrder(parseInt(btn.getAttribute("data-order-pkg"), 10) || 1);
     });
   });
-  var lastOrder = { code: "", contact: "" };
+  var lastOrder = { code: "", contact: "", pkg: "", deadline: "" };
+  var autoTrackTimer = null;
+  function cancelAutoTrack(){ if (autoTrackTimer) { clearTimeout(autoTrackTimer); autoTrackTimer = null; } }
   document.getElementById("orderClose").addEventListener("click", closeOrder);
   document.getElementById("soDone").addEventListener("click", closeOrder);
   overlay.addEventListener("click", function(e){ if (e.target === overlay) closeOrder(); });
@@ -3443,7 +3573,7 @@ if(orderSubmitBtn){
       btn.disabled = false;
       btn.textContent = "Send order →";
       if (d && d.ok) {
-        lastOrder = { code: d.code || "", contact: contact };
+        lastOrder = { code: d.code || "", contact: contact, pkg: pkg, deadline: deadline };
         var codeBox = document.getElementById("soCodeBox");
         if (d.code) {
           document.getElementById("soCode").textContent = d.code;
@@ -3456,6 +3586,12 @@ if(orderSubmitBtn){
         }
         formWrap.hidden = true;
         success.hidden = false;
+        if (d.code) {
+          var note = document.getElementById("soAutoNote");
+          if (note) note.hidden = false;
+          cancelAutoTrack();
+          autoTrackTimer = setTimeout(function(){ openTracking(true); }, 2800);
+        }
       } else {
         result.textContent = "The order could not be saved. Please send it on WhatsApp instead — tap below after closing, or message +880 1799-137986.";
       }
@@ -3494,8 +3630,23 @@ if(orderSubmitBtn){
         (d.deadline ? '<span>Deadline: <b>' + escHtml(d.deadline) + '</b></span>' : '') +
         '</div>' +
         '<div class="track-timeline"><div class="track-fill" id="trackFill"></div>' + stepsHtml + '</div>' +
+        '<p class="track-note"><b>Status:</b> ' +
+          escHtml(step === 0 ? "Order placed — processing" : STEPS[step]) + '</p>' +
         (d.progress ? '<p class="track-note"><b>Latest update:</b> ' + escHtml(d.progress) + '</p>' : '') +
+        '<div class="order-code-actions" style="margin-top:18px">' +
+          '<button class="btn btn-ghost" type="button" id="trackCopyCode">Copy code</button>' +
+          '<a class="btn" id="trackWhatsApp" href="' +
+            escHtml(document.getElementById("soWhatsApp").href) +
+            '" target="_blank" rel="noopener">Send on WhatsApp \u2192</a>' +
+        '</div>' +
       '</div>';
+    var tc = document.getElementById("trackCopyCode");
+    if (tc) tc.addEventListener("click", function(){
+      function done(){ tc.textContent = "Copied \u2713"; setTimeout(function(){ tc.textContent = "Copy code"; }, 2000); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(d.code).then(done).catch(done);
+      } else { done(); }
+    });
     var fill = document.getElementById("trackFill");
     requestAnimationFrame(function(){
       requestAnimationFrame(function(){
@@ -3503,11 +3654,11 @@ if(orderSubmitBtn){
       });
     });
   }
-  function doTrack(code, contact){
+  function doTrack(code, contact, keepExisting){
     var btn = document.getElementById("trackBtn");
     btn.disabled = true;
     btn.textContent = "Checking…";
-    trackResult.innerHTML = "";
+    if (!keepExisting) trackResult.innerHTML = "";
     fetch(EXEC_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain" },
@@ -3517,6 +3668,8 @@ if(orderSubmitBtn){
       btn.textContent = "Track order →";
       if (d && d.ok) {
         renderTrack(d);
+      } else if (keepExisting) {
+        /* keep the local processing view */
       } else {
         trackResult.innerHTML = '<p class="track-error">' +
           escHtml((d && d.error) || "We could not find that order. Please check the code and contact, then try again.") + '</p>';
@@ -3524,6 +3677,7 @@ if(orderSubmitBtn){
     }).catch(function(){
       btn.disabled = false;
       btn.textContent = "Track order →";
+      if (keepExisting) return;
       trackResult.innerHTML = '<p class="track-error">Tracking is unavailable right now. Please try again in a minute, or message me on WhatsApp.</p>';
     });
   }
@@ -3547,15 +3701,26 @@ if(orderSubmitBtn){
       navigator.clipboard.writeText(code).then(done).catch(done);
     } else { done(); }
   });
-  var trackNowBtn = document.getElementById("soTrackNow");
-  if (trackNowBtn) trackNowBtn.addEventListener("click", function(){
-    closeOrder();
+  function openTracking(auto){
+    cancelAutoTrack();
+    overlay.hidden = true;
+    document.body.style.overflow = "";
     document.getElementById("trackCode").value = lastOrder.code;
     document.getElementById("trackContact").value = lastOrder.contact;
     var panel = document.getElementById("trackPanel");
     if (panel) panel.scrollIntoView({ behavior: "smooth", block: "center" });
-    if (lastOrder.code && lastOrder.contact) doTrack(lastOrder.code, lastOrder.contact);
-  });
+    if (lastOrder.code && lastOrder.contact) {
+      /* Show the processing timeline immediately, then refresh from backend. */
+      renderTrack({ code: lastOrder.code, package: lastOrder.pkg || "Design order",
+                    date: "Just now", deadline: lastOrder.deadline || "",
+                    status: "New", progress: "" });
+      doTrack(lastOrder.code, lastOrder.contact, true);
+    }
+  }
+  var trackNowBtn = document.getElementById("soTrackNow");
+  if (trackNowBtn) trackNowBtn.addEventListener("click", function(){ openTracking(false); });
+  var waBtn = document.getElementById("soWhatsApp");
+  if (waBtn) waBtn.addEventListener("click", cancelAutoTrack);
 })();
 </script>
 
