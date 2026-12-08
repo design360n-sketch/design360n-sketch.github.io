@@ -394,6 +394,143 @@ footer{background:
 .controls select,.controls input{background:#084E3C;
   border:1px solid rgba(124,255,203,.42);color:var(--v-text)}
 
+
+/* ===== CALM PREMIUM LAYER 2026-12-08 =====
+   Final colour direction: calm premium dark theme (Linear/Stripe/
+   Raycast register). Deep neutral charcoal-teal base, panels only
+   slightly lighter, hairline borders, mint/teal ONLY as a restrained
+   accent. No aurora, no glow washes, no saturated surfaces, no
+   white/cream sections, no bright gradient blocks. */
+:root{
+  --v-base:#0C1310;--v-base2:#0A100E;--v-panel:#111A16;--v-panel2:#0E1512;
+  --v-card:linear-gradient(165deg,#151F1B,#121A16);
+  --v-card-soft:linear-gradient(165deg,#141E1A,#101713);
+  --v-mint:#6FE8C0;--v-teal:#2ED3A3;--v-emerald:#2ED3A3;--v-aqua:#6FE8C0;
+  --v-grad:linear-gradient(100deg,#6FE8C0,#2ED3A3);
+  --v-grad-bright:linear-gradient(100deg,#7CE8C3,#3ECFA8);
+  --v-text:#EEF3F0;--v-muted:#A8B8B0;--v-line:rgba(190,220,205,.13);
+  --v-glow:0 18px 44px rgba(0,0,0,.30);
+}
+html{background:#0A100E}
+body{color:var(--v-text);
+  background:linear-gradient(180deg,#0C1310 0%,#0A100E 42%,#0B120F 100%)}
+body::before{content:none;animation:none}
+::selection{background:rgba(111,232,192,.32);color:#EEF3F0}
+header,.head{background:rgba(11,18,16,.88);border-color:var(--v-line);
+  box-shadow:0 12px 34px rgba(0,0,0,.28)}
+.logo{color:var(--v-text)}
+.logo-mark{background:var(--v-grad-bright);animation:none;box-shadow:none;color:#0B1712}
+.logo span{color:var(--v-mint)}
+nav.main a,header nav a,.head nav a{color:var(--v-muted)}
+nav.main a:hover,header nav a:hover,.head nav a:hover{color:var(--v-text)}
+.btn{background:var(--v-grad-bright);color:#0B1712;box-shadow:none;animation:none}
+.btn::after{content:none}
+.btn:hover{box-shadow:0 10px 26px rgba(0,0,0,.30)}
+.btn-ghost,.hero .btn-ghost{background:transparent;color:var(--v-text);
+  border:1px solid rgba(190,220,205,.22);box-shadow:none}
+.btn-ghost:hover,.hero .btn-ghost:hover{background:rgba(111,232,192,.08);
+  color:var(--v-text);border-color:rgba(111,232,192,.45);box-shadow:none}
+.eyebrow{color:var(--v-mint)}
+main section .eyebrow,.hero .eyebrow{background:rgba(111,232,192,.06);
+  border:1px solid rgba(111,232,192,.24);color:var(--v-mint);box-shadow:none}
+.eyebrow::before{background:var(--v-mint);box-shadow:none}
+.accent,.stats b,.price b,.ext .price b,.card.pkg .price b,.rev-avg{
+  background:linear-gradient(100deg,#7CE8C3,#2ED3A3);
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:none}
+
+/* ---------- calm footer (redesigned structure, calm colours) ---------- */
+footer.r-footer{position:relative;isolation:isolate;overflow:hidden;margin-top:0;
+  padding:0;border-radius:38px 38px 0 0;color:var(--v-text);
+  background:linear-gradient(180deg,#0E1512,#0B120F);
+  box-shadow:0 -18px 48px rgba(0,0,0,.28)}
+footer.r-footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  z-index:2;display:block;pointer-events:none;animation:none;box-shadow:none;
+  background:linear-gradient(90deg,transparent,rgba(111,232,192,.55),rgba(46,211,163,.55),transparent)}
+footer.r-footer::after{content:none;animation:none}
+.r-foot-wrap{position:relative;z-index:1;max-width:1220px;margin:0 auto;
+  padding:clamp(48px,6vw,68px) clamp(24px,5vw,64px) 32px;
+  background:transparent;border:0;border-radius:0;box-shadow:none;color:var(--v-text)}
+.r-foot-grid{display:grid;grid-template-columns:1.35fr .8fr 1.05fr 1.05fr;
+  gap:clamp(30px,4vw,56px);align-items:start}
+.r-foot-brand .logo{color:var(--v-text);font-size:22px}
+.r-foot-brand .logo span{color:var(--v-mint)}
+.r-foot-tag{margin:18px 0 0;max-width:30ch;color:var(--v-muted);
+  font-size:15px;line-height:1.65}
+.r-foot-col h3{position:relative;margin:4px 0 20px;padding-bottom:12px;
+  font-size:13px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--v-text)}
+.r-foot-col h3::after{content:"";position:absolute;left:0;bottom:0;width:32px;height:2px;
+  border-radius:2px;background:var(--v-teal);animation:none;box-shadow:none}
+.r-foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.r-foot-col li{margin:0}
+.r-foot-col a{display:inline-flex;align-items:center;gap:7px;padding:2px 0;
+  color:var(--v-muted);font-size:14.5px;font-weight:600;text-decoration:none;
+  background-image:linear-gradient(90deg,var(--v-mint),var(--v-teal));
+  background-size:0% 1px;background-repeat:no-repeat;background-position:0 100%;
+  transition:transform .28s ease,color .28s ease,background-size .34s ease}
+.r-foot-col a::before{content:"›";color:var(--v-teal);font-weight:900;opacity:0;
+  transform:translateX(-5px);transition:opacity .28s ease,transform .28s ease}
+.r-foot-col a:hover{color:var(--v-text);transform:translateX(4px);background-size:100% 1px}
+.r-foot-col a:hover::before{opacity:1;transform:none}
+.r-foot-bottom{display:flex;align-items:center;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;margin-top:46px;padding-top:24px;
+  border-top:1px solid var(--v-line)}
+footer.r-footer .copy{margin:0;color:var(--v-muted);font-size:14px}
+.r-foot-admin{display:inline-flex;align-items:center;padding:9px 18px;border-radius:999px;
+  border:1px solid rgba(111,232,192,.38);background:transparent;
+  color:var(--v-mint);font-size:13.5px;font-weight:800;text-decoration:none;
+  box-shadow:none;
+  transition:transform .28s ease,background .28s ease,color .28s ease,border-color .28s ease}
+.r-foot-admin:hover{transform:translateY(-2px);color:#0B1712;
+  background:var(--v-grad-bright);border-color:transparent;box-shadow:none}
+@media(max-width:900px){
+  .r-foot-grid{grid-template-columns:1fr 1fr}
+  .r-foot-brand{grid-column:1/-1}}
+@media(max-width:560px){
+  footer.r-footer{border-radius:26px 26px 0 0}
+  .r-foot-grid{grid-template-columns:1fr}
+  .r-foot-bottom{align-items:flex-start;flex-direction:column}}
+.hero .btn,.card.pkg .btn,.pkg-featured .btn,.contact-grid .btn{box-shadow:none}
+.hero .btn:hover,.card.pkg .btn:hover{box-shadow:0 10px 26px rgba(0,0,0,.30)}
+ul.tick li::before{box-shadow:none}/* sub-pages: same calm premium language */
+.hero{position:relative;isolation:isolate;overflow:hidden;color:var(--v-text);
+  border:1px solid var(--v-line);
+  background:linear-gradient(155deg,#121B17 0%,#0E1512 74%);
+  box-shadow:0 30px 70px rgba(0,0,0,.34)}
+.hero::before{content:none;animation:none}
+.hero>*{position:relative;z-index:1}
+.hero h1{color:var(--v-text)}
+.hero .lead,.lead{color:var(--v-muted)}
+.hero .crumbs,.crumbs{color:var(--v-muted)}
+.hero .crumbs a,.crumbs a{color:var(--v-mint)}
+section h2{color:var(--v-text)}
+section h2::after{background:linear-gradient(90deg,var(--v-mint),var(--v-teal));
+  animation:none;box-shadow:none}
+.card,.step,.faq-item,.drop,.preview{
+  position:relative;overflow:hidden;isolation:isolate;
+  background:var(--v-card);border:1px solid var(--v-line);color:var(--v-text);
+  box-shadow:0 18px 42px rgba(0,0,0,.26)}
+.card::after,.step::after,.faq-item::after,.drop::after,.preview::after{content:none}
+.card:hover,.faq-item:hover,.drop:hover{border-color:rgba(111,232,192,.38);
+  box-shadow:0 24px 52px rgba(0,0,0,.34)}
+.card h3,.step b{color:var(--v-text)}
+.card p,.step p,.faq-item p,.hint,.drop small{color:var(--v-muted)}
+ul.tick li{color:var(--v-muted)}
+.tool-ico,.hero .tool-ico{color:var(--v-mint);background:rgba(111,232,192,.10);
+  border:1px solid rgba(111,232,192,.26);box-shadow:none}
+.other a{color:var(--v-mint);border:1px solid var(--v-line);background:#121A16;
+  transition:transform .28s ease,background .28s ease,color .28s ease,border-color .28s ease}
+.other a:hover{background:rgba(111,232,192,.10);color:var(--v-text);
+  border-color:rgba(111,232,192,.42);transform:translateY(-2px);box-shadow:none}
+.controls label{color:var(--v-muted)}
+.controls select,.controls input{background:#0E1512;
+  border:1px solid var(--v-line);color:var(--v-text)}
+.controls select:focus,.controls input:focus{
+  border-color:rgba(111,232,192,.55);outline:none}
+input,select,textarea{background:#0E1512;border:1px solid var(--v-line);color:var(--v-text)}
+input:focus,select:focus,textarea:focus{border-color:rgba(111,232,192,.55);outline:none}
+.controls select,.controls input[type=number],.controls input[type=text],
+.controls input[type=password]{background:#0E1512;border:1px solid var(--v-line);color:var(--v-text)}
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="apple-touch-icon" href="../favicon.svg">
@@ -431,7 +568,54 @@ footer{background:
 <a class="btn ghost" href="mailto:design360n@gmail.com">design360n@gmail.com</a>
 </div></div></section>
 </main>
-<footer><div class="wrap foot"><span>© 2026 Design360n — Mohammad Noyon Mia</span><span>Worldwide · Online service</span></div></footer>
+<footer class="r-footer r-footer-sub"><div class="wrap r-foot-wrap">
+  <div class="r-foot-grid">
+    <div class="r-foot-brand">
+      <a class="logo" href="https://design360n-sketch.github.io/"><span class="logo-mark">D</span>Design<span>360n</span></a>
+      <p class="r-foot-tag">Worldwide · Online service</p>
+    </div>
+    <nav class="r-foot-col" aria-label="Follow Design360n">
+      <h3>Follow:</h3>
+      <ul>
+        <li><a href="https://www.facebook.com/Design360n" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.behance.net/design360n" target="_blank" rel="noopener">Behance</a></li>
+        <li><a href="https://www.instagram.com/design360n/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.youtube.com/@design360" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://x.com/design360n" target="_blank" rel="noopener">X</a></li>
+        <li><a href="https://www.pinterest.com/Design360n" target="_blank" rel="noopener">Pinterest</a></li>
+      </ul>
+    </nav>
+    <nav class="r-foot-col" aria-label="Free tools">
+      <h3>Free tools:</h3>
+      <ul>
+        <li><a href="../tools/image-upscaler.html">Image Upscaler</a></li>
+        <li><a href="../tools/ai-image-expander.html">AI Image Expander</a></li>
+        <li><a href="../tools/background-remover.html">Background Remover</a></li>
+        <li><a href="../tools/image-compressor.html">Image Compressor</a></li>
+        <li><a href="../tools/image-converter.html">Image Converter</a></li>
+        <li><a href="../tools/image-resizer.html">Image Resizer</a></li>
+        <li><a href="../tools/color-palette-extractor.html">Colour Palette Extractor</a></li>
+      </ul>
+    </nav>
+    <nav class="r-foot-col" aria-label="Services">
+      <h3>Services:</h3>
+      <ul>
+        <li><a href="../services/logo-design.html">Logo Design</a></li>
+        <li><a href="../services/brand-identity-design.html">Brand Identity</a></li>
+        <li><a href="../services/social-media-design.html">Social Media Design</a></li>
+        <li><a href="../services/youtube-thumbnail-design.html">YouTube Thumbnails</a></li>
+        <li><a href="../services/motion-graphics.html">Motion Graphics</a></li>
+        <li><a href="../services/packaging-design.html">Packaging</a></li>
+        <li><a href="../services/poster-design.html">Posters</a></li>
+        <li><a href="../services/tshirt-design.html">T-Shirts</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="r-foot-bottom">
+    <p class="copy">© 2026 Design360n — Mohammad Noyon Mia</p>
+    <a class="r-foot-admin" href="../admin.html">Admin</a>
+  </div>
+</div></footer>
 <script>
 /* WordPress panel: hero title + intro text come from the Google Sheet
    (Content tab) via ?action=content, same as the homepage. If the fetch
