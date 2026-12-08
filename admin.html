@@ -110,6 +110,148 @@ a{color:var(--teal)}
 .mgr-progress input{flex:1;min-width:220px}
 .mgr-progress-label{font-size:13px;font-weight:700;color:var(--muted);margin-top:14px}
 .ve-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--text);color:#fff;border-radius:10px;padding:13px 20px;font-weight:600;font-size:15px;z-index:110;box-shadow:0 16px 40px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+
+/* Order workspace (admin) */
+.mgr-row.so-order{flex-wrap:wrap}
+.ow-admin{flex:1 1 100%;order:3;margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+.ow-admin-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.ow-admin-head b{font-size:16px}
+.ow-admin-head span{color:var(--muted);font-size:14px;flex:1;min-width:180px}
+.ow-thread{margin-top:14px;background:#F6F7F8;border:1px solid var(--line);border-radius:14px;
+  padding:16px;max-height:460px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.ow-empty{color:var(--muted);font-size:15px;text-align:center;padding:16px 8px;margin:0}
+.ow-msg{max-width:78%;border-radius:16px;padding:12px 15px;font-size:15px;line-height:1.55;word-break:break-word}
+.ow-msg.buyer{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
+.ow-msg.seller{align-self:flex-end;background:var(--accent-soft);border:1px solid #CBE9DD;border-bottom-right-radius:6px}
+.ow-msg.delivery{align-self:flex-end;background:#E7F6F1;border:1.5px solid var(--mint);max-width:88%}
+.ow-meta{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ow-badge{background:var(--mint);color:#fff;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:800}
+.ow-text{white-space:pre-wrap}
+.ow-img{display:block;margin-top:10px;max-width:320px}
+.ow-img img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.ow-file{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ow-file-name{font-weight:700;font-size:14px;word-break:break-all}
+.ow-dl{display:inline-block;background:var(--mint);color:#fff!important;border-radius:999px;
+  padding:7px 16px;font-weight:800;font-size:14px;text-decoration:none}
+.ow-reply{margin-top:14px}
+.ow-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.ow-actions select{width:auto}
+.ow-deliver-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;
+  background:var(--accent-soft);border:1px solid #CBE9DD;border-radius:12px;padding:12px 14px}
+.ow-deliver-row span{color:#33514A;font-size:14px;flex:1;min-width:200px}
+.ow-file-btn{display:inline-block;background:#fff;color:var(--teal);border:1px solid #B9DCD1;
+  border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font-size:15px}
+.ow-file-btn:hover{background:var(--accent-soft)}
+@media(max-width:640px){.ow-msg{max-width:90%}.ow-thread{padding:12px}}
+
+/* ===== ADMIN UI 2026-12-08 — site system: black base, mint accent ===== */
+:root{--bg:#070807;--panel:#121212;--panel2:#181818;--line:#282828;
+--text:#F5F5F2;--muted:#A9ABA6;--mint:#5FE8B8;--teal:#2ED3A3;--ink:#0B1512;
+--danger:#FF9D8A;--accent-soft:rgba(95,232,184,.12);--light:#EDF7F0;--radius:20px}
+body{background:var(--bg);color:var(--text)}
+.wrap{max-width:1180px;padding:0 24px 24px}
+body.wide .wrap{max-width:1500px}
+header{padding:34px 0 6px}
+h1{font-size:32px} h1 span{color:var(--mint)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;
+  padding:28px;box-shadow:none}
+input,textarea,select{background:#0F0F0F;border:1px solid #333;color:var(--text);
+  border-radius:12px;padding:13px 15px;min-height:50px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--mint);outline-offset:1px;border-color:var(--mint)}
+.btn{background:var(--mint);color:var(--ink);border:1px solid var(--mint);border-radius:999px;
+  padding:13px 24px;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{background:var(--teal);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--mint);border:1px solid #3A3A3A}
+.btn.ghost:hover{background:var(--accent-soft);border-color:var(--mint)}
+.btn.danger{background:transparent;color:var(--danger);border:1px solid #5A3A33}
+.status.ok{color:var(--mint)} .status.err{color:var(--danger)}
+.note{background:var(--accent-soft);border:1px solid rgba(95,232,184,.35);color:#D8EDE2;border-radius:16px}
+.note b{color:#fff}
+th{color:var(--muted)} th,td{border-bottom:1px solid var(--line)}
+a{color:var(--mint)}
+.upload-btn,.ow-file-btn{background:transparent;color:var(--mint);border:1px solid #3A3A3A;
+  border-radius:999px;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center}
+.upload-btn:hover,.ow-file-btn:hover{background:var(--accent-soft);border-color:var(--mint)}
+.thumb{border-color:var(--line)}
+/* login: one light card on black */
+#loginBox{background:var(--light);color:var(--ink);border:none;max-width:560px;margin:28px auto}
+#loginBox .lede{color:#3D4A44}
+#loginBox label{color:var(--ink)}
+#loginBox input{background:#fff;border-color:#CBD8D0;color:var(--ink)}
+/* tabs / sidebar */
+.tabbar{gap:8px}
+.tab{background:#141414;border:1px solid var(--line);color:var(--muted);border-radius:999px;
+  padding:13px 20px;min-height:50px;display:inline-flex;align-items:center;gap:10px}
+.tab:hover{color:#fff;border-color:#444}
+.tab.active{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+.tab .tab-ico{font-size:17px;line-height:1;width:20px;text-align:center;flex:none}
+@media(min-width:1024px){
+  body.logged-in .wrap{max-width:1540px;padding-left:276px}
+  body.logged-in .tabbar{position:fixed;left:0;top:0;bottom:0;width:240px;z-index:60;
+    flex-direction:column;align-items:stretch;gap:8px;margin:0;padding:104px 18px 22px;
+    background:#0D0D0D;border-right:1px solid var(--line);overflow-y:auto}
+  body.logged-in .tabbar::before{content:"D  Design360n";position:absolute;top:34px;left:24px;
+    font-size:19px;font-weight:850;color:#fff;letter-spacing:-.01em}
+  body.logged-in .tabbar::after{content:"Admin panel";position:absolute;top:62px;left:24px;
+    font-size:13px;color:var(--muted)}
+  body.logged-in .tab{justify-content:flex-start;border-radius:14px;padding:14px 16px;min-height:52px}
+  body.logged-in .tabbar .spacer{flex:1}
+  body.logged-in .tabbar .btn{width:100%}
+}
+@media(max-width:1023px){
+  .tabbar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+  .tab{flex:none}
+  .tabbar .spacer{display:none}
+  .tabbar .btn{flex:none}
+}
+/* overview */
+.ov-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}
+.ov-card{background:var(--light);color:var(--ink);border:none;border-radius:22px;padding:24px;
+  text-align:left;font:inherit;cursor:pointer;display:block;width:100%}
+.ov-card:hover{outline:3px solid var(--mint);outline-offset:2px}
+.ov-ico{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;
+  border-radius:14px;background:var(--mint);color:var(--ink);font-size:21px;font-weight:900}
+.ov-num{display:block;font-size:42px;font-weight:850;line-height:1.1;margin-top:14px;letter-spacing:-.02em}
+.ov-label{display:block;font-weight:800;font-size:16px;margin-top:2px}
+.ov-sub{display:block;color:#4A5A52;font-size:14px;margin-top:4px}
+.ov-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.ov-attention{margin-top:24px;background:#141414;border:1px solid var(--line);
+  border-radius:18px;padding:20px 22px}
+.ov-attention h3{margin:0 0 10px;font-size:17px}
+.ov-attention ul{margin:0;padding-left:20px;color:var(--muted)}
+.ov-attention li{margin:6px 0}
+.ov-attention b{color:#fff}
+@media(max-width:900px){.ov-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.ov-grid{grid-template-columns:1fr}.card{padding:22px 18px}}
+/* manager rows / workspace on dark */
+.mgr-row{background:#161616;border:1px solid var(--line);border-radius:18px;padding:20px}
+.mgr-badge{background:var(--accent-soft);color:var(--mint)}
+.mgr-badge.off{background:#262626;color:var(--muted)}
+.mgr-badge.wait{background:#3A2E12;color:#FFC95E}
+.mgr-badge.review{background:rgba(95,232,184,.18);color:var(--mint)}
+.mgr-code{background:var(--mint);color:var(--ink)}
+.ow-thread{background:#0F0F0F;border-color:var(--line)}
+.ow-msg.buyer{background:#fff;color:var(--ink);border-color:#fff}
+.ow-msg.seller{background:#222;color:var(--text);border-color:#333}
+.ow-msg.delivery{background:rgba(95,232,184,.13);border-color:var(--mint);color:var(--text)}
+.ow-meta{color:inherit;opacity:.72}
+.ow-deliver-row{background:var(--accent-soft);border-color:rgba(95,232,184,.35)}
+.ow-deliver-row span{color:#D8EDE2}
+.ow-file-btn[style]{background:var(--mint)!important;color:var(--ink)!important;border-color:var(--mint)!important}
+/* visual editor + misc dark */
+.ve-seg{background:#141414;border-color:var(--line)}
+.ve-seg button{background:#141414;color:var(--muted);min-height:48px}
+.ve-seg button.active{background:var(--mint);color:var(--ink)}
+.ve-toggle{background:#141414;border-color:var(--line);color:var(--text);min-height:44px}
+.ve-frame-wrap{background:#0D0D0D;border-color:var(--line)}
+.ve-popup{background:#161616;color:var(--text);border:1px solid var(--line);border-radius:20px}
+.ve-popup p{color:var(--muted)}
+.ve-toast{background:var(--mint);color:var(--ink);font-weight:800}
+.preset-btn{background:#141414;border-color:var(--line);color:var(--text);min-height:48px}
+.preset-btn:hover{background:var(--accent-soft);border-color:var(--mint)}
+.content-key small{color:var(--muted)}
+footer{color:var(--muted)}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 </style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="favicon.svg">
@@ -118,7 +260,7 @@ a{color:var(--teal)}
 <div class="wrap">
 <header>
   <h1>Design360n <span>Admin</span></h1>
-  <p class="lede">Edit your website like WordPress: click things in the Visual Editor, manage products, or change any text. Everything saves to the live site right away.</p>
+  <p class="lede">Your orders, payments, messages and website — all in one place. Everything saves to the live site right away.</p>
 </header>
 
 <!-- Login: the Admin Key is checked with the server and kept only for this tab's session -->
@@ -134,16 +276,58 @@ a{color:var(--teal)}
 </section>
 
 <nav class="tabbar hidden" id="tabBar" aria-label="Dashboard sections">
-  <button class="tab active" type="button" data-tab="visual">Visual Editor</button>
-  <button class="tab" type="button" data-tab="products">Products</button>
-  <button class="tab" type="button" data-tab="content">Site Content</button>
-  <button class="tab" type="button" data-tab="reviews">Reviews</button>
-  <button class="tab" type="button" data-tab="orders">Orders</button>
-  <button class="tab" type="button" data-tab="messages">Messages</button>
+  <button class="tab active" type="button" data-tab="overview"><span class="tab-ico">⌂</span>Overview</button>
+  <button class="tab" type="button" data-tab="orders"><span class="tab-ico">▤</span>Orders</button>
+  <button class="tab" type="button" data-tab="messages"><span class="tab-ico">✉</span>Messages</button>
+  <button class="tab" type="button" data-tab="reviews"><span class="tab-ico">★</span>Reviews</button>
+  <button class="tab" type="button" data-tab="visual"><span class="tab-ico">✎</span>Visual Editor</button>
+  <button class="tab" type="button" data-tab="products"><span class="tab-ico">▦</span>Products</button>
+  <button class="tab" type="button" data-tab="content"><span class="tab-ico">Aa</span>Site Content</button>
   <span class="spacer"></span>
   <a class="btn ghost" id="sheetLink" href="https://docs.google.com/spreadsheets/d/1t0fu3amLtxpq_Rb3CnAfebd-rkOkI6_RWf4j0EdlAsk/edit" target="_blank" rel="noopener">Open Google Sheet</a>
   <button class="btn ghost" id="logoutBtn" type="button">Logout</button>
 </nav>
+
+<section class="card hidden" id="overviewBox">
+  <h2>Overview</h2>
+  <p class="lede">Tap a card to go straight there.</p>
+  <div class="ov-grid">
+    <button class="ov-card" type="button" data-go="orders">
+      <span class="ov-ico">▤</span>
+      <span class="ov-num" id="ovNewOrders">—</span>
+      <span class="ov-label">New design orders</span>
+      <span class="ov-sub" id="ovOrdersSub">Loading…</span>
+    </button>
+    <button class="ov-card" type="button" data-go="orders">
+      <span class="ov-ico">৳</span>
+      <span class="ov-num" id="ovPendingPay">—</span>
+      <span class="ov-label">Payments to check</span>
+      <span class="ov-sub" id="ovPaySub">Loading…</span>
+    </button>
+    <button class="ov-card" type="button" data-go="messages">
+      <span class="ov-ico">✉</span>
+      <span class="ov-num" id="ovMessages">—</span>
+      <span class="ov-label">Website messages</span>
+      <span class="ov-sub">From the chat on your site</span>
+    </button>
+    <button class="ov-card" type="button" data-go="reviews">
+      <span class="ov-ico">★</span>
+      <span class="ov-num" id="ovReviews">—</span>
+      <span class="ov-label">Reviews</span>
+      <span class="ov-sub" id="ovReviewsSub">Loading…</span>
+    </button>
+  </div>
+  <div class="ov-attention">
+    <h3>Needs your attention</h3>
+    <ul id="ovAttention"><li>Loading…</li></ul>
+  </div>
+  <div class="ov-actions">
+    <button class="btn" type="button" data-go="visual">✎ Edit website</button>
+    <button class="btn ghost" type="button" id="ovRefresh">↻ Refresh numbers</button>
+    <a class="btn ghost" href="./" target="_blank" rel="noopener">View live website</a>
+  </div>
+  <p class="status" id="overviewStatus" role="status"></p>
+</section>
 
 <section class="card hidden" id="visualBox">
   <div class="ve-toolbar">
@@ -240,7 +424,7 @@ a{color:var(--teal)}
   <p class="status" id="ordersStatus" role="status"></p>
   <div id="ordersList"></div>
   <h2 style="margin-top:34px">Design orders</h2>
-  <p class="lede">Clients who ordered a design package on the website. Change the status as you work: <b>New → In progress → In review → Done</b>, and write a progress note — the client sees both when they track their order with their code. It saves right away.</p>
+  <p class="lede">Clients who ordered a design package on the website. Open an order's <b>Workspace</b> to chat with the client, send files/images and <b>Deliver work</b> — the client sees and downloads everything on the website with their tracking code. Status and progress note also show on their tracking page.</p>
   <div class="row"><button class="btn ghost" id="reloadServiceOrdersBtn" type="button">Reload</button></div>
   <p class="status" id="serviceOrdersStatus" role="status"></p>
   <div id="serviceOrdersList"></div>
@@ -359,15 +543,69 @@ function loadProducts(){
 }
 function showDash(){
   loginBox.classList.add("hidden");
+  document.body.classList.add("logged-in");
   document.getElementById("tabBar").classList.remove("hidden");
-  switchTab("visual");
+  switchTab("overview");
   loadProducts();
   loadContent();
+  loadOverview();
 }
+function loadOverview(){
+  var status = document.getElementById("overviewStatus");
+  function num(id, v){ var el = document.getElementById(id); if (el) el.textContent = v; }
+  function sub(id, v){ var el = document.getElementById(id); if (el) el.textContent = v; }
+  var attention = [];
+  var jobs = [
+    adminPost({ action: "adminServiceOrders" }).then(function(d){
+      var list = d.orders || [];
+      var fresh = list.filter(function(o){ return (o.status || "New") === "New"; }).length;
+      var pending = list.filter(function(o){ return o.paymentStatus === "Pending verification"; }).length;
+      var unpaid = list.filter(function(o){ return (o.paymentStatus || "Unpaid") === "Unpaid"; }).length;
+      var clientWrote = list.filter(function(o){ return o.lastFrom === "buyer"; }).length;
+      num("ovNewOrders", fresh);
+      sub("ovOrdersSub", list.length + (list.length === 1 ? " design order in total" : " design orders in total"));
+      num("ovPendingPay", pending);
+      sub("ovPaySub", unpaid ? unpaid + " unpaid · tap to check payments" : "Tap to check payments");
+      if (fresh) attention.push("<b>" + fresh + " new design order" + (fresh > 1 ? "s" : "") + "</b> waiting — open Orders.");
+      if (pending) attention.push("<b>" + pending + " payment" + (pending > 1 ? "s" : "") + "</b> to verify, then press Mark paid.");
+      if (clientWrote) attention.push("<b>" + clientWrote + " client" + (clientWrote > 1 ? "s" : "") + "</b> wrote last in their order workspace.");
+    }).catch(function(){ num("ovNewOrders", "—"); num("ovPendingPay", "—"); }),
+    adminPost({ action: "adminOrders" }).then(function(d){
+      var waiting = (d.orders || []).filter(function(o){
+        return String(o.status).toUpperCase() !== "SENT"; }).length;
+      if (waiting) attention.push("<b>" + waiting + " product order" + (waiting > 1 ? "s" : "") +
+        "</b> waiting for approval — license key + file email on approve.");
+    }).catch(function(){}),
+    adminPost({ action: "adminMessages" }).then(function(d){
+      num("ovMessages", (d.messages || []).length);
+    }).catch(function(){ num("ovMessages", "—"); }),
+    adminPost({ action: "adminReviews" }).then(function(d){
+      var list = d.reviews || [];
+      num("ovReviews", list.length);
+      if (list.length) {
+        var avg = list.reduce(function(a, r){ return a + (parseInt(r.rating, 10) || 0); }, 0) / list.length;
+        sub("ovReviewsSub", "Average " + avg.toFixed(1) + " / 5");
+      } else sub("ovReviewsSub", "No reviews yet");
+    }).catch(function(){ num("ovReviews", "—"); })
+  ];
+  return Promise.all(jobs).then(function(){
+    var ul = document.getElementById("ovAttention");
+    if (ul) ul.innerHTML = attention.length
+      ? attention.map(function(t){ return "<li>" + t + "</li>"; }).join("")
+      : "<li>All clear — nothing waiting right now.</li>";
+    if (status) setStatus(status, "", "");
+  });
+}
+document.addEventListener("click", function(e){
+  var card = e.target.closest ? e.target.closest("[data-go]") : null;
+  if (card) switchTab(card.getAttribute("data-go"));
+  if (e.target && e.target.id === "ovRefresh") loadOverview();
+});
 function switchTab(name){
   document.querySelectorAll("#tabBar .tab").forEach(function(t){
     t.classList.toggle("active", t.getAttribute("data-tab") === name);
   });
+  document.getElementById("overviewBox").classList.toggle("hidden", name !== "overview");
   document.getElementById("visualBox").classList.toggle("hidden", name !== "visual");
   dashBox.classList.toggle("hidden", name !== "products");
   contentBox.classList.toggle("hidden", name !== "content");
@@ -1543,6 +1781,164 @@ document.getElementById("reloadOrdersBtn").addEventListener("click", loadOrders)
 /* ---- Design (service) orders ---- */
 var serviceOrdersStatus = document.getElementById("serviceOrdersStatus");
 var serviceOrdersList = document.getElementById("serviceOrdersList");
+function owDriveId(url){
+  var m = String(url || "").match(/\/file\/d\/([A-Za-z0-9_-]+)/) ||
+          String(url || "").match(/[?&]id=([A-Za-z0-9_-]+)/);
+  return m ? m[1] : "";
+}
+function owIsImage(name){ return /\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(String(name || "")); }
+function owAdminMsgHtml(m){
+  var from = m.from === "seller" ? "seller" : "buyer";
+  var delivery = from === "seller" && String(m.message || "").indexOf("Work delivered") === 0;
+  var html = '<div class="ow-msg ' + from + (delivery ? " delivery" : "") + '">' +
+    '<div class="ow-meta"><span>' + (from === "seller" ? "You" : "Client") + '</span>' +
+    (delivery ? '<span class="ow-badge">✓ Delivery</span>' : '') +
+    (m.date ? '<span>' + esc(m.date) + '</span>' : '') + '</div>';
+  if (m.message) html += '<div class="ow-text">' + esc(m.message) + '</div>';
+  if (m.fileUrl && /^https:\/\/drive\.google\.com\//.test(m.fileUrl)) {
+    var id = owDriveId(m.fileUrl);
+    if (id && owIsImage(m.fileName)) {
+      html += '<a class="ow-img" href="' + esc(m.fileUrl) + '" target="_blank" rel="noopener">' +
+        '<img loading="lazy" alt="' + esc(m.fileName || "Image") +
+        '" src="https://drive.google.com/thumbnail?id=' + id + '&sz=w800"></a>';
+    }
+    html += '<div class="ow-file"><span class="ow-file-name">' + esc(m.fileName || "File") + '</span>' +
+      (id ? '<a class="ow-dl" href="https://drive.google.com/uc?export=download&id=' + id +
+            '" target="_blank" rel="noopener">Download</a>' : '') +
+      '<a class="ow-dl" href="' + esc(m.fileUrl) + '" target="_blank" rel="noopener">Open</a></div>';
+  }
+  return html + '</div>';
+}
+function owRenderThread(box, list){
+  var thread = box.querySelector("[data-ow-thread]");
+  if (!thread) return;
+  if (!list || !list.length) {
+    thread.innerHTML = '<p class="ow-empty">No messages yet. Reply here, send a file/image, ' +
+      'or deliver the finished work — the client sees it all on the website.</p>';
+    return;
+  }
+  thread.innerHTML = list.map(owAdminMsgHtml).join("");
+  thread.scrollTop = thread.scrollHeight;
+}
+function owLoadThread(box, o){
+  return adminPost({ action: "adminOrderMessages", code: o.code }).then(function(d){
+    owRenderThread(box, d.messages || []);
+    return d;
+  });
+}
+function owReadFile(file){
+  return new Promise(function(resolve, reject){
+    if (file.size > 25 * 1024 * 1024) { reject(new Error("File too large (max 25MB).")); return; }
+    var reader = new FileReader();
+    reader.onload = function(){ resolve(String(reader.result || "")); };
+    reader.onerror = function(){ reject(new Error("That file could not be read.")); };
+    reader.readAsDataURL(file);
+  });
+}
+function owBuildWorkspace(div, o){
+  var box = document.createElement("div");
+  box.className = "ow-admin";
+  box.hidden = true;
+  if (!o.code) {
+    box.innerHTML = '<p class="lede">This order has no tracking code (placed before tracking existed), ' +
+      'so there is no client workspace for it. Use WhatsApp/email for this one.</p>';
+    div.appendChild(box);
+    return box;
+  }
+  box.innerHTML =
+    '<div class="ow-admin-head"><b>Order workspace — ' + esc(o.code) + '</b>' +
+    '<span>Chat + files for this order. The client sees this on the website.</span>' +
+    '<button class="btn ghost" type="button" data-ow-refresh>↻ Refresh</button></div>' +
+    '<div class="ow-thread" data-ow-thread><p class="ow-empty">Loading thread…</p></div>' +
+    '<textarea class="ow-reply" data-ow-reply maxlength="2000" rows="2" ' +
+    'placeholder="Reply to ' + esc(o.name) + '…" aria-label="Reply to client"></textarea>' +
+    '<div class="ow-actions">' +
+      '<button class="btn" type="button" data-ow-send>Send message</button>' +
+      '<label class="ow-file-btn">Send file / image' +
+      '<input type="file" data-ow-file hidden></label>' +
+    '</div>' +
+    '<div class="ow-deliver-row">' +
+      '<span><b>Deliver work:</b> upload the finished design — the client gets it in this ' +
+      'thread to preview + download, and the order moves to the status you pick.</span>' +
+      '<select data-ow-deliver-status aria-label="Status after delivery">' +
+      '<option>In review</option><option>Done</option></select>' +
+      '<label class="ow-file-btn" style="background:var(--mint);color:#fff;border-color:var(--mint)">' +
+      'Deliver work<input type="file" data-ow-deliver-file hidden></label>' +
+    '</div>';
+  div.appendChild(box);
+  var replyEl = box.querySelector("[data-ow-reply]");
+  function busy(btn, label){
+    if (btn) { btn.disabled = true; btn.dataset.old = btn.textContent; btn.textContent = label; }
+  }
+  function unbusy(btn){
+    if (btn) { btn.disabled = false; if (btn.dataset.old) btn.textContent = btn.dataset.old; }
+  }
+  box.querySelector("[data-ow-refresh]").addEventListener("click", function(){
+    var btn = this; busy(btn, "Refreshing…");
+    owLoadThread(box, o).catch(function(err){
+      setStatus(serviceOrdersStatus, err.message, "err");
+    }).then(function(){ unbusy(btn); });
+  });
+  box.querySelector("[data-ow-send]").addEventListener("click", function(){
+    var btn = this;
+    var text = replyEl.value.trim();
+    if (!text) { setStatus(serviceOrdersStatus, "Write a reply first.", "err"); return; }
+    busy(btn, "Sending…");
+    adminPost({ action: "adminOrderMessage", code: o.code, message: text })
+      .then(function(){
+        replyEl.value = "";
+        setStatus(serviceOrdersStatus, "Reply sent ✓ — " + o.name + " sees it in their order workspace.", "ok");
+        return owLoadThread(box, o);
+      })
+      .catch(function(err){ setStatus(serviceOrdersStatus, err.message, "err"); })
+      .then(function(){ unbusy(btn); });
+  });
+  box.querySelector("[data-ow-file]").addEventListener("change", function(){
+    var input = this;
+    var file = input.files && input.files[0];
+    if (!file) return;
+    setStatus(serviceOrdersStatus, "Uploading " + file.name + "…", "info");
+    owReadFile(file).then(function(dataUrl){
+      return adminPost({ action: "adminOrderMessage", code: o.code,
+        message: replyEl.value.trim(), filename: file.name, data: dataUrl });
+    }).then(function(){
+      replyEl.value = ""; input.value = "";
+      setStatus(serviceOrdersStatus, "File sent ✓ — " + o.name + " can preview + download it on the website.", "ok");
+      return owLoadThread(box, o);
+    }).catch(function(err){
+      input.value = "";
+      setStatus(serviceOrdersStatus, err.message, "err");
+    });
+  });
+  box.querySelector("[data-ow-deliver-file]").addEventListener("change", function(){
+    var input = this;
+    var file = input.files && input.files[0];
+    if (!file) return;
+    var status = box.querySelector("[data-ow-deliver-status]").value;
+    if (!confirm("Deliver \"" + file.name + "\" to " + o.name + "?\n\n" +
+        "The client will see it in their order workspace to preview + download, " +
+        "and the order will move to \"" + status + "\".")) { input.value = ""; return; }
+    setStatus(serviceOrdersStatus, "Delivering " + file.name + "…", "info");
+    owReadFile(file).then(function(dataUrl){
+      return adminPost({ action: "adminDeliverFile", code: o.code, status: status,
+        message: replyEl.value.trim(), filename: file.name, data: dataUrl });
+    }).then(function(res){
+      replyEl.value = ""; input.value = "";
+      var sel = div.querySelector("[data-so-status]");
+      if (sel) sel.value = res.status || status;
+      var badge = div.querySelector(".mgr-badge");
+      if (badge) badge.textContent = res.status || status;
+      setStatus(serviceOrdersStatus, "Delivered ✓ — " + o.name +
+        " can preview + download the work on the website. Order is now \"" +
+        (res.status || status) + "\".", "ok");
+      return owLoadThread(box, o);
+    }).catch(function(err){
+      input.value = "";
+      setStatus(serviceOrdersStatus, err.message, "err");
+    });
+  });
+  return box;
+}
 function loadServiceOrders(){
   setStatus(serviceOrdersStatus, "Loading design orders…", "info");
   return adminPost({ action: "adminServiceOrders" }).then(function(d){
@@ -1553,7 +1949,7 @@ function loadServiceOrders(){
     }
     list.forEach(function(o){
       var div = document.createElement("div");
-      div.className = "mgr-row";
+      div.className = "mgr-row so-order";
       var badgeClass = o.status === "Done" ? "" :
         (o.status === "In review" ? " review" :
         (o.status === "In progress" ? " wait" : " off"));
@@ -1563,13 +1959,28 @@ function loadServiceOrders(){
         (o.code ? '<span class="mgr-code">' + esc(o.code) + '</span>' : '') +
         '<div class="mgr-meta">' + esc(o.date) + ' · ' + esc(o.contact) +
         (o.deadline ? ' · Deadline: ' + esc(o.deadline) : '') + '</div>' +
+        '<div class="mgr-meta">Payment: ' +
+        '<span class="mgr-badge' +
+        ((o.paymentStatus || "Unpaid") === "Paid" ? "" :
+         ((o.paymentStatus || "Unpaid") === "Pending verification" ? " wait" : " off")) +
+        '">' + esc(o.paymentStatus || "Unpaid") + '</span>' +
+        (o.paymentMethod ? ' · ' + esc(o.paymentMethod) : '') +
+        (o.amount ? ' · ' + esc(o.amount) : '') +
+        (o.trxId ? ' · TrxID <b>' + esc(o.trxId) + '</b>' : '') +
+        ((o.paymentStatus || "Unpaid") !== "Paid" && o.code
+          ? ' <button class="btn ghost" type="button" data-so-mark-paid ' +
+            'style="padding:5px 14px;font-size:13.5px;margin-left:6px">Mark paid</button>'
+          : '') +
+        '</div>' +
         '<p class="mgr-text">' + esc(o.details) + '</p>' +
         '<div class="mgr-progress-label">Progress note (client sees this when tracking)</div>' +
         '<div class="mgr-progress"><input type="text" data-so-progress maxlength="500" ' +
         'placeholder="e.g. First draft ready — sent on WhatsApp for your feedback" value="' +
         esc(o.progress || "") + '">' +
         '<button class="btn ghost" type="button" data-so-save-note>Save note</button></div></div>' +
-        '<div class="mgr-actions"><select data-so-status aria-label="Order status" style="width:auto">' +
+        '<div class="mgr-actions"><button class="btn ghost" type="button" data-so-workspace>' +
+        'Workspace' + (o.messageCount ? ' (' + o.messageCount + ')' : '') + '</button>' +
+        '<select data-so-status aria-label="Order status" style="width:auto">' +
         ["New", "In progress", "In review", "Done"].map(function(st){
           return '<option' + (st === o.status ? ' selected' : '') + '>' + st + '</option>';
         }).join("") + '</select></div>';
@@ -1597,6 +2008,52 @@ function loadServiceOrders(){
         saveOrder(status, note,
           "Progress note saved ✓ — " + o.name + " sees it on the tracking page.")
           .catch(function(err){ btn.disabled = false; setStatus(serviceOrdersStatus, err.message, "err"); });
+      });
+      var markPaidBtn = div.querySelector("[data-so-mark-paid]");
+      if (markPaidBtn) markPaidBtn.addEventListener("click", function(){
+        if (!confirm("Mark " + o.name + "'s order as PAID?\n\n" +
+            (o.paymentMethod || "") + (o.amount ? " " + o.amount : "") +
+            (o.trxId ? " · TrxID " + o.trxId : "") +
+            "\n\nCheck the payment arrived first — the client will see \"Paid\" when tracking.")) return;
+        markPaidBtn.disabled = true;
+        markPaidBtn.textContent = "Saving…";
+        adminPost({ action: "adminMarkPaid", code: o.code })
+          .then(function(){
+            setStatus(serviceOrdersStatus,
+              "Marked paid ✓ — " + o.name + " sees \"Paid\" on their tracking page.", "ok");
+            loadServiceOrders();
+          })
+          .catch(function(err){
+            markPaidBtn.disabled = false;
+            markPaidBtn.textContent = "Mark paid";
+            setStatus(serviceOrdersStatus, err.message, "err");
+          });
+      });
+      var owBox = owBuildWorkspace(div, o);
+      var owLoaded = false;
+      div.querySelector("[data-so-workspace]").addEventListener("click", function(){
+        var btn = this;
+        owBox.hidden = !owBox.hidden;
+        btn.textContent = owBox.hidden
+          ? 'Workspace' + (o.messageCount ? ' (' + o.messageCount + ')' : '')
+          : 'Close workspace';
+        if (!owBox.hidden && o.code) {
+          if (!owLoaded) {
+            owLoaded = true;
+            owLoadThread(owBox, o).catch(function(err){
+              setStatus(serviceOrdersStatus, err.message, "err");
+            });
+          }
+          if (div._owTimer) clearInterval(div._owTimer);
+          div._owTimer = setInterval(function(){
+            if (!document.contains(div) || owBox.hidden) {
+              clearInterval(div._owTimer); div._owTimer = null; return;
+            }
+            if (!document.hidden) owLoadThread(owBox, o).catch(function(){});
+          }, 25000);
+        } else if (div._owTimer) {
+          clearInterval(div._owTimer); div._owTimer = null;
+        }
       });
       serviceOrdersList.appendChild(div);
     });
