@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,23 +37,30 @@ td .vis{width:auto}
 .hidden{display:none}
 footer{color:var(--muted);font-size:14px;padding:8px 0 40px}
 a{color:var(--mint)}
+.upload-btn{display:inline-block;margin-top:8px;background:transparent;color:var(--mint);border:1px solid var(--mint);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer}
+.upload-btn:hover{background:rgba(111,232,192,.1)}
+.thumb{display:block;max-width:140px;max-height:100px;border-radius:10px;margin-top:8px;object-fit:cover}
+.content-section{margin:22px 0 4px;color:var(--mint);font-size:17px;text-transform:capitalize}
+.content-row{display:grid;grid-template-columns:250px 1fr;gap:14px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}
+.content-key{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--muted);padding-top:10px;word-break:break-all}
+@media(max-width:700px){.content-row{grid-template-columns:1fr}.content-key{padding-top:0}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <h1>Design360n <span>Admin</span></h1>
-  <p class="lede">From this dashboard you can add, edit and delete the website's products (Extensions). Save, and the live site updates right away.</p>
+  <p class="lede">From this dashboard you can edit everything on the website — products, every text, and the theme colours. Save, and the live site updates right away.</p>
 </header>
 
-<!-- Login: Admin Key sudhu ei browser-er localStorage-e thake, kothao pathano hoy na chhara save request-e -->
+<!-- Login: the Admin Key is checked with the server and kept only for this tab's session -->
 <section class="card" id="loginBox">
   <h2>Enter Admin Key</h2>
   <p class="lede">The key is set as <b>ADMIN_KEY</b> in the Apps Script project's Script Properties. Enter it here and it stays only in this browser.</p>
   <label for="adminKey">Admin Key *</label>
   <input id="adminKey" type="password" autocomplete="off" placeholder="Admin Key">
   <div class="row">
-    <button class="btn" id="loginBtn" type="button">Dashboard khulun &rarr;</button>
+    <button class="btn" id="loginBtn" type="button">Open dashboard &rarr;</button>
   </div>
   <p class="status" id="loginStatus" role="status"></p>
 </section>
@@ -62,8 +69,8 @@ a{color:var(--mint)}
   <div class="row" style="margin-top:0;justify-content:space-between">
     <h2>Products</h2>
     <div class="row" style="margin-top:0">
-      <a class="btn ghost" id="sheetLink" href="https://docs.google.com/spreadsheets/d/1t0fu3amLtxpq_Rb3CnAfebd-rkOkI6_RWf4j0EdlAsk/edit" target="_blank" rel="noopener">Google Sheet khulun</a>
-      <button class="btn ghost" id="logoutBtn" type="button">Logout (Key muchun)</button>
+      <a class="btn ghost" id="sheetLink" href="https://docs.google.com/spreadsheets/d/1t0fu3amLtxpq_Rb3CnAfebd-rkOkI6_RWf4j0EdlAsk/edit" target="_blank" rel="noopener">Open Google Sheet</a>
+      <button class="btn ghost" id="logoutBtn" type="button">Logout (Clear key)</button>
     </div>
   </div>
   <div class="note" style="margin-top:16px">
@@ -86,6 +93,26 @@ a{color:var(--mint)}
   <p class="status" id="dashStatus" role="status"></p>
 </section>
 
+<section class="card hidden" id="contentBox">
+  <h2>Site Content</h2>
+  <div class="note" style="margin-top:16px">
+    <b>Every text on the homepage is here.</b> Edit a value and press <b>Save all content</b> — the live site picks it up on the next load. Theme colours are under <b>theme</b>. The two values with HTML tags (buy.pay_method_intro and buy.pay_instruction_template) keep the bold parts; {method} and {number} are filled in automatically.
+  </div>
+  <div id="contentGroups"></div>
+  <div class="row">
+    <button class="btn" id="saveContentBtn" type="button">Save all content</button>
+    <button class="btn ghost" id="reloadContentBtn" type="button">Reload</button>
+  </div>
+  <p class="status" id="contentStatus" role="status"></p>
+  <h3 style="margin-top:24px">Add a content row</h3>
+  <div class="row">
+    <input id="newSection" placeholder="Section (e.g. hero)" style="max-width:180px">
+    <input id="newKey" placeholder="Key (e.g. heading)" style="max-width:180px">
+    <input id="newValue" placeholder="Value" style="flex:1;min-width:200px">
+    <button class="btn ghost" id="addContentBtn" type="button">+ Add row</button>
+  </div>
+</section>
+
 <footer><a href="/">← Back to website</a> · This admin page does not appear in search engines (noindex).</footer>
 </div>
 
@@ -100,8 +127,26 @@ var dashBox = document.getElementById("dashBox");
 var loginStatus = document.getElementById("loginStatus");
 var dashStatus = document.getElementById("dashStatus");
 var prodBody = document.getElementById("prodBody");
+var contentBox = document.getElementById("contentBox");
+var contentGroups = document.getElementById("contentGroups");
+var contentStatus = document.getElementById("contentStatus");
+var contentRows = [];
 
-function getKey(){ try { return localStorage.getItem(KEY_STORE) || ""; } catch(e){ return ""; } }
+function getKey(){ try { return sessionStorage.getItem(KEY_STORE) || ""; } catch(e){ return ""; } }
+function setKey(k){ try { sessionStorage.setItem(KEY_STORE, k); } catch(e){} }
+function clearKey(){
+  try { sessionStorage.removeItem(KEY_STORE); } catch(e){}
+  try { localStorage.removeItem(KEY_STORE); } catch(e){}
+}
+clearKey._legacy = true;
+try { localStorage.removeItem(KEY_STORE); } catch(e){} // old "remember me" key: always ask again
+function verifyKey(key){
+  return fetch(EXEC_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify({ action: "adminVerify", key: key })
+  }).then(function(r){ return r.json(); });
+}
 function esc(s){
   return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
@@ -117,7 +162,9 @@ function rowHtml(p){
     + "<td><input data-f=\"price\" value=\"" + esc(p.price) + "\" placeholder=\"100\"></td>"
     + "<td><input data-f=\"priceLabel\" value=\"" + esc(p.priceLabel) + "\" placeholder=\"৳100/month\"></td>"
     + "<td><textarea data-f=\"description\" placeholder=\"Short description\">" + esc(p.description) + "</textarea></td>"
-    + "<td><input data-f=\"imageUrl\" value=\"" + esc(p.imageUrl) + "\" placeholder=\"https://…\"></td>"
+    + "<td><input data-f=\"imageUrl\" value=\"" + esc(p.imageUrl) + "\" placeholder=\"https://…\">"
+    + "<label class=\"upload-btn\">Upload image<input type=\"file\" accept=\"image/*\" data-upload hidden></label>"
+    + "<img class=\"thumb\" alt=\"\"" + (p.imageUrl ? " src=\"" + esc(p.imageUrl) + "\"" : " hidden") + "></td>"
     + "<td><input class=\"vis\" type=\"checkbox\" data-f=\"visible\"" + (p.visible === false ? "" : " checked") + "></td>"
     + "<td><input data-f=\"sortOrder\" type=\"number\" value=\"" + esc(p.sortOrder == null ? "" : p.sortOrder) + "\" style=\"width:70px\"></td>"
     + "<td><button class=\"btn danger\" type=\"button\" data-act=\"del\">Delete</button></td>";
@@ -152,7 +199,7 @@ function loadProducts(){
   return fetch(EXEC_URL + "?action=products", { cache: "no-store" })
     .then(function(r){ return r.json(); })
     .then(function(d){
-      if (!d || !d.ok) throw new Error((d && d.error) || "Load hoy ni");
+      if (!d || !d.ok) throw new Error((d && d.error) || "Could not load products.");
       render(d.products || []);
       setStatus(dashStatus, (d.products || []).length + " products loaded.", "ok");
     })
@@ -164,18 +211,162 @@ function loadProducts(){
 function showDash(){
   loginBox.classList.add("hidden");
   dashBox.classList.remove("hidden");
+  contentBox.classList.remove("hidden");
   loadProducts();
+  loadContent();
 }
+
+
+/* Product image upload: read the file as base64, send it to Apps Script,
+   which saves it in Drive and returns a direct image URL for the row. */
+prodBody.addEventListener("change", function(e){
+  var input = e.target;
+  if (!input.hasAttribute || !input.hasAttribute("data-upload")) return;
+  var file = input.files && input.files[0];
+  if (!file) return;
+  var tr = input.closest("tr");
+  if (file.size > 5 * 1024 * 1024) {
+    setStatus(dashStatus, "Image too large (max 5MB).", "err");
+    input.value = "";
+    return;
+  }
+  var reader = new FileReader();
+  reader.onload = function(){
+    setStatus(dashStatus, "Uploading…", "info");
+    fetch(EXEC_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ action: "uploadImage", key: getKey(), filename: file.name, data: String(reader.result || "") })
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (d && d.ok && d.url) {
+        tr.querySelector("[data-f=\"imageUrl\"]").value = d.url;
+        var thumb = tr.querySelector(".thumb");
+        thumb.src = d.url;
+        thumb.hidden = false;
+        setStatus(dashStatus, "Image uploaded. Press Save all products to publish it.", "ok");
+      } else {
+        throw new Error((d && d.error) || "Upload failed.");
+      }
+    })
+    .catch(function(err){
+      setStatus(dashStatus, "Problem uploading: " + err.message + (err.message === "bad key" ? " — check that the Admin Key is correct." : ""), "err");
+    })
+    .finally(function(){ input.value = ""; });
+  };
+  reader.readAsDataURL(file);
+});
+
+/* Site Content: every homepage text + theme colours, grouped by section. */
+function renderContent(rows){
+  contentRows = rows;
+  contentGroups.innerHTML = "";
+  var currentSection = null;
+  rows.forEach(function(r, i){
+    if (r.section !== currentSection) {
+      currentSection = r.section;
+      var h = document.createElement("h3");
+      h.className = "content-section";
+      h.textContent = currentSection;
+      contentGroups.appendChild(h);
+    }
+    var longText = r.value.length > 80 || r.value.indexOf("<") >= 0;
+    var row = document.createElement("div");
+    row.className = "content-row";
+    row.innerHTML = "<div class=\"content-key\">" + esc(r.section + "." + r.key) + "</div>"
+      + (longText
+          ? "<textarea data-c=\"" + i + "\">" + esc(r.value) + "</textarea>"
+          : "<input data-c=\"" + i + "\" value=\"" + esc(r.value) + "\">");
+    contentGroups.appendChild(row);
+  });
+}
+function readContent(){
+  contentGroups.querySelectorAll("[data-c]").forEach(function(el){
+    contentRows[parseInt(el.getAttribute("data-c"), 10)].value = el.value;
+  });
+  return contentRows;
+}
+function loadContent(){
+  setStatus(contentStatus, "Loading content…", "info");
+  return fetch(EXEC_URL + "?action=content", { cache: "no-store" })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (!d || !d.ok) throw new Error((d && d.error) || "Could not load content.");
+      var rows = [];
+      Object.keys(d.content || {}).forEach(function(k){
+        var dot = k.indexOf(".");
+        rows.push({ section: k.slice(0, dot), key: k.slice(dot + 1), value: d.content[k] });
+      });
+      renderContent(rows);
+      setStatus(contentStatus, rows.length + " content values loaded.", "ok");
+    })
+    .catch(function(err){
+      setStatus(contentStatus, "Problem loading: " + err.message, "err");
+      renderContent([]);
+    });
+}
+document.getElementById("saveContentBtn").addEventListener("click", function(){
+  var btn = document.getElementById("saveContentBtn");
+  var rows = readContent();
+  btn.disabled = true;
+  setStatus(contentStatus, "Saving…", "info");
+  fetch(EXEC_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify({ action: "saveContent", key: getKey(), content: rows })
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(d){
+    if (d && d.ok) {
+      setStatus(contentStatus, "Saved! " + d.count + " content values are now live.", "ok");
+      loadContent();
+    } else {
+      throw new Error((d && d.error) || "Could not save content.");
+    }
+  })
+  .catch(function(err){
+    setStatus(contentStatus, "Problem saving: " + err.message + (err.message === "bad key" ? " — check that the Admin Key is correct." : ""), "err");
+  })
+  .finally(function(){ btn.disabled = false; });
+});
+document.getElementById("reloadContentBtn").addEventListener("click", loadContent);
+document.getElementById("addContentBtn").addEventListener("click", function(){
+  var section = document.getElementById("newSection").value.trim();
+  var key = document.getElementById("newKey").value.trim();
+  var value = document.getElementById("newValue").value;
+  if (!section || !key) { setStatus(contentStatus, "Section and Key are both needed for a new row.", "err"); return; }
+  var rows = readContent();
+  rows.push({ section: section, key: key, value: value });
+  renderContent(rows);
+  document.getElementById("newSection").value = "";
+  document.getElementById("newKey").value = "";
+  document.getElementById("newValue").value = "";
+  setStatus(contentStatus, "Row added. Press Save all content to publish it.", "ok");
+});
 
 document.getElementById("loginBtn").addEventListener("click", function(){
   var key = document.getElementById("adminKey").value.trim();
+  var btn = document.getElementById("loginBtn");
   if (!key) { setStatus(loginStatus, "Enter the Admin Key first.", "err"); return; }
-  try { localStorage.setItem(KEY_STORE, key); } catch(e){}
-  setStatus(loginStatus, "", "");
-  showDash();
+  btn.disabled = true;
+  setStatus(loginStatus, "Checking key…", "info");
+  verifyKey(key).then(function(d){
+    btn.disabled = false;
+    if (d && d.ok) {
+      setKey(key);
+      setStatus(loginStatus, "", "");
+      showDash();
+    } else {
+      setStatus(loginStatus, "Wrong Admin Key. Check it and try again.", "err");
+    }
+  }).catch(function(){
+    btn.disabled = false;
+    setStatus(loginStatus, "Could not reach the server. Check your connection and try again.", "err");
+  });
 });
 document.getElementById("logoutBtn").addEventListener("click", function(){
-  try { localStorage.removeItem(KEY_STORE); } catch(e){}
+  clearKey();
   location.reload();
 });
 document.getElementById("addBtn").addEventListener("click", function(){ addRow({ visible: true }); });
@@ -206,7 +397,7 @@ document.getElementById("saveBtn").addEventListener("click", function(){
       setStatus(dashStatus, "Saved! " + d.count + " products now show on the live site.", "ok");
       loadProducts();
     } else {
-      throw new Error((d && d.error) || "Save hoy ni");
+      throw new Error((d && d.error) || "Could not save products.");
     }
   })
   .catch(function(err){
@@ -216,7 +407,15 @@ document.getElementById("saveBtn").addEventListener("click", function(){
 });
 
 /* If the key was saved before, skip the login box and go straight to the dashboard. */
-if (getKey()) showDash();
+(function(){
+  var saved = getKey();
+  if (!saved) return;
+  setStatus(loginStatus, "Checking key…", "info");
+  verifyKey(saved).then(function(d){
+    if (d && d.ok) { setStatus(loginStatus, "", ""); showDash(); }
+    else { clearKey(); setStatus(loginStatus, "Session expired. Enter the Admin Key again.", "err"); }
+  }).catch(function(){ setStatus(loginStatus, "", ""); });
+})();
 </script>
 </body>
 </html>
