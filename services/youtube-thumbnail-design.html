@@ -318,6 +318,82 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;
   background:linear-gradient(90deg,var(--mint),var(--teal));
   box-shadow:0 4px 14px color-mix(in srgb,var(--teal) 40%,transparent)}
 
+
+/* ===== COLOUR VIBRANCY LAYER 2026-12-08 =====
+   Noyon: one-tone deep teal looked dead/dull and smoky ("mora colour,
+   dhoya dhoya"). Same one-tone family, now rich jewel-tone teal-green
+   with real saturation: vivid mint -> emerald -> aqua gradient washes,
+   saturated panels/cards, coloured glows. No white sections, no pure
+   black, no rainbow. Colour overrides only. */
+:root{
+  --v-base:#053B2E;--v-base2:#043026;--v-panel:#0A5C47;--v-panel2:#064434;
+  --v-card:linear-gradient(158deg,#0F7A5C 0%,#0A5C47 52%,#074A39 100%);
+  --v-card-soft:linear-gradient(158deg,#0C6B51,#084E3C);
+  --v-mint:#7CFFCB;--v-teal:#00D68F;--v-emerald:#00B873;--v-aqua:#2DD4EE;
+  --v-grad:linear-gradient(100deg,#8AFFD1 0%,#00E69A 48%,#00C2A8 100%);
+  --v-grad-bright:linear-gradient(100deg,#A7FFDC,#2BFFB0 45%,#00D9C0);
+  --v-text:#F4FFF9;--v-muted:#C9EDD9;--v-line:rgba(124,255,203,.34);
+  --v-glow:0 18px 48px rgba(0,214,143,.28);
+}
+body{color:var(--v-text);background:
+  radial-gradient(1100px 560px at 88% -4%,rgba(0,230,154,.34),transparent 62%),
+  radial-gradient(900px 520px at 0% 8%,rgba(45,212,238,.20),transparent 60%),
+  radial-gradient(1200px 760px at 50% 48%,rgba(0,184,115,.22),transparent 68%),
+  radial-gradient(900px 600px at 96% 92%,rgba(0,194,168,.24),transparent 62%),
+  linear-gradient(180deg,#07503F 0%,var(--v-base) 30%,var(--v-base2) 72%,#064233 100%)}
+::selection{background:rgba(0,230,154,.55);color:#03251B}
+header,.head{background:rgba(4,59,46,.82);border-color:var(--v-line);
+  box-shadow:0 14px 40px rgba(0,184,115,.22)}
+.logo-mark{background:var(--v-grad-bright);box-shadow:0 8px 24px rgba(0,230,154,.5)}
+.logo span{color:var(--v-mint)}
+.btn{background:var(--v-grad-bright);color:#04301F;
+  box-shadow:0 14px 34px rgba(0,230,154,.42),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn:hover{box-shadow:0 20px 44px rgba(0,230,154,.55),inset 0 1px 0 rgba(255,255,255,.6)}
+.eyebrow{color:#8AFFD1}
+main section .eyebrow,.hero .eyebrow{
+  background:linear-gradient(100deg,rgba(124,255,203,.26),rgba(45,212,238,.16));
+  border:1px solid rgba(124,255,203,.55);color:#9DFFD8;
+  box-shadow:0 8px 26px rgba(0,214,143,.28)}
+.eyebrow::before{background:var(--v-grad-bright);box-shadow:0 0 14px rgba(124,255,203,.9)}
+.accent{background:var(--v-grad-bright);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer{background:
+  radial-gradient(800px 380px at 12% -10%,rgba(167,255,220,.5),transparent 60%),
+  linear-gradient(115deg,#2BFFB0,#00D68F 48%,#00A98F)}
+
+.hero{color:var(--v-text);border:1px solid rgba(124,255,203,.45);
+  background:
+    radial-gradient(700px 440px at 98% -14%,rgba(45,212,238,.36),transparent 62%),
+    radial-gradient(600px 420px at -8% 112%,rgba(0,230,154,.42),transparent 62%),
+    linear-gradient(150deg,#0D6E54 0%,#07503F 58%,#05402F 100%);
+  box-shadow:0 36px 84px rgba(0,80,55,.5),0 0 70px rgba(0,214,143,.28),
+    inset 0 1px 0 rgba(220,255,238,.16)}
+.hero h1{color:var(--v-text)}
+.hero .lead,.lead{color:var(--v-muted)}
+.hero .crumbs,.crumbs{color:#A9DEC2}
+.hero .crumbs a,.crumbs a{color:#8AFFD1}
+.hero .btn.ghost,.btn.ghost{color:var(--v-text);border-color:rgba(124,255,203,.55);
+  background:rgba(124,255,203,.10)}
+.hero .btn.ghost:hover,.btn.ghost:hover{color:#04301F;background:var(--v-grad-bright);
+  box-shadow:0 16px 38px rgba(0,230,154,.5)}
+.card,.step,.faq-item,.drop,.preview{
+  background:var(--v-card);border:1px solid rgba(124,255,203,.36);color:var(--v-text);
+  box-shadow:inset 0 1px 0 rgba(220,255,238,.14),0 22px 50px rgba(0,70,50,.45),
+    0 10px 34px rgba(0,214,143,.16)}
+.card:hover,.faq-item:hover,.drop:hover{border-color:rgba(124,255,203,.72);
+  box-shadow:inset 0 1px 0 rgba(220,255,238,.18),0 30px 64px rgba(0,80,55,.5),
+    0 16px 48px rgba(0,230,154,.38)}
+.step b{color:var(--v-text)}
+.step p,.faq-item p,.hint,.drop small{color:var(--v-muted)}
+.tool-ico,.hero .tool-ico{color:#04301F;background:var(--v-grad-bright);
+  border:1px solid rgba(167,255,220,.7);box-shadow:0 12px 30px rgba(0,230,154,.45)}
+.other a{color:#8AFFD1;border-color:rgba(124,255,203,.45);
+  background:rgba(124,255,203,.10)}
+.other a:hover{background:var(--v-grad-bright);color:#04301F;
+  box-shadow:0 14px 34px rgba(0,230,154,.45)}
+.controls label{color:var(--v-muted)}
+.controls select,.controls input{background:#084E3C;
+  border:1px solid rgba(124,255,203,.42);color:var(--v-text)}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="apple-touch-icon" href="../favicon.svg">
