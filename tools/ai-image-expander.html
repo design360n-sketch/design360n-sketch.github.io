@@ -162,6 +162,72 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:30px 0;color:var
 .swatch{border:1px solid var(--line);border-radius:14px;height:92px;cursor:pointer;position:relative;padding:0;overflow:hidden;transition:transform .18s}.swatch:hover{transform:translateY(-2px)}
 .swatch span{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:800;padding:5px 4px}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+/* ===== PREMIUM UI LAYER 2026-12-08 (append-only, CMS-safe) ===== */
+:root{--glow:color-mix(in srgb,var(--teal) 38%,transparent);
+--mint-soft:color-mix(in srgb,var(--mint) 12%,transparent);
+--mint-line:color-mix(in srgb,var(--mint) 42%,transparent);
+--glass:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.018))}
+html{background:var(--bg)}
+::selection{background:var(--mint);color:var(--ink)}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
+body{background:
+ radial-gradient(900px 520px at 88% -8%,color-mix(in srgb,var(--teal) 16%,transparent),transparent 62%),
+ radial-gradient(720px 460px at -12% 26%,color-mix(in srgb,var(--mint) 8%,transparent),transparent 60%),
+ var(--bg)}
+header{background:color-mix(in srgb,var(--bg) 74%,transparent);backdrop-filter:blur(18px) saturate(1.5);
+-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.logo-mark{box-shadow:0 8px 24px var(--glow),inset 0 1px 0 rgba(255,255,255,.5);
+transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.logo:hover .logo-mark{transform:rotate(-7deg) scale(1.06)}
+nav a{border-radius:999px;padding:9px 15px;transition:color .25s,background .25s}
+nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.hero{padding:96px 0 34px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;
+border:1px solid var(--mint-line);background:var(--mint-soft);color:var(--mint);
+font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+box-shadow:0 0 24px color-mix(in srgb,var(--teal) 16%,transparent)}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);
+box-shadow:0 0 12px var(--mint);flex:none}
+h1{letter-spacing:-.035em}
+h1::after{content:"";display:block;width:88px;height:5px;border-radius:99px;margin-top:26px;
+background:linear-gradient(90deg,var(--mint),var(--teal));box-shadow:0 6px 22px var(--glow)}
+.lead{line-height:1.72}
+.btn{background:linear-gradient(135deg,var(--mint),var(--teal));
+box-shadow:0 12px 32px var(--glow),inset 0 1px 0 rgba(255,255,255,.55);
+transition:transform .25s cubic-bezier(.22,.61,.36,1),box-shadow .25s,filter .25s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 18px 42px var(--glow)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.ghost{background:rgba(255,255,255,.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.btn.ghost:hover{border-color:var(--mint-line);background:var(--mint-soft)}
+.card{background:var(--glass),var(--panel2);border-radius:26px;position:relative;overflow:hidden;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+transition:border-color .35s,transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s}
+.card:hover{border-color:var(--mint-line);transform:translateY(-5px);
+box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 44px color-mix(in srgb,var(--teal) 15%,transparent)}
+.step b{color:var(--mint)}
+ul.tick li::before{box-shadow:0 0 10px var(--mint)}
+.faq-item{transition:border-color .3s}
+.faq-item:hover{border-bottom-color:var(--mint-line)}
+.other a{transition:border-color .3s,transform .3s,background .3s,color .3s}
+.other a:hover{transform:translateY(-3px);background:var(--mint-soft);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.tool-ico{background:linear-gradient(145deg,color-mix(in srgb,var(--mint) 24%,transparent),color-mix(in srgb,var(--teal) 9%,transparent));
+border-color:var(--mint-line);box-shadow:0 10px 26px color-mix(in srgb,var(--teal) 22%,transparent)}
+.drop{transition:border-color .3s,background .3s,box-shadow .3s}
+.drop:hover{box-shadow:0 0 44px color-mix(in srgb,var(--teal) 18%,transparent) inset}
+footer{position:relative;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--teal) 6%,transparent))}
+footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;
+background:linear-gradient(90deg,transparent,var(--mint-line),transparent)}
+@media(max-width:640px){
+ .hero{padding:64px 0 26px}
+ .card{padding:26px 22px}
+ .card:hover{transform:none}
+ nav a{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .card,.btn,.logo-mark,.other a{transition:none}
+ .card:hover,.btn:hover,.other a:hover{transform:none}
+}
+
 </style>
 </head>
 <body>
