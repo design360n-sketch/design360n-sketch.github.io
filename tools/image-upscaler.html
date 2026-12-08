@@ -565,6 +565,49 @@ input,select,textarea{background:#0E1512;border:1px solid var(--v-line);color:va
 input:focus,select:focus,textarea:focus{border-color:rgba(111,232,192,.55);outline:none}
 .controls select,.controls input[type=number],.controls input[type=text],
 .controls input[type=password]{background:#0E1512;border:1px solid var(--v-line);color:var(--v-text)}
+
+/* ===== EYEBROW PILL FIX 2026-12-08 — calm palette =====
+   Old light-era ID-scoped rules (#order .eyebrow etc. with
+   rgba(255,255,255,.42) backgrounds) outranked the calm layer and
+   rendered as muddy grey with dim teal text. This final layer
+   restyles every eyebrow / badge / tag / chip variant: deep dark
+   mint-tinted panel, bright mint text, hairline mint border. */
+.eyebrow,main section .eyebrow,.hero .eyebrow,
+#reviews .eyebrow,#services .eyebrow,#tools .eyebrow,#projects .eyebrow,
+#order .eyebrow,#extensions .eyebrow,#faq .eyebrow,#contact .eyebrow,
+.custom-section .eyebrow,.order-modal .eyebrow{
+  background:linear-gradient(100deg,rgba(111,232,192,.15),rgba(46,211,163,.08)),#14211B;
+  border:1px solid rgba(111,232,192,.38);
+  color:#6FE8C0;
+  box-shadow:inset 0 1px 0 rgba(220,255,238,.07)}
+.eyebrow::before,main section .eyebrow::before,.hero .eyebrow::before,
+#reviews .eyebrow::before,#services .eyebrow::before,#tools .eyebrow::before,
+#projects .eyebrow::before,#order .eyebrow::before,#extensions .eyebrow::before,
+#faq .eyebrow::before,#contact .eyebrow::before,
+.custom-section .eyebrow::before,.order-modal .eyebrow::before{
+  content:"";width:7px;height:7px;border-radius:50%;flex:none;
+  background:linear-gradient(100deg,#6FE8C0,#2ED3A3);box-shadow:none}
+/* tags / category labels / chips — same calm pill treatment */
+.tag,#tools .tag{
+  background:linear-gradient(100deg,rgba(111,232,192,.15),rgba(46,211,163,.08)),#14211B;
+  border:1px solid rgba(111,232,192,.38);color:#6FE8C0;box-shadow:none}
+.ext-cat,#extensions .ext-cat,.card.pkg .ext-cat{color:#6FE8C0}
+/* most-popular badge: bright mint gradient, dark text (readable accent) */
+.card.pkg-featured .ext-cat{
+  background:linear-gradient(100deg,#6FE8C0,#2ED3A3);color:#0B1712;
+  border:1px solid rgba(111,232,192,.5);box-shadow:none}
+/* hero badge + portfolio hover chip + tracking code chip */
+.hero-badge{background:rgba(11,18,16,.88);border:1px solid rgba(111,232,192,.35);color:#EEF3F0}
+.hero-badge i{background:#2ED3A3;box-shadow:none}
+.card.work .work-body::after{
+  background:rgba(11,18,16,.85);border:1px solid rgba(111,232,192,.38);color:#BFF3DD}
+.track-meta .track-code-chip{
+  background:rgba(111,232,192,.10);border:1px solid rgba(111,232,192,.32);
+  color:#6FE8C0;border-radius:999px;padding:2px 11px}
+/* chat quick-reply chips */
+.d360-quick button{
+  background:linear-gradient(100deg,rgba(111,232,192,.15),rgba(46,211,163,.08)),#14211B;
+  border:1px solid rgba(111,232,192,.38);color:#6FE8C0}
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="apple-touch-icon" href="../favicon.svg">
